@@ -45,7 +45,8 @@ const pasosOdontologo = [
 				id="pacientes"
 				imagen={imagenPaciente}
 				imagenAlt="Persona sonriendo mientras sostiene un alineador transparente"
-				titulo="Tu nueva sonrisa,<br />paso a paso"
+				titulo="Tu nueva sonrisa,<br class='hidden md:block' /> paso a paso"
+				imagenMovil="oculta"
 				items={pasosPaciente}
 				cta="Agenda tu evaluación"
 				ctaHref={agendaHref}
@@ -59,6 +60,7 @@ const pasosOdontologo = [
 				subtitulo="Accede a tecnología, planificación digital y soporte para ofrecer alineadores transparentes a tus pacientes."
 				items={pasosOdontologo}
 				cta="Soy odontologo/a"
+				ctaBlancoMovil
 				ctaHref="#contacto"
 			/>
 			<Contacto />

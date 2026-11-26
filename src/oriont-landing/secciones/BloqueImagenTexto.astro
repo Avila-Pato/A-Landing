@@ -5,40 +5,67 @@ import BotonClaro from "../ui/BotonClaro.astro";
 import ListaCheck from "../ui/ListaCheck.astro";
 
 // Sección en dos columnas: foto cuadrada a un lado y título + lista con checks + botón al otro.
+// En móvil el texto va siempre primero; la foto se puede ocultar o mostrar debajo.
 interface Props {
 	id?: string;
 	imagen: ImageMetadata;
 	imagenAlt: string;
-	imagenLado?: "izquierda" | "derecha";
+	imagenLado?: "izquierda" | "derecha"; // lado de la foto en md+
+	imagenMovil?: "abajo" | "oculta"; // qué pasa con la foto en móvil
 	titulo: string; // admite <br>
 	subtitulo?: string;
 	items: { titulo: string; texto: string }[];
 	cta: string;
 	ctaHref: string;
+	ctaBlancoMovil?: boolean; // en móvil el botón va blanco con borde (diseño mobile)
 }
 
-const { id, imagen, imagenAlt, imagenLado = "izquierda", titulo, subtitulo, items, cta, ctaHref } = Astro.props;
+const {
+	id,
+	imagen,
+	imagenAlt,
+	imagenLado = "izquierda",
+	imagenMovil = "abajo",
+	titulo,
+	subtitulo,
+	items,
+	cta,
+	ctaHref,
+	ctaBlancoMovil = false,
+} = Astro.props;
 const derecha = imagenLado === "derecha";
 ---
 
 <section id={id} class="w-full px-(--page-gutter)">
-	<div class="mx-auto grid max-w-8xl items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
+	<div class="mx-auto grid max-w-8xl items-center gap-12 md:grid-cols-2 md:gap-12 lg:gap-16">
 		<Image
 			src={imagen}
 			alt={imagenAlt}
 			widths={[480, 720, 960, 1200].filter((w) => w <= imagen.width)}
 			sizes="(min-width: 768px) 50vw, 100vw"
-			class:list={["aspect-square w-full object-cover", derecha && "md:order-2"]}
+			class:list={[
+				"order-2 aspect-square w-full object-cover",
+				derecha ? "md:order-2" : "md:order-1",
+				imagenMovil === "oculta" && "max-md:hidden",
+			]}
 		/>
 
-		<div class:list={[derecha && "md:order-1"]}>
+		<div class:list={["order-1", derecha ? "md:order-1" : "md:order-2"]}>
 			<h2
-				class="text-4xl font-semibold leading-[1.05] tracking-tight text-(--azul-principal) md:text-[clamp(2.5rem,4vw,3.75rem)]"
+				class="text-[2rem] font-bold leading-[1.05] tracking-tight text-(--azul-principal) md:text-[clamp(2.5rem,4vw,3.75rem)] md:font-semibold"
 				set:html={titulo}
 			/>
-			{subtitulo && <p class="mt-5 max-w-xl text-lg leading-snug text-gray-600 md:text-xl">{subtitulo}</p>}
-			<ListaCheck items={items} class="mt-8" />
-			<BotonClaro href={ctaHref} class="mt-10 px-10! py-4! text-lg! md:py-5! md:text-xl!">{cta}</BotonClaro>
+			{subtitulo && <p class="mt-4 max-w-xl text-lg leading-snug text-gray-500 md:mt-5 md:text-xl md:text-gray-600">{subtitulo}</p>}
+			<ListaCheck items={items} class="mt-6 md:mt-8" />
+			<BotonClaro
+				href={ctaHref}
+				class:list={[
+					"mt-10 w-60 py-4! md:w-auto md:px-10! md:py-5! md:text-xl!",
+					ctaBlancoMovil && "max-md:bg-white",
+				]}
+			>
+				{cta}
+			</BotonClaro>
 		</div>
 	</div>
 </section>

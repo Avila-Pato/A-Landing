@@ -21,9 +21,9 @@ const iconos = await Promise.all(
 
 <section id="beneficios" class="w-full px-(--page-gutter)">
 	<div class="mx-auto max-w-8xl">
-		<header class="mx-auto max-w-3xl text-center">
-			<h2 class="text-3xl font-semibold leading-tight tracking-tight text-(--azul-principal) md:text-4xl lg:text-[2.6rem]">
-				Amplía las posibilidades de tu consulta con A-Línea
+		<header class="mx-auto max-w-3xl md:text-center">
+			<h2 class="text-[2rem] font-semibold leading-tight tracking-tight text-(--azul-principal) max-md:font-bold md:text-4xl lg:text-[2.6rem]">
+				Amplía las posibilidades de tu consulta con <span class="whitespace-nowrap">A-Línea</span>
 			</h2>
 			<p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-500 md:text-lg">
 				Te acompañamos con tecnología, soporte y planificación para que puedas usar alineadores transparentes con
@@ -31,7 +31,7 @@ const iconos = await Promise.all(
 			</p>
 		</header>
 
-		<ul class="mt-10 grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">
+		<ul class="mt-8 grid list-none grid-cols-1 gap-5 max-sm:mx-auto max-sm:max-w-76 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">
 			{
 				beneficios.map((b, i) => (
 					<li class="rounded-xl border border-gray-200 bg-white p-6 shadow-[0_4px_14px_-8px_rgb(20_94_157/0.18)]">
@@ -42,8 +42,8 @@ const iconos = await Promise.all(
 								style={`mask: url("${iconos[i]}") center / contain no-repeat; -webkit-mask: url("${iconos[i]}") center / contain no-repeat;`}
 							/>
 						</span>
-						<h3 class="mt-6 text-base font-medium text-(--azul-principal) md:text-lg">{b.titulo}</h3>
-						<p class="mt-2 text-sm leading-relaxed text-gray-500">{b.texto}</p>
+						<h3 class="mt-4 text-lg font-medium md:mt-6 text-(--azul-principal) md:text-lg">{b.titulo}</h3>
+						<p class="mt-2 text-base leading-relaxed text-gray-500 md:text-sm">{b.texto}</p>
 					</li>
 				))
 			}

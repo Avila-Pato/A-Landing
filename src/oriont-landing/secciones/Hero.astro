@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import fondo from "../../assets/images/landing_odontologia/hero-fondo.jpg";
 import logoBlanco from "../../assets/images/landing_odontologia/a_linea_logo_blanco.webp";
+import logoColor from "../../assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
 import BotonClaro from "../ui/BotonClaro.astro";
 
 interface Props {
@@ -14,10 +15,16 @@ const stats = [
 	{ numero: "+300", label: "Clínicas asociadas" },
 	{ numero: "+70", label: "Comunas de cobertura" },
 ];
+
+// Botones: en móvil van uno sobre otro y escalan con el ancho (medidas del diseño de 393px pasadas a vw);
+// en md+ escalan en em con el bloque
+const botonClase = "w-[58vw] px-[3vw]! py-[3.4vw]! text-[4.2vw]! whitespace-nowrap md:w-auto md:px-[1.5em]! md:py-[1em]! md:text-[1em]!";
 ---
 
-<!-- Hero: foto a todo el ancho, degradado azul a la izquierda para el texto blanco y esquinas inferiores redondeadas -->
-<section class="relative isolate overflow-hidden rounded-b-[2rem] md:h-[clamp(36rem,53vw,100svh)]">
+<!-- Móvil: fondo blanco con logo a color y textos azules; debajo la foto con las cifras en una tarjeta vertical.
+     md+: foto a todo el ancho de fondo, degradado azul a la izquierda y texto blanco -->
+<section class="relative isolate overflow-hidden md:h-[clamp(36rem,53vw,100svh)] md:rounded-b-[2rem]">
+	<!-- md+: foto de fondo + degradado -->
 	<Image
 		src={fondo}
 		alt=""
@@ -25,49 +32,74 @@ const stats = [
 		quality={80}
 		loading="eager"
 		fetchpriority="high"
-		widths={[640, 960, 1280, 1920, 2560]}
+		widths={[960, 1280, 1920, 2560]}
 		sizes="100vw"
-		class="absolute inset-0 -z-20 size-full object-cover object-[72%_center]"
+		class="absolute inset-0 -z-20 hidden size-full object-cover object-[72%_center] md:block"
 	/>
-	<!-- Móvil: azul de abajo hacia arriba. md+: azul de izquierda a derecha -->
 	<div
 		aria-hidden="true"
-		class="absolute inset-0 -z-10 bg-linear-to-t from-[#1f5fa6]/95 via-[#2b6fb7]/70 to-[#2b6fb7]/10 md:bg-linear-to-r md:from-[#1f5fa6]/90 md:via-[#2b6fb7]/45 md:via-45% md:to-transparent md:to-70%"
+		class="absolute inset-0 -z-10 hidden md:block md:bg-linear-to-r md:from-[#1f5fa6]/90 md:via-[#2b6fb7]/45 md:via-45% md:to-transparent md:to-70%"
 	></div>
 
-	<div class="mx-auto flex h-full w-full flex-col px-(--page-gutter) pt-6 pb-10 md:pt-8 md:pb-[4vw]">
-		<a href="#" aria-label="A-Linea, ir al inicio" class="block w-24 md:w-[clamp(6rem,8.8vw,11rem)]">
-			<Image src={logoBlanco} alt="A-Linea" width={360} widths={[180, 360]} sizes="11rem" loading="eager" class="h-auto w-full" />
+	<!-- Móvil: tamaños en vw tomados del diseño mobile (393px de ancho), así se ve igual en cualquier celular -->
+	<div class="mx-auto flex h-full w-full flex-col px-[5vw] pt-[4vw] md:px-(--page-gutter) md:pt-8 md:pb-[4vw]">
+		<a href="#" aria-label="A-Linea, ir al inicio" class="relative block w-[20vw] md:w-[clamp(6rem,8.8vw,11rem)]">
+			<Image src={logoColor} alt="A-Linea" width={240} widths={[120, 240]} sizes="5rem" loading="eager" class="h-auto w-full md:hidden" />
+			<Image src={logoBlanco} alt="A-Linea" width={360} widths={[180, 360]} sizes="11rem" loading="eager" class="hidden h-auto w-full md:block" />
 		</a>
 
 		<!-- md+: todo se mide en em sobre un tamaño base que escala con el ancho (1.55vw ≈ 22px en 1440px),
 		     así el bloque mantiene las proporciones del diseño en cualquier monitor -->
-		<div class="mt-[38svh] max-w-2xl text-white md:my-auto md:max-w-[44vw] md:text-[clamp(0.95rem,1.55vw,1.9rem)]">
-			<h1 class="font-semibold leading-[1.05] tracking-tight">
-				<span class="block text-5xl md:text-[3.6em]">Alineadores</span>
-				<span class="mt-1 block text-3xl leading-[1.1] md:mt-[0.15em] md:text-[2.5em]">
-					transparentes para transformar sonrisas!
+		<div class="mt-[4vw] md:my-auto md:mt-auto md:max-w-[44vw] md:text-[clamp(0.95rem,1.55vw,1.9rem)] md:text-white">
+			<h1 class="font-semibold leading-[1.05] tracking-tight max-md:font-bold">
+				<span class="block text-[13.2vw] text-(--celeste) md:text-[3.6em] md:text-white">Alineadores</span>
+				<span class="mt-[1vw] block text-[8.4vw] leading-[1.18] text-(--azul-principal) md:mt-[0.15em] md:text-[2.5em] md:leading-[1.1] md:text-white">
+					transparentes para<br class="md:hidden" /> transformar sonrisas!
 				</span>
 			</h1>
-			<p class="mt-4 max-w-xl text-sm font-semibold leading-snug md:mt-[1em] md:max-w-[28em] md:text-[1em]">
+			<p class="mt-[4.5vw] text-[4.9vw] font-medium leading-[1.25] text-gray-500 md:mt-[1em] md:max-w-[28em] md:text-[1em] md:leading-snug md:font-semibold md:text-white">
 				Tecnología, planificación digital y acompañamiento para pacientes y profesionales de la odontología.
 			</p>
 
-			<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-[1.4em] md:gap-[0.6em]">
-				<BotonClaro href={agendaHref} class="w-full sm:w-auto md:px-[1.5em]! md:py-[1em]! md:text-[1em]!">Agenda tu evaluación</BotonClaro>
-				<BotonClaro href="#odontologos" variante="blanco" class="w-full sm:w-auto md:px-[1.5em]! md:py-[1em]! md:text-[1em]!">Soy odontologo/a</BotonClaro>
+			<div class="mt-[5.5vw] flex flex-col items-start gap-[4vw] md:mt-[1.4em] md:flex-row md:gap-[0.6em]">
+				<BotonClaro href={agendaHref} class={botonClase}>Agenda tu evaluación</BotonClaro>
+				<BotonClaro href="#odontologos" variante="blanco" class={botonClase}>Soy odontologo/a</BotonClaro>
 			</div>
 
-			<dl class="mt-8 inline-grid grid-cols-3 gap-4 rounded-2xl bg-white/95 px-5 py-4 shadow-lg md:mt-[1.8em] md:gap-[1.2em] md:rounded-[0.7em] md:px-[1em] md:py-[0.9em]">
+			<!-- md+: cifras en fila dentro del bloque de texto -->
+			<dl class="mt-[1.8em] hidden grid-cols-3 gap-[1.2em] rounded-[0.7em] bg-white/95 px-[1em] py-[0.9em] shadow-lg md:inline-grid">
 				{
 					stats.map(({ numero, label }) => (
 						<div class="flex flex-col-reverse">
-							<dt class="mt-1 text-[0.7rem] leading-tight text-gray-500 md:mt-[0.35em] md:text-[0.62em]">{label}</dt>
-							<dd class="text-2xl font-medium leading-none text-(--azul-principal) md:text-[1.55em]">{numero}</dd>
+							<dt class="mt-[0.35em] text-[0.62em] leading-tight text-gray-500">{label}</dt>
+							<dd class="text-[1.55em] font-medium leading-none text-(--azul-principal)">{numero}</dd>
 						</div>
 					))
 				}
 			</dl>
 		</div>
+	</div>
+
+	<!-- Móvil: foto debajo de los botones, con las cifras en una tarjeta vertical a la izquierda -->
+	<div class="relative mt-[5vw] overflow-hidden rounded-b-[8vw] md:hidden">
+		<Image
+			src={fondo}
+			alt=""
+			format="webp"
+			quality={80}
+			widths={[640, 960, 1280]}
+			sizes="100vw"
+			class="h-[105vw] w-full object-cover object-[63%_center]"
+		/>
+		<dl class="absolute top-[11.5vw] left-[6.5vw] flex w-[34.5vw] flex-col gap-[6vw] rounded-[4vw] bg-white/95 px-[1vw] py-[7vw] text-center shadow-lg">
+			{
+				stats.map(({ numero, label }) => (
+					<div class="flex flex-col-reverse">
+						<dt class="mt-[1vw] text-[3.5vw] leading-tight text-gray-500">{label}</dt>
+						<dd class="text-[7.8vw] font-medium leading-none text-(--azul-principal)">{numero}</dd>
+					</div>
+				))
+			}
+		</dl>
 	</div>
 </section>
