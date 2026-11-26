@@ -1,0 +1,9 @@
+/* Estilos propios de la landing "oriont-landing".
+   Reutiliza la base del sitio (Tailwind, fuente Inter, paleta) sin modificarla
+   y agrega aquí lo que solo usa este diseño. */
+@import "../../styles/global.css";
+
+@theme {
+  /* max-w-8xl: Tailwind llega hasta 7xl (80rem); este es un paso más (1408px) */
+  --container-8xl: 88rem;
+}

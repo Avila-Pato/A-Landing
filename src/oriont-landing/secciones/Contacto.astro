@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import imagenFondo from "../../assets/images/landing_odontologia/2_fondo.png";
 import type { FormField } from "../../types/types";
-import BotonClaro from "./BotonClaro.astro";
+import BotonClaro from "../ui/BotonClaro.astro";
 
 const regiones = [
 	"Arica y Parinacota", "Tarapacá", "Antofagasta", "Atacama", "Coquimbo", "Valparaíso",
@@ -19,7 +19,7 @@ const campos: FormField[] = [
 ];
 
 const control =
-	"w-full rounded-md border border-(--azul-suave) bg-white px-3 py-1.5 text-sm text-gray-700 placeholder:text-gray-400 focus:border-(--azul-principal) focus:outline-none focus:ring-2 focus:ring-(--azul-principal)/30 group-data-[invalid]:border-red-500";
+	"w-full rounded-md border border-(--azul-suave) bg-white px-3 py-2 text-sm md:py-2.5 text-gray-700 placeholder:text-gray-400 focus:border-(--azul-principal) focus:outline-none focus:ring-2 focus:ring-(--azul-principal)/30 group-data-[invalid]:border-red-500";
 
 // Site key pública de Turnstile. En dev, si no hay .env, usa la clave de prueba oficial de Cloudflare.
 const turnstileSiteKey =
@@ -27,29 +27,33 @@ const turnstileSiteKey =
 ---
 
 <!-- Fondo celeste con la foto a la derecha que se funde hacia la izquierda; formulario en tarjeta de vidrio -->
-<section id="contacto" class="relative isolate w-full overflow-hidden bg-linear-to-b from-(--azul-suave) via-(--celeste)/70 to-(--azul-suave)">
+<section id="contacto" class="w-full px-(--page-gutter)">
+	<!-- Bloque cerrado al mismo ancho que las demás secciones: la foto queda pegada al formulario -->
+	<div class="relative isolate mx-auto max-w-8xl overflow-hidden rounded-3xl bg-linear-to-b from-(--azul-suave) via-(--celeste)/70 to-(--azul-suave)">
+	<!-- La foto cubre todo el bloque (su fondo ya es celeste): la persona queda grande a la derecha y
+	     el pelo pasa por detrás de la tarjeta de vidrio, como en el diseño -->
 	<Image
 		src={imagenFondo}
 		alt=""
 		widths={[640, 960, 1440, 1920]}
-		sizes="(min-width: 768px) 65vw, 100vw"
-		class="absolute right-0 bottom-0 -z-10 h-full w-auto max-w-none object-cover opacity-40 md:opacity-100 mask-[linear-gradient(to_right,transparent,black_30%)]"
+		sizes="(min-width: 1536px) 88rem, 100vw"
+		class="absolute inset-0 -z-10 size-full object-cover object-[75%_35%] max-md:opacity-50"
 	/>
 
-	<div class="mx-auto max-w-6xl px-(--page-gutter) py-10 md:px-6 md:py-12">
-		<h2 class="text-3xl font-bold tracking-tight text-white md:text-5xl lg:text-[3.25rem]">
+	<div class="px-6 py-10 md:px-[7%] md:pt-16 md:pb-10">
+		<h2 class="text-3xl font-bold tracking-tight text-white md:text-5xl lg:text-[3.75rem]">
 			Lleva <span class="text-(--azul-principal)">A-Línea</span> a tu consulta
 		</h2>
-		<p class="mt-3 max-w-md text-base font-semibold leading-snug text-(--second-color) md:text-lg">
+		<p class="mt-4 max-w-2xl text-base font-semibold leading-snug text-(--second-color) md:text-xl lg:text-[1.6rem]">
 			Déjanos tus datos y conversamos sobre cómo incorporar alineadores transparentes en tu práctica.
 		</p>
 
-		<form id="form-contacto-odontologo" novalidate class="relative mt-6 max-w-md">
-			<div class="flex flex-col gap-2 rounded-2xl border border-white/60 bg-white/15 p-5 backdrop-blur-md md:px-8 md:py-6">
+		<form id="form-contacto-odontologo" novalidate class="relative mt-8 max-w-160">
+			<div class="flex flex-col gap-3 rounded-2xl border border-white/70 bg-white/20 p-5 backdrop-blur-md md:py-10 md:pr-20 md:pl-12">
 				{
 					campos.map((campo) => (
 						<div class="group flex flex-col gap-1" data-campo={campo.name}>
-							<label for={`co-${campo.name}`} class="text-sm font-semibold text-(--second-color)">
+							<label for={`co-${campo.name}`} class="text-sm font-semibold text-(--second-color) md:text-base">
 								{campo.label}
 							</label>
 							{campo.type === "select" ? (
@@ -92,7 +96,7 @@ const turnstileSiteKey =
 				<input id="co-_hp" name="_hp" type="text" tabindex="-1" autocomplete="off" />
 			</div>
 
-			<BotonClaro type="submit" class="group mt-5 px-6! py-3! text-sm! disabled:cursor-wait disabled:opacity-60 md:ml-8">
+			<BotonClaro type="submit" class="group mt-6 disabled:cursor-wait disabled:opacity-60 md:ml-12 md:px-10! md:py-4! md:text-lg!">
 				<svg class="hidden size-5 animate-spin group-disabled:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 					<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
 					<path d="M4 12a8 8 0 0 1 8-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
@@ -100,6 +104,7 @@ const turnstileSiteKey =
 				<span data-submit-label>Quiero recibir información</span>
 			</BotonClaro>
 		</form>
+	</div>
 	</div>
 
 	<!-- Toast con el resultado del envío -->

@@ -1,8 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import BotonClaro from "./BotonClaro.astro";
-import ListaCheck from "./ListaCheck.astro";
+import BotonClaro from "../ui/BotonClaro.astro";
+import ListaCheck from "../ui/ListaCheck.astro";
 
 // Sección en dos columnas: foto cuadrada a un lado y título + lista con checks + botón al otro.
 interface Props {
@@ -22,7 +22,7 @@ const derecha = imagenLado === "derecha";
 ---
 
 <section id={id} class="w-full px-(--page-gutter)">
-	<div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
+	<div class="mx-auto grid max-w-8xl items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
 		<Image
 			src={imagen}
 			alt={imagenAlt}
@@ -33,12 +33,12 @@ const derecha = imagenLado === "derecha";
 
 		<div class:list={[derecha && "md:order-1"]}>
 			<h2
-				class="text-4xl font-semibold leading-[1.05] tracking-tight text-(--azul-principal) md:text-[clamp(2.25rem,3.6vw,3.25rem)]"
+				class="text-4xl font-semibold leading-[1.05] tracking-tight text-(--azul-principal) md:text-[clamp(2.5rem,4vw,3.75rem)]"
 				set:html={titulo}
 			/>
-			{subtitulo && <p class="mt-5 max-w-lg text-base leading-snug text-gray-600">{subtitulo}</p>}
+			{subtitulo && <p class="mt-5 max-w-xl text-lg leading-snug text-gray-600 md:text-xl">{subtitulo}</p>}
 			<ListaCheck items={items} class="mt-8" />
-			<BotonClaro href={ctaHref} class="mt-10">{cta}</BotonClaro>
+			<BotonClaro href={ctaHref} class="mt-10 px-10! py-4! text-lg! md:py-5! md:text-xl!">{cta}</BotonClaro>
 		</div>
 	</div>
 </section>

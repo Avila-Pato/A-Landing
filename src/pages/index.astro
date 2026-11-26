@@ -1,29 +1,13 @@
 ---
-// Diseño "Odontólogo Landing". El diseño anterior sigue disponible en /anterior (src/pages/anterior.astro).
 import "../styles/global.css";
-import imagenPaciente from "../assets/images/landing_odontologia/Image.webp";
-import imagenOdontologo from "../assets/images/landing_odontologia/parner.jpg";
-import HeroOdontologo from "../components/odontologo/HeroOdontologo.astro";
-import BeneficiosOdontologo from "../components/odontologo/BeneficiosOdontologo.astro";
-import BloqueImagenTexto from "../components/odontologo/BloqueImagenTexto.astro";
-import ContactoOdontologo from "../components/odontologo/ContactoOdontologo.astro";
-import FooterOdontologo from "../components/odontologo/FooterOdontologo.astro";
-
-const agendaHref = "https://yesno.wtf/";
-
-const pasosPaciente = [
-	{ titulo: "Evaluación inicial:", texto: "Conoce las opciones disponibles para tu sonrisa." },
-	{ titulo: "Escaneo y planificación digital:", texto: "Se estudia tu caso para diseñar un tratamiento personalizado." },
-	{ titulo: "Recibe tus alineadores:", texto: "Comienza tu tratamiento siguiendo las indicaciones profesionales." },
-	{ titulo: "Seguimiento de tu evolución:", texto: "Tu profesional dental supervisa el avance de tu tratamiento." },
-];
-
-const pasosOdontologo = [
-	{ titulo: "Evaluación del paciente", texto: "Identifica los casos que pueden ser tratados con alineadores." },
-	{ titulo: "Registro y planificación digital", texto: "Se desarrolla la planificación personalizada del caso." },
-	{ titulo: "Fabricación de los alineadores", texto: "Cada etapa se produce siguiendo el plan establecido." },
-	{ titulo: "Seguimiento clínico", texto: "Acompañas al paciente durante su evolución con el respaldo del sistema A-Línea." },
-];
+import Navbar from "../components/layout/Navbar.astro";
+import Hero from "../components/sections/Hero.astro";
+import BenefitsSection from "../components/sections/BenefitsSection.astro";
+import ProcessSection from "../components/sections/ProcessSection.astro";
+import PartnerDentistas from "../components/sections/PartnerDentistas.astro";
+import FormularioSection from "../components/sections/FormularioSection.astro";
+import Footer from "../components/layout/Footer.astro";
+import Burbujas from "../components/ui/Burbujas.astro";
 ---
 
 <html lang="es" class="scroll-smooth">
@@ -36,32 +20,20 @@ const pasosOdontologo = [
 		<title>A-Linea</title>
 	</head>
 
-	<body class="bg-white">
-		<main class="flex flex-col gap-16 md:gap-24">
-			<HeroOdontologo agendaHref={agendaHref} />
-			<BeneficiosOdontologo />
-			<BloqueImagenTexto
-				id="pacientes"
-				imagen={imagenPaciente}
-				imagenAlt="Persona sonriendo mientras sostiene un alineador transparente"
-				titulo="Tu nueva sonrisa,<br />paso a paso"
-				items={pasosPaciente}
-				cta="Agenda tu evaluación"
-				ctaHref={agendaHref}
-			/>
-			<BloqueImagenTexto
-				id="odontologos"
-				imagen={imagenOdontologo}
-				imagenAlt="Odontólogo sosteniendo un alineador en su consulta"
-				imagenLado="derecha"
-				titulo="Incorpora A-Línea a tu práctica"
-				subtitulo="Accede a tecnología, planificación digital y soporte para ofrecer alineadores transparentes a tus pacientes."
-				items={pasosOdontologo}
-				cta="Soy odontologo/a"
-				ctaHref="#contacto"
-			/>
-			<ContactoOdontologo />
+	<body>
+		<Navbar />
+
+		<main class="flex flex-col gap-16">
+			<Hero />
+			<!-- Mismo gap que main: solo agrupa estas secciones para ponerles los globos de fondo -->
+			<div class="relative isolate flex flex-col gap-16 overflow-x-clip">
+				<Burbujas />
+				<BenefitsSection />
+				<ProcessSection />
+				<PartnerDentistas />
+			</div>
+			<FormularioSection />
+			<Footer />
 		</main>
-		<FooterOdontologo />
 	</body>
 </html>

@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import fondo from "../../assets/images/landing_odontologia/hero-fondo.jpg";
+import logoBlanco from "../../assets/images/landing_odontologia/a_linea_logo_blanco.webp";
+import BotonClaro from "../ui/BotonClaro.astro";
+
+interface Props {
+	agendaHref: string;
+}
+const { agendaHref } = Astro.props;
+
+const stats = [
+	{ numero: "+4000", label: "Pacientes atendidos" },
+	{ numero: "+300", label: "Clínicas asociadas" },
+	{ numero: "+70", label: "Comunas de cobertura" },
+];
+---
+
+<!-- Hero: foto a todo el ancho, degradado azul a la izquierda para el texto blanco y esquinas inferiores redondeadas -->
+<section class="relative isolate overflow-hidden rounded-b-[2rem] md:h-[clamp(36rem,53vw,100svh)]">
+	<Image
+		src={fondo}
+		alt=""
+		format="webp"
+		quality={80}
+		loading="eager"
+		fetchpriority="high"
+		widths={[640, 960, 1280, 1920, 2560]}
+		sizes="100vw"
+		class="absolute inset-0 -z-20 size-full object-cover object-[72%_center]"
+	/>
+	<!-- Móvil: azul de abajo hacia arriba. md+: azul de izquierda a derecha -->
+	<div
+		aria-hidden="true"
+		class="absolute inset-0 -z-10 bg-linear-to-t from-[#1f5fa6]/95 via-[#2b6fb7]/70 to-[#2b6fb7]/10 md:bg-linear-to-r md:from-[#1f5fa6]/90 md:via-[#2b6fb7]/45 md:via-45% md:to-transparent md:to-70%"
+	></div>
+
+	<div class="mx-auto flex h-full w-full flex-col px-(--page-gutter) pt-6 pb-10 md:pt-8 md:pb-[4vw]">
+		<a href="#" aria-label="A-Linea, ir al inicio" class="block w-24 md:w-[clamp(6rem,8.8vw,11rem)]">
+			<Image src={logoBlanco} alt="A-Linea" width={360} widths={[180, 360]} sizes="11rem" loading="eager" class="h-auto w-full" />
+		</a>
+
+		<!-- md+: todo se mide en em sobre un tamaño base que escala con el ancho (1.55vw ≈ 22px en 1440px),
+		     así el bloque mantiene las proporciones del diseño en cualquier monitor -->
+		<div class="mt-[38svh] max-w-2xl text-white md:my-auto md:max-w-[44vw] md:text-[clamp(0.95rem,1.55vw,1.9rem)]">
+			<h1 class="font-semibold leading-[1.05] tracking-tight">
+				<span class="block text-5xl md:text-[3.6em]">Alineadores</span>
+				<span class="mt-1 block text-3xl leading-[1.1] md:mt-[0.15em] md:text-[2.5em]">
+					transparentes para transformar sonrisas!
+				</span>
+			</h1>
+			<p class="mt-4 max-w-xl text-sm font-semibold leading-snug md:mt-[1em] md:max-w-[28em] md:text-[1em]">
+				Tecnología, planificación digital y acompañamiento para pacientes y profesionales de la odontología.
+			</p>
+
+			<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-[1.4em] md:gap-[0.6em]">
+				<BotonClaro href={agendaHref} class="w-full sm:w-auto md:px-[1.5em]! md:py-[1em]! md:text-[1em]!">Agenda tu evaluación</BotonClaro>
+				<BotonClaro href="#odontologos" variante="blanco" class="w-full sm:w-auto md:px-[1.5em]! md:py-[1em]! md:text-[1em]!">Soy odontologo/a</BotonClaro>
+			</div>
+
+			<dl class="mt-8 inline-grid grid-cols-3 gap-4 rounded-2xl bg-white/95 px-5 py-4 shadow-lg md:mt-[1.8em] md:gap-[1.2em] md:rounded-[0.7em] md:px-[1em] md:py-[0.9em]">
+				{
+					stats.map(({ numero, label }) => (
+						<div class="flex flex-col-reverse">
+							<dt class="mt-1 text-[0.7rem] leading-tight text-gray-500 md:mt-[0.35em] md:text-[0.62em]">{label}</dt>
+							<dd class="text-2xl font-medium leading-none text-(--azul-principal) md:text-[1.55em]">{numero}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</div>
+</section>
