@@ -1,0 +1,41 @@
+---
+// Botón píldora del diseño "Odontólogo Landing": celeste claro (o blanco) con texto azul oscuro y sombra suave.
+interface Props {
+	href?: string;
+	variante?: "claro" | "blanco";
+	type?: "button" | "submit";
+	class?: string;
+	[key: string]: unknown;
+}
+
+const { href, variante = "claro", type = "button", class: className, ...rest } = Astro.props;
+
+const esExterno = !!href && /^https?:\/\//.test(href);
+
+const clases = [
+	"inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold leading-none text-(--second-color)",
+	"shadow-[0_6px_14px_rgb(20_94_157/0.22)] cursor-pointer transition duration-150 active:scale-95",
+	variante === "claro"
+		? "bg-(--azul-muy-claro) hover:bg-(--azul-suave)"
+		: "bg-(--blanco) hover:bg-(--azul-muy-claro)",
+	className,
+];
+---
+
+{
+	href ? (
+		<a
+			href={href}
+			class:list={clases}
+			target={esExterno ? "_blank" : undefined}
+			rel={esExterno ? "noopener noreferrer" : undefined}
+			{...rest}
+		>
+			<slot />
+		</a>
+	) : (
+		<button type={type} class:list={clases} {...rest}>
+			<slot />
+		</button>
+	)
+}

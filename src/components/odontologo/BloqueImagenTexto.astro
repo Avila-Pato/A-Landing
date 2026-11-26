@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BotonClaro from "./BotonClaro.astro";
+import ListaCheck from "./ListaCheck.astro";
+
+// Sección en dos columnas: foto cuadrada a un lado y título + lista con checks + botón al otro.
+interface Props {
+	id?: string;
+	imagen: ImageMetadata;
+	imagenAlt: string;
+	imagenLado?: "izquierda" | "derecha";
+	titulo: string; // admite <br>
+	subtitulo?: string;
+	items: { titulo: string; texto: string }[];
+	cta: string;
+	ctaHref: string;
+}
+
+const { id, imagen, imagenAlt, imagenLado = "izquierda", titulo, subtitulo, items, cta, ctaHref } = Astro.props;
+const derecha = imagenLado === "derecha";
+---
+
+<section id={id} class="w-full px-(--page-gutter)">
+	<div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
+		<Image
+			src={imagen}
+			alt={imagenAlt}
+			widths={[480, 720, 960, 1200].filter((w) => w <= imagen.width)}
+			sizes="(min-width: 768px) 50vw, 100vw"
+			class:list={["aspect-square w-full object-cover", derecha && "md:order-2"]}
+		/>
+
+		<div class:list={[derecha && "md:order-1"]}>
+			<h2
+				class="text-4xl font-semibold leading-[1.05] tracking-tight text-(--azul-principal) md:text-[clamp(2.25rem,3.6vw,3.25rem)]"
+				set:html={titulo}
+			/>
+			{subtitulo && <p class="mt-5 max-w-lg text-base leading-snug text-gray-600">{subtitulo}</p>}
+			<ListaCheck items={items} class="mt-8" />
+			<BotonClaro href={ctaHref} class="mt-10">{cta}</BotonClaro>
+		</div>
+	</div>
+</section>
