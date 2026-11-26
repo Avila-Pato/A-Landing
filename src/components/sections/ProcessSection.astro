@@ -1,0 +1,69 @@
+---
+import infosection from "../../assets/images/landing_odontologia/Image.webp";
+
+import SplitSection from "../ui/SplitSection.astro";
+import type { Step, Marcador } from "../../types/types";
+
+const steps: Step[] = [
+  {
+    title: "Evaluación inicial",
+    text: "Conoce las opciones disponibles para tu sonrisa.",
+    icon: "consulta",
+  },
+  {
+    title: "Escaneo y planificación",
+    text: "Se estudia tu caso para diseñar un tratamiento personalizado.",
+    icon: "escaneo",
+  },
+  {
+    title: "Recibe tus alineadores",
+    text: "Comienza siguiendo las indicaciones de tu profesional.",
+    icon: "paquete",
+  },
+  {
+    title: "Seguimiento de tu evolución",
+    text: "Tu profesional dental supervisa el avance del tratamiento.",
+    icon: "evolucion",
+  },
+];
+
+// Etiquetas sobre la foto (coordenadas en % de la imagen cuadrada)
+const marcadores: Marcador[] = [
+  {
+    titulo: "Removible",
+    texto: "Comes y te cepillas sin problema",
+    etiqueta: { x: 4, y: 6 },
+    desde: [17, 15],
+    punto: [21, 26], // parte alta del alineador
+  },
+  {
+    titulo: "Prácticamente invisible",
+    texto: "Sonríe con total confianza",
+    etiqueta: { x: 4, y: 8, lado: "derecha" },
+    desde: [85, 17],
+    punto: [79, 28], // dientes de la sonrisa
+  },
+  {
+    titulo: "Cómodo y a tu medida",
+    texto: "Sin brackets ni alambres",
+    etiqueta: { x: 21, y: 76 },
+    desde: [37, 76],
+    punto: [46, 58], // curva del alineador
+  },
+];
+---
+
+<SplitSection
+  id="pacientes"
+  image={infosection}
+  imageAlt="Paciente sonriendo durante su tratamiento con alineadores"
+  imagePosition="left"
+  eyebrow="Para pacientes"
+  title="Tu nueva sonrisa, <br class='hidden sm:block' /><span class='text-(--texto-primario)'>paso a paso</span>"
+  subtitle="Un tratamiento con alineadores transparentes, guiado por tu profesional desde la primera evaluación hasta el resultado final."
+  steps={steps}
+  ctaHref="https://yesno.wtf/"
+  cta="Agenda tu evaluación"
+  marcadores={marcadores}
+  diente
+/>

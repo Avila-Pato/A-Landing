@@ -1,0 +1,130 @@
+---
+import { Image } from "astro:assets";
+import fondo from "../../assets/images/landing_odontologia/hero-fondo.jpg";
+import {
+  layout,
+  texto,
+  boton,
+} from "../../styles/constants/clases";
+
+// labelCorto: versión de una palabra que se muestra bajo cada número
+const stats = [
+  { numero: "+4000", label: "Pacientes atendidos", labelCorto: "Pacientes" },
+  { numero: "+300", label: "Clínicas asociadas", labelCorto: "Clínicas" },
+  { numero: "+70", label: "Comunas de cobertura", labelCorto: "Comunas" },
+];
+---
+
+<!-- Móvil: foto arriba y una tarjeta blanca (tipo "bottom sheet") que se monta sobre ella.
+     Escritorio (md+): foto de fondo a todo el hero con el texto pegado a la izquierda. -->
+<section class="relative isolate overflow-hidden rounded-b-2xl flex flex-col md:h-svh md:flex-row md:items-center ">
+  <!-- Imagen: en móvil es un bloque de alto fijo; en md+ cubre todo el hero y se ancla a la derecha -->
+  <!-- Fuente 2880px recortada (sin esquinas blancas). Anchos que nunca superan el original, para no estirarla -->
+  <Image
+    src={fondo}
+    alt=""
+    format="webp"
+    quality={80}
+    loading="eager"
+    fetchpriority="high"
+    widths={[
+      ...new Set(
+        [640, 960, 1280, 1920, 2560].map((w) => Math.min(w, fondo.width)),
+      ),
+    ]}
+    sizes="100vw"
+    class="relative -z-20 h-[48svh] w-full object-cover object-[70%_center] md:absolute md:inset-0 md:h-full md:object-right"
+  />
+  <!-- Sombra neutra arriba: da contraste al navbar transparente sin teñir la foto (un tono azul cambiaba la piel) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-linear-to-b from-black/30 to-transparent"
+  ></div>
+
+  <!-- md+: panel blanco translúcido (sin desenfoque) con el borde derecho en diagonal (más ancho arriba). -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[56vw] bg-gray-200/80 [clip-path:polygon(0_0,100%_0,78%_100%,0_100%)] md:block"
+  ></div>
+
+  <!-- md+: ondas al pie del hero (una celeste detrás y una blanca adelante que empalma con la sección siguiente) -->
+  <svg
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[7vw] w-full md:block"
+    viewBox="0 0 1440 120"
+    preserveAspectRatio="none"
+  >
+    <!-- Celeste sólido (no translúcido): así no se nota el corte diagonal del panel al pasar por debajo -->
+    <path d="M0 45 C 240 5, 480 5, 720 40 S 1200 85, 1440 30 V120 H0Z" style="fill: color-mix(in srgb, var(--azul-principal) 62%, white)" />
+    <path d="M0 80 C 260 40, 520 50, 760 80 S 1220 110, 1440 70 V120 H0Z" fill="var(--paleta-secundaria)" />
+  </svg>
+
+  <!-- Todo escala con el ancho de pantalla (vw) para mantener las mismas proporciones en cualquier monitor -->
+  <div
+    class:list={[
+      layout.seccion,
+      // Móvil: tarjeta blanca redondeada que sube sobre la foto
+      "relative -mt-8 rounded-t-3xl rounded-b-2xl bg-(--paleta-secundaria) pt-3 pb-6 shadow-[0_-8px_24px_rgb(0_0_0/0.08)]",
+      // md+: sin tarjeta, el texto va sobre el panel de vidrio (el pb deja libre la onda de abajo)
+      "md:mt-0 md:rounded-none md:bg-transparent md:shadow-none md:pt-[calc(5rem+2svh)] md:pb-[calc(3svh+6vw)]",
+    ]}
+  >
+    <!-- Asa de la tarjeta (solo decorativa, solo móvil) -->
+    <div
+      aria-hidden="true"
+      class="mx-auto mb-5 h-1 w-10 rounded-full bg-gray-300 md:hidden"
+    ></div>
+
+    <div class="w-full md:max-w-[36vw] md:text-[clamp(0.8rem,min(1.05vw,1.9svh),1.6rem)]">
+      <!-- Etiqueta superior -->
+      <span class="mb-4 inline-flex items-center gap-[0.5em] rounded-full border border-(--azul-principal)/30 bg-(--azul-principal)/10 px-[0.9em] py-[0.35em] text-xs font-medium text-(--azul-principal) md:mb-[1.5em] md:text-[0.8em]">
+        <svg aria-hidden="true" class="size-[1.15em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+        Ortodoncia invisible
+      </span>
+
+      <h1 class="text-3xl md:text-[clamp(1.75rem,min(3.3vw,5.8svh),4.75rem)] leading-tight md:leading-[1.08] font-bold tracking-tight text-(--second-color)">
+        ¡Alineadores transparentes para transformar{" "}
+        <span class="text-(--azul-principal)">sonrisas</span>!
+      </h1>
+
+      <p class="mt-3 md:mt-[1.25em] text-sm md:text-[1em] leading-snug md:leading-relaxed max-w-[34em] text-gray-600">
+        <span class="md:hidden">Planificación digital y acompañamiento en cada etapa.</span>
+        <span class="hidden md:inline">Tecnología, planificación digital y acompañamiento en cada etapa del tratamiento.</span>
+      </p>
+
+      <div class="mt-6 md:mt-[2em] flex flex-col sm:flex-row gap-3 md:gap-[0.9em] md:text-[0.95em]">
+        <button
+          class:list={[boton.cta, "w-full sm:w-auto"]}
+        >
+          <svg aria-hidden="true" class="size-[1.15em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          Agenda tu evaluación
+        </button>
+
+        <a
+          href="#contacto"
+          class:list={[boton.ctaSecundario, "w-full sm:w-auto"]}
+        >
+          <svg aria-hidden="true" class="size-[1.15em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Te llamamos
+        </a>
+      </div>
+
+      <!-- Stats: línea divisoria arriba y 3 columnas separadas -->
+      <div
+        class:list={[
+          texto.primario,
+          "mt-6 md:mt-[2.5em] md:pt-[1.75em] md:border-t md:border-gray-200 grid grid-cols-3 md:flex md:gap-[2.5em] divide-x divide-gray-300 md:divide-x-0 w-full",
+        ]}
+      >
+        {stats.map((stat) => (
+          <div class="flex flex-col items-center px-1 text-center md:items-start md:text-left md:px-0">
+            <h3 class="text-2xl md:text-[1.9em] leading-tight font-bold text-(--second-color)">{stat.numero}</h3>
+            <p class:list={[texto.apagado, texto.font, "mt-0.5 text-sm leading-snug md:text-[0.8em]"]}>
+              {stat.labelCorto}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

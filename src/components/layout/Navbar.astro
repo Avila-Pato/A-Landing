@@ -1,0 +1,242 @@
+---
+import { Image } from "astro:assets";
+import logoBlanco from "../../assets/images/landing_odontologia/a_linea_logo_blanco.webp";
+import logoColor from "../../assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
+import { layout, boton } from "../../styles/constants/clases";
+
+const links = [
+	{ label: "Beneficios", href: "#beneficios" },
+	{ label: "Pacientes", href: "#pacientes" },
+	{ label: "Odontólogos", href: "#odontologos" },
+];
+
+// Mismo destino que el botón "Agenda tu evaluación" de la sección de pacientes
+const agendaHref = "https://yesno.wtf/";
+---
+
+<!-- Barra fija. Sobre el hero es transparente y a todo el ancho (logo blanco); al bajar,
+     el script agrega data-scrolled y se convierte en una barra blanca flotante, redondeada
+     y centrada (logo a color). La sección visible marca su link con data-activo. -->
+<header
+	data-navbar
+	style="--progreso: 0"
+	class="group fixed inset-x-0 top-0 z-40 transition-[padding] duration-300 data-[scrolled]:pt-3"
+>
+	<nav aria-label="Principal" class:list={[layout.seccion]}>
+		<!-- 3 columnas (1fr / auto / 1fr): los links quedan centrados de verdad, sin importar el ancho de los lados -->
+		<div
+			class:list={[
+				layout.contenido,
+				"flex h-16 items-center justify-between gap-4 md:grid md:h-20 md:grid-cols-[1fr_auto_1fr]",
+				"relative rounded-full transition-all duration-300",
+				// Modo flotante: más angosta, blanca, con sombra y padding interno
+				"group-data-[scrolled]:h-14 group-data-[scrolled]:max-w-6xl group-data-[scrolled]:bg-(--blanco)/95 group-data-[scrolled]:pr-2 group-data-[scrolled]:pl-5 group-data-[scrolled]:shadow-[0_8px_30px_rgb(20_94_157/0.12)] group-data-[scrolled]:backdrop-blur-md md:group-data-[scrolled]:h-16 md:group-data-[scrolled]:pl-6",
+			]}
+		>
+			<!-- Logo: vuelve al inicio. Se cruzan los dos logos con opacidad.
+			     En md+ siempre va el de color: arriba queda sobre el panel blanco del hero -->
+			<a href="#" aria-label="A-Linea, ir al inicio" class="relative block h-9 w-[4.6rem] shrink-0 transition-all duration-300 md:h-11 md:w-[5.6rem] group-data-[scrolled]:h-8 group-data-[scrolled]:w-[4.1rem] md:group-data-[scrolled]:h-9 md:group-data-[scrolled]:w-[4.6rem]">
+				<Image
+					src={logoBlanco}
+					alt=""
+					width={180}
+					widths={[90, 180]}
+					sizes="6rem"
+					loading="eager"
+					class="absolute inset-0 size-full object-contain object-left transition-opacity duration-300 md:opacity-0 group-data-[scrolled]:opacity-0"
+				/>
+				<Image
+					src={logoColor}
+					alt=""
+					width={180}
+					widths={[90, 180]}
+					sizes="6rem"
+					loading="eager"
+					class="absolute inset-0 size-full object-contain object-left opacity-0 transition-opacity duration-300 md:opacity-100 group-data-[scrolled]:opacity-100"
+				/>
+			</a>
+
+			<!-- Links dentro de una píldora azul sólida (solo desde tablet): sólida para que no se note
+			     el corte diagonal del panel del hero detrás; el tono oscuro
+			     mantiene legible el texto blanco aunque detrás pase una zona clara de la foto -->
+			<ul
+				class="hidden list-none items-center gap-1 rounded-full border border-white/25 bg-[color-mix(in_srgb,var(--second-color)_68%,white)] p-1 md:flex group-data-[scrolled]:border-transparent group-data-[scrolled]:bg-transparent group-data-[scrolled]:backdrop-blur-none"
+			>
+				{links.map(({ label, href }) => (
+					<li>
+						<a
+							href={href}
+							data-nav-link
+							class="block rounded-full px-5 py-2 text-sm font-medium text-(--blanco) transition-colors hover:bg-white/15 group-data-[scrolled]:text-(--second-color) group-data-[scrolled]:hover:bg-(--azul-muy-claro)/60 data-[activo]:bg-(--blanco)! data-[activo]:font-semibold data-[activo]:text-(--azul-principal)! data-[activo]:shadow-sm group-data-[scrolled]:data-[activo]:bg-(--azul-muy-claro)! group-data-[scrolled]:data-[activo]:shadow-none"
+						>
+							{label}
+						</a>
+					</li>
+				))}
+			</ul>
+
+			<!-- Acciones -->
+			<div class="flex items-center justify-end gap-6">
+				<a
+					href="#contacto"
+					class="hidden text-sm font-medium text-(--blanco) transition-opacity hover:opacity-80 md:block group-data-[scrolled]:text-(--second-color)"
+				>
+					Contáctanos
+				</a>
+				<!-- En móvil se oculta: el hero ya muestra "Agenda tu evaluación" y el menú también lo incluye -->
+				<a
+					href={agendaHref}
+					target="_blank"
+					rel="noopener noreferrer"
+					class:list={[
+						boton.base,
+						"max-md:hidden px-5 py-2.5 text-sm",
+						"bg-(--blanco) text-(--second-color) hover:bg-(--azul-muy-claro)",
+						"group-data-[scrolled]:bg-(--azul-principal) group-data-[scrolled]:text-(--blanco) group-data-[scrolled]:hover:bg-(--second-color)",
+					]}
+				>
+					Agenda tu evaluación
+				</a>
+
+				<!-- Hamburguesa (solo móvil): las 3 líneas se convierten en una X al abrir -->
+				<button
+					type="button"
+					data-menu-boton
+					aria-label="Abrir menú"
+					aria-expanded="false"
+					aria-controls="menu-movil"
+					class="relative -mr-2 flex size-10 cursor-pointer items-center justify-center rounded-full text-(--blanco) transition-colors md:hidden group-data-[scrolled]:text-(--second-color) group-data-[abierto]:text-(--second-color)"
+				>
+					<span class="absolute h-0.5 w-5 rounded-full bg-current transition-transform duration-300 -translate-y-1.5 group-data-[abierto]:translate-y-0 group-data-[abierto]:rotate-45"></span>
+					<span class="absolute h-0.5 w-5 rounded-full bg-current transition-opacity duration-200 group-data-[abierto]:opacity-0"></span>
+					<span class="absolute h-0.5 w-5 rounded-full bg-current transition-transform duration-300 translate-y-1.5 group-data-[abierto]:translate-y-0 group-data-[abierto]:-rotate-45"></span>
+				</button>
+			</div>
+
+			<!-- Menú desplegable móvil: tarjeta blanca bajo la barra -->
+			<div
+				id="menu-movil"
+				class="invisible absolute inset-x-0 top-full mt-2 -translate-y-2 rounded-3xl bg-(--blanco) p-3 opacity-0 shadow-[0_8px_30px_rgb(20_94_157/0.18)] transition-all duration-200 md:hidden group-data-[abierto]:visible group-data-[abierto]:translate-y-0 group-data-[abierto]:opacity-100"
+			>
+				<ul class="flex list-none flex-col">
+					{links.map(({ label, href }) => (
+						<li>
+							<a
+								href={href}
+								data-menu-link
+								class="block rounded-2xl px-4 py-3 font-medium text-(--second-color) transition-colors hover:bg-(--azul-muy-claro)/60"
+							>
+								{label}
+							</a>
+						</li>
+					))}
+					<li>
+						<a
+							href="#contacto"
+							data-menu-link
+							class="block rounded-2xl px-4 py-3 font-medium text-(--second-color) transition-colors hover:bg-(--azul-muy-claro)/60"
+						>
+							Contáctanos
+						</a>
+					</li>
+				</ul>
+				<a
+					href={agendaHref}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-menu-link
+					class:list={[boton.base, "mt-2 block w-full py-3 text-center text-(--blanco) bg-(--azul-principal) hover:bg-(--second-color)"]}
+				>
+					Agenda tu evaluación
+				</a>
+			</div>
+
+			<!-- Barra de progreso de lectura: subrayado que se llena al bajar (--progreso: 0 → 1).
+			     Blanca sobre el hero; azul dentro de la barra flotante blanca (el blanco no se vería). -->
+			<span
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden rounded-full bg-white/25 transition-[left,right,bottom] duration-300 group-data-[scrolled]:inset-x-8 group-data-[scrolled]:bottom-1.5 group-data-[scrolled]:bg-(--azul-muy-claro)"
+			>
+				<span
+					class="block h-full origin-left scale-x-(--progreso) rounded-full bg-(--blanco) group-data-[scrolled]:bg-(--azul-principal)"
+				></span>
+			</span>
+		</div>
+	</nav>
+</header>
+
+<script>
+	const navbar = document.querySelector<HTMLElement>("[data-navbar]");
+
+	// ── Fondo sólido al bajar ──────────────────────────────
+	// requestAnimationFrame evita trabajo extra en cada evento de scroll
+	let pendiente = false;
+	function actualizar() {
+		navbar?.toggleAttribute("data-scrolled", window.scrollY > 24);
+		// Progreso de lectura (0 arriba → 1 al final de la página)
+		const max = document.documentElement.scrollHeight - window.innerHeight;
+		const progreso = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+		navbar?.style.setProperty("--progreso", progreso.toFixed(4));
+		pendiente = false;
+	}
+	window.addEventListener("resize", () => requestAnimationFrame(actualizar), { passive: true });
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (!pendiente) {
+				pendiente = true;
+				requestAnimationFrame(actualizar);
+			}
+		},
+		{ passive: true },
+	);
+	actualizar(); // por si la página carga ya desplazada (recarga, link con #)
+
+	// ── Menú móvil ─────────────────────────────────────────
+	const menuBoton = navbar?.querySelector<HTMLButtonElement>("[data-menu-boton]");
+	function abrirMenu(abrir: boolean) {
+		navbar?.toggleAttribute("data-abierto", abrir);
+		menuBoton?.setAttribute("aria-expanded", String(abrir));
+		menuBoton?.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+	}
+	menuBoton?.addEventListener("click", () => abrirMenu(!navbar?.hasAttribute("data-abierto")));
+	// Se cierra al elegir un link, con Escape, al tocar fuera o al pasar a pantalla md+
+	navbar?.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => abrirMenu(false)));
+	document.addEventListener("keydown", (e) => e.key === "Escape" && abrirMenu(false));
+	document.addEventListener("click", (e) => {
+		if (navbar && !navbar.contains(e.target as Node)) abrirMenu(false);
+	});
+	window.matchMedia("(min-width: 48rem)").addEventListener("change", (e) => e.matches && abrirMenu(false));
+
+	// ── Link activo según la sección visible ───────────────
+	// Una sección cuenta como "actual" cuando cruza la franja central de la pantalla
+	const navLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")];
+	const secciones = navLinks
+		.map((a) => document.querySelector<HTMLElement>(a.hash))
+		.filter((s): s is HTMLElement => !!s);
+
+	function marcar(id: string | null) {
+		for (const a of navLinks) {
+			const activo = a.hash === `#${id}`;
+			a.toggleAttribute("data-activo", activo);
+			if (activo) a.setAttribute("aria-current", "true");
+			else a.removeAttribute("aria-current");
+		}
+	}
+
+	if ("IntersectionObserver" in window && secciones.length) {
+		const visibles = new Set<string>();
+		const obs = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					if (e.isIntersecting) visibles.add(e.target.id);
+					else visibles.delete(e.target.id);
+				}
+				// Si hay varias, gana la que aparece primero en la página
+				marcar(secciones.find((s) => visibles.has(s.id))?.id ?? null);
+			},
+			{ rootMargin: "-45% 0px -50% 0px" },
+		);
+		secciones.forEach((s) => obs.observe(s));
+	}
+</script>

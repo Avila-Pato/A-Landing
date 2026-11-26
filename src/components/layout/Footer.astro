@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import Logo from "../../assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
+import { layout, texto } from "../../styles/constants/clases";
+
+const condiciones = [
+	{ label: "Política de privacidad", href: "#" },
+	{ label: "Aviso legal", href: "#" },
+	{ label: "Política de cookies", href: "#" },
+	{ label: "Condiciones de servicio", href: "#" },
+];
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="w-full">
+	<!-- Ondas de borde a borde: dos líneas de la paleta. El viewBox se estira al ancho
+	     (preserveAspectRatio none) y non-scaling-stroke mantiene el grosor parejo. -->
+	<svg
+		aria-hidden="true"
+		class="block h-12 w-full md:h-16"
+		viewBox="0 0 1440 80"
+		preserveAspectRatio="none"
+		fill="none"
+	>
+		<path
+			d="M0 46 C 260 0, 520 0, 760 38 S 1200 74, 1440 6"
+			stroke="var(--azul-principal)" stroke-width="2" vector-effect="non-scaling-stroke"
+		/>
+		<path
+			d="M0 60 C 280 22, 540 26, 780 54 S 1220 76, 1440 30"
+			stroke="var(--azul-suave)" stroke-width="2" vector-effect="non-scaling-stroke"
+		/>
+	</svg>
+
+	<div class:list={[layout.seccion, "pt-6 pb-8 md:pt-8"]}>
+		<div class={layout.contenido}>
+			<!-- Móvil: todo centrado y compacto. md+: marca a la izquierda y condiciones a la derecha -->
+			<div class="flex flex-col items-center gap-8 text-center md:flex-row md:items-start md:justify-between md:gap-10 md:text-left">
+				<!-- Marca: logo + descripción -->
+				<div class="flex max-w-sm flex-col items-center md:items-start">
+					<Image class="h-auto w-32 md:w-40" src={Logo} alt="Logo A-Linea" width={320} widths={[160, 320]} sizes="10rem" />
+					<p class:list={[texto.textGris, "mt-4 text-sm leading-relaxed md:mt-5"]}>
+						Tecnología, planificación digital y acompañamiento para pacientes y profesionales de la odontología.
+					</p>
+				</div>
+
+				<!-- Condiciones: en móvil, 2 columnas para no hacer una lista larga -->
+				<nav aria-labelledby="footer-condiciones" class="w-full md:w-auto">
+					<h2 id="footer-condiciones" class="mb-3 text-base font-bold text-(--second-color) md:mb-4">
+						Condiciones
+					</h2>
+					<ul class="grid grid-cols-2 gap-x-4 gap-y-1 md:flex md:flex-col md:gap-2">
+						{condiciones.map(({ label, href }) => (
+							<li>
+								<a href={href} class:list={[texto.textGris, "block py-1.5 text-sm transition-colors hover:text-(--texto-primario) md:py-0"]}>
+									{label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			</div>
+
+			<!-- Copyright -->
+			<div class="mt-8 border-t border-(--azul-muy-claro) pt-5 md:mt-10 md:pt-6">
+				<p class:list={[texto.textGris, "text-center text-xs"]}>
+					© {anio} A-Linea. Todos los derechos reservados.
+				</p>
+			</div>
+		</div>
+	</div>
+</footer>

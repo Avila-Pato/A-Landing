@@ -1,0 +1,24 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+
+// https://astro.build/config
+export default defineConfig({
+  // Escucha en IPv4 e IPv6 (0.0.0.0), necesario para que el túnel de cloudflared llegue al dev server.
+  server: { host: true },
+  vite: {
+    plugins: [tailwindcss()],
+    server: {
+       allowedHosts: ['.trycloudflare.com'],
+      // Solo en `astro dev`: reenvía /mailsender/* a MailSender para probar en local
+      // sin depender del CORS de fn-mail-oriont. En producción se llama directo.
+      proxy: {
+        '/mailsender': {
+          target: 'https://fn-mail-oriont.azurewebsites.net',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/mailsender/, '/api'),
+        },
+      },
+    },
+  },
+});

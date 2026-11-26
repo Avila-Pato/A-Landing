@@ -1,0 +1,60 @@
+---
+// Globos e íconos decorativos de fondo, repartidos detrás de las secciones.
+// Se ubica dentro de un contenedor "relative isolate" y queda detrás (-z-10).
+// Posiciones en % del contenedor; tamaños en vw para que escalen con la pantalla.
+const globos = [
+  { top: "1%", left: "-6%", size: "22vw", opacity: 0.55 },
+  { top: "6%", left: "82%", size: "16vw", opacity: 0.45 },
+  { top: "20%", left: "40%", size: "9vw", opacity: 0.35 },
+  { top: "30%", left: "-4%", size: "14vw", opacity: 0.45 },
+  { top: "34%", left: "88%", size: "20vw", opacity: 0.5 },
+  { top: "50%", left: "55%", size: "8vw", opacity: 0.3 },
+  { top: "60%", left: "4%", size: "18vw", opacity: 0.45 },
+  { top: "70%", left: "78%", size: "12vw", opacity: 0.4 },
+  { top: "84%", left: "30%", size: "15vw", opacity: 0.4 },
+  { top: "90%", left: "90%", size: "17vw", opacity: 0.45 },
+];
+
+// Íconos de línea relacionados con la web (alineador, diente, destello).
+// Trazos en viewBox 0 0 100 100, se dibujan solo con contorno.
+const trazos = {
+  alineador:
+    "M12 22c0 40 16 64 38 64s38-24 38-64 M28 24c0 28 9 46 22 46s22-18 22-46 M12 22l16 2 M88 22l-16 2 M17 44l14-3 M25 62l11-7 M38 75l6-9 M62 75l-6-9 M75 62l-11-7 M83 44l-14-3",
+  diente:
+    "M30 10C19 10 10 19 10 33c0 15 7 22 11 35 4 15 5 27 12 27s8-16 17-16 10 16 17 16 8-12 12-27c4-13 11-20 11-35 0-14-9-23-20-23-7 0-13 5-20 5S37 10 30 10Z",
+  destello:
+    "M50 8c3 24 18 39 42 42-24 3-39 18-42 42-3-24-18-39-42-42 24-3 39-18 42-42Z",
+};
+
+const iconos: { icono: keyof typeof trazos; top: string; left: string; size: string; rot?: number }[] = [
+  { icono: "alineador", top: "3%", left: "88%", size: "9vw", rot: -12 },
+  { icono: "destello", top: "16%", left: "3%", size: "3vw" },
+  { icono: "diente", top: "62%", left: "90%", size: "7vw", rot: 10 },
+  { icono: "destello", top: "74%", left: "48%", size: "2.5vw" },
+  { icono: "alineador", top: "88%", left: "2%", size: "8vw", rot: 8 },
+];
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+  {globos.map((g) => (
+    <span
+      class="absolute rounded-full bg-radial-[at_30%_30%] from-(--azul-muy-claro) to-(--azul-muy-claro)/20 blur-[2px]"
+      style={`top:${g.top};left:${g.left};width:${g.size};height:${g.size};opacity:${g.opacity}`}
+    ></span>
+  ))}
+
+  {iconos.map((i) => (
+    <svg
+      class="absolute hidden text-(--azul-principal) opacity-15 md:block"
+      style={`top:${i.top};left:${i.left};width:${i.size};height:${i.size};rotate:${i.rot ?? 0}deg`}
+      viewBox="0 0 100 100"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d={trazos[i.icono]} />
+    </svg>
+  ))}
+</div>

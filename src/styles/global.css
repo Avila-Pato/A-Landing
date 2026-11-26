@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "./constants/paletas.css";
+
+/* ── Tipografía: Inter variable ──────────────────────────
+   Un solo archivo trae todos los grosores (100–900) y los tamaños ópticos
+   (18pt/24pt/28pt): el navegador elige el óptico según el font-size. */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-variable.woff2") format("woff2-variations"),
+       url("../assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-variable-italic.woff2") format("woff2-variations"),
+       url("../assets/fonts/inter-variable-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  font-optical-sizing: auto;
+  /* Deja espacio para la barra fija al saltar a una sección (#beneficios, #contacto…) */
+  scroll-padding-top: 5.5rem;
+}

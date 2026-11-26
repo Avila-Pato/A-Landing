@@ -1,0 +1,230 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import iconoDiente from "../../assets/images/landing_odontologia/Diente II.webp";
+import iconoAlineador from "../../assets/images/landing_odontologia/alineador{.webp";
+import iconoSoporte from "../../assets/images/landing_odontologia/soporte.webp";
+import iconoUbicacion from "../../assets/images/landing_odontologia/Icono Ubicacion.webp";
+import { layout, texto, seccion } from "../../styles/constants/clases";
+
+interface Beneficio {
+  dato: string; // cifra destacada (3D, 100%…)
+  titulo: string;
+  texto: string;
+  icono: ImageMetadata;
+}
+
+const beneficios: Beneficio[] = [
+  {
+    dato: "3D",
+    titulo: "Plataforma de planificación",
+    texto: "Cada paso se desarrolla con un plan 3D personalizado.",
+    icono: iconoDiente,
+  },
+  {
+    dato: "100%",
+    titulo: "Alineadores a medida",
+    texto: "Fabricados con alta precisión y moldeados a tu medida.",
+    icono: iconoAlineador,
+  },
+  {
+    dato: "24/7",
+    titulo: "Soporte profesional",
+    texto: "Acompañamiento en todas las etapas del tratamiento.",
+    icono: iconoSoporte,
+  },
+  {
+    dato: "+120",
+    titulo: "Cobertura nacional",
+    texto: "Acceso a una red dental en Chile.",
+    icono: iconoUbicacion,
+  },
+];
+
+// Los íconos (negros, fondo transparente) se usan como máscara y se pintan con el azul de la marca
+const iconos = await Promise.all(
+  beneficios.map(
+    async (b) =>
+      (await getImage({ src: b.icono, width: 96, format: "webp" })).src,
+  ),
+);
+---
+
+<section id="beneficios" class:list={[layout.seccion]}>
+  <div class={layout.contenido}>
+    <div class="mx-auto mb-12 max-w-5xl text-center lg:mb-16">
+      <!-- <p class:list={[texto.primario, "mb-3 text-sm font-semibold uppercase tracking-[0.18em]"]}>
+      Por qué A-Linea
+    </p> -->
+      <h2 class:list={[seccion.titulo, "text-(--second-color) tracking-tight"]}>
+        Amplía las posibilidades de tu consulta con{" "}
+        <span class={texto.primario}>A-Linea</span>
+      </h2>
+      <p
+        class:list={[
+          texto.apagado,
+          "mx-auto mt-4 max-w-3xl text-base md:text-lg leading-relaxed",
+        ]}
+      >
+        Te acompañamos con tecnología, soporte y planificación para que puedas
+        usar alineadores transparentes con seguridad y confianza.
+      </p>
+    </div>
+
+    <!-- Línea de tiempo: en desktop los datos alternan arriba/abajo de una línea con íconos.
+       Cada columna es una grilla de 3 filas (1fr / ícono / 1fr), así el ícono queda siempre
+       a media altura y la línea horizontal (top-1/2) pasa por todos. -->
+    <ol
+      class="relative isolate grid w-full list-none 
+    grid-cols-1
+   gap-10 sm:grid-cols-2
+   lg:grid-cols-4 lg:gap-12 "
+    >
+      <span
+        aria-hidden="true"
+        class="absolute inset-x-0 top-1/2 -z-10 hidden h-px bg-(--azul-suave) lg:block"
+      ></span>
+
+      {beneficios.map((b, i) => {
+        const datoArriba = i % 2 === 0;
+        const dato = (
+          <p
+            class:list={[
+              texto.primario,
+              "text-5xl font-light leading-none tracking-tight ",
+            ]}
+          >
+            {b.dato}
+          </p>
+        );
+        const textos = (
+          <div>
+            <h3 class="text-base md:text-lg font-bold text-(--second-color)">
+              {b.titulo}
+            </h3>
+            <p
+              class:list={[
+                texto.textGris,
+                "mt-1 max-w-xs text-sm md:text-base leading-snug",
+              ]}
+            >
+              {b.texto}
+            </p>
+          </div>
+        );
+        return (
+          <li class="relative flex flex-row flex-wrap items-center gap-3 lg:grid lg:items-stretch 
+          lg:grid-rows-[1fr_auto_1fr] lg:gap-0
+           odd:-translate-x-4 even:translate-x-4  odd:bg-[#f3f8fd] even:bg-white
+            rounded-3xl shadow-[0_8px_24px_-12px_rgba(30,80,140,0.18)] lg:shadow-none
+            lg:translate-x-0! lg:bg-transparent! p-4 lg:p-0">
+            <!-- Arriba de la línea (en móvil: orden ícono → dato → textos) -->
+            <div
+              class:list={[
+                "lg:order-none lg:self-end lg:pb-5",
+                datoArriba ? "order-2" : "order-3 basis-full",
+              ]}
+            >
+              {datoArriba ? dato : textos}
+            </div>
+
+            <!-- Conector punteado hacia la siguiente tarjeta (solo móvil, alterna dirección por el zigzag) -->
+            {i < beneficios.length - 1 && (
+              <svg
+                class="pointer-events-none absolute inset-x-0 top-full block h-10 w-full sm:hidden"
+                viewBox="0 0 300 40"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d={i % 2 === 0 ? "M60 0 C60 24, 240 16, 240 40" : "M240 0 C240 24, 60 16, 60 40"}
+                  fill="none"
+                  stroke="#a9c8ea"
+                  stroke-width="1.5"
+                  stroke-dasharray="4 4"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+            )}
+
+            <span class="order-1 flex size-12 items-center  justify-center rounded-full border border-(--azul-suave) bg-(--blanco) lg:order-none">
+              <span
+                aria-hidden="true"
+                class="block size-6 bg-(--azul-principal)"
+                style={`mask: url("${iconos[i]}") center / contain no-repeat; -webkit-mask: url("${iconos[i]}") center / contain no-repeat;`}
+              />
+            </span>
+
+            <!-- Abajo de la línea -->
+            <div
+              class:list={[
+                "lg:order-none lg:self-start lg:pt-5",
+                datoArriba ? "order-3 basis-full" : "order-2",
+              ]}
+            >
+              {datoArriba ? textos : dato}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const sec = document.getElementById("beneficios");
+    if (!sec) return;
+
+    const items = sec.querySelectorAll<HTMLElement>("[data-zz]");
+    const reducir = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducir || !("IntersectionObserver" in window)) return;
+
+    const ocultas: Record<string, string[]> = {
+      izq: ["opacity-0", "-translate-x-8"],
+      der: ["opacity-0", "translate-x-8"],
+      arriba: ["opacity-0", "-translate-y-8"],
+      abajo: ["opacity-0", "translate-y-8"],
+    };
+    const clasesDe = (el: HTMLElement) => ocultas[el.dataset.zz ?? ""] ?? [];
+
+    items.forEach((el) => {
+      el.classList.add("transition", "duration-700", "ease-out", ...clasesDe(el));
+    });
+
+    // Lee data-contar, data-prefijo y data-sufijo del elemento
+    const contar = (el: HTMLElement) => {
+      const fin = Number(el.dataset.contar);
+      if (Number.isNaN(fin)) return;
+      const pre = el.dataset.prefijo ?? "";
+      const suf = el.dataset.sufijo ?? "";
+
+      let t0: number | undefined;
+      const paso = (t: number) => {
+        t0 ??= t;
+        const p = Math.min((t - t0) / 1200, 1);
+        el.textContent = pre + Math.round(fin * (1 - (1 - p) ** 3)) + suf;
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement;
+
+          el.classList.remove(...clasesDe(el));
+          const n = el.querySelector<HTMLElement>("[data-contar]");
+          if (n) contar(n);
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.3 },
+    );
+    items.forEach((el) => obs.observe(el));
+  })();
+</script>

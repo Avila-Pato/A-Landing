@@ -1,0 +1,22 @@
+:root {
+
+    /* Margen lateral común: todas las secciones usan el mismo ancho que el hero */
+    --page-gutter: clamp(1.25rem, 5vw, 6rem);
+
+    /* ── Paleta de marca ── */
+    --azul-principal: #4088C6;
+    --celeste: #96D5F2;
+    --azul-suave: #B4D3F0;
+    --azul-muy-claro: #D8E8F8;
+    --blanco: #FFFFFF;
+
+    /* ── Alias usados en los componentes ── */
+    --paleta-primaria: var(--azul-muy-claro);
+    --paleta-secundaria: var(--blanco);
+    --paleta-terciaria: #333333;
+    --paleta-gris: #7F848A;
+    --texto-primario: var(--azul-principal);
+    --texto-secundario: var(--paleta-gris);
+    --second-color: #145E9D;
+
+}

@@ -1,0 +1,71 @@
+---
+import infoDoct from "../../assets/images/landing_odontologia/parner.jpg";
+
+import SplitSection from "../ui/SplitSection.astro";
+import type { Step, Marcador } from "../../types/types";
+
+const steps: Step[] = [
+  {
+    title: "Evalúas al paciente",
+    text: "Diagnóstico guiado con criterios A-Linea.",
+    icon: "consulta",
+  },
+  {
+    title: "Planificamos contigo",
+    text: "Plan digital que revisas y apruebas.",
+    icon: "escaneo",
+  },
+  {
+    title: "Fabricamos y enviamos",
+    text: "Alineadores a tu clínica, por etapas.",
+    icon: "paquete",
+  },
+  {
+    title: "Acompañas la evolución",
+    text: "Con respaldo de nuestro equipo clínico.",
+    icon: "evolucion",
+  },
+];
+
+// Etiquetas sobre la foto (coordenadas en % de la imagen cuadrada)
+const marcadores: Marcador[] = [
+  {
+    titulo: "Alineador a medida",
+    texto: "Plan 3D personalizado",
+    etiqueta: { x: 4, y: 5 },
+    desde: [30, 15],
+    punto: [36.5, 24.5], // extremo del alineador en la mano
+  },
+  {
+    titulo: "Planificación digital",
+    texto: "Diagnóstico y simulación 3D",
+    etiqueta: { x: 4, y: 22, lado: "derecha" },
+    desde: [87, 32],
+    punto: [92, 41], // pantalla con la radiografía
+  },
+  {
+    titulo: "Soporte profesional",
+    texto: "En todas las etapas",
+    etiqueta: { x: 61, y: 80 },
+    desde: [66, 80],
+    punto: [57, 68], // uniforme del odontólogo
+  },
+];
+---
+
+<SplitSection
+  id="odontologos"
+  image={infoDoct}
+  imageAlt="Odontólogo atendiendo a un paciente"
+  imagePosition="right"
+  eyebrow="Para odontólogos"
+  title="Ofrece alineadores <br class='hidden sm:block' />invisibles con <span class='text-(--texto-primario)'>A-Linea</span>"
+  subtitle="Tecnología, planificación digital y soporte clínico para sumar ortodoncia invisible a tu consulta."
+  steps={steps}
+  tabsPosition="right"
+  cta="Soy odontólogo/a"
+  ctaHref="#contacto"
+  ctaIcono="usuario"
+  hideImageOnMobile
+  marcadores={marcadores}
+/>
