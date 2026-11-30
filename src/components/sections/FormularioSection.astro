@@ -1,15 +1,9 @@
 ---
-import { getImage, Image } from "astro:assets";
+import { Image } from "astro:assets";
 import imagenFondo from "../../assets/images/landing_odontologia/2_fondo.png";
 import type { FormField } from "../../types/types";
 import { layout, texto, boton, formulario, seccion } from "../../styles/constants/clases";
 
-const fondoOptimizado = await getImage({
-	src: imagenFondo,
-	format: "webp",
-	width: 1600,
-	quality: 80,
-});
 
 const regiones = [
 	"Arica y Parinacota", "Tarapacá", "Antofagasta", "Atacama", "Coquimbo", "Valparaíso",
@@ -54,11 +48,15 @@ const turnstileSiteKey =
 			<Image src={imagenFondo} alt="" class="block h-full w-full object-cover object-[right_10%] scale-[1.3] origin-[100%_15%]" widths={[480, 720, 960, 1440]} sizes="100vw" />
 		</div>
 
-		<img
-			src={fondoOptimizado.src}
-			width={fondoOptimizado.attributes.width}
-			height={fondoOptimizado.attributes.height}
+		<!-- md+: foto cuadrada cuyo alto sigue al de la sección (~1100px de ancho en escritorio).
+		     Varios tamaños para que cada pantalla baje solo el que necesita -->
+		<Image
+			src={imagenFondo}
 			alt=""
+			format="webp"
+			quality={80}
+			widths={[800, 1100, 1400, 1800, 2200]}
+			sizes="(min-width: 1536px) 1300px, (min-width: 768px) 1100px, 1px"
 			loading="lazy"
 			decoding="async"
 			class="absolute right-0 top-[calc(-13%-46px)] -z-10 hidden h-[calc(140%+35px)] w-auto max-w-none md:block mask-[linear-gradient(to_right,transparent,black_25%)]"
