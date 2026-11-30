@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  // URL pública del sitio: se usa para armar URLs absolutas (canonical, og:image, og:url)
+  site: 'https://a-linea.cl',
   // Escucha en IPv4 e IPv6 (0.0.0.0), necesario para que el túnel de cloudflared llegue al dev server.
   server: { host: true },
   vite: {

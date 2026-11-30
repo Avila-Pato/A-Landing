@@ -1,0 +1,95 @@
+---
+// Estructura común de todas las páginas: <html>, <head> y <body>.
+// Lo propio de cada página (fuentes precargadas, scripts, JSON-LD…) va en el slot "head".
+// Los estilos globales se importan en cada página, porque cada diseño usa su propio CSS.
+
+// Valores de SEO por defecto: se usan cuando la página no manda los suyos
+const seoPorDefecto = {
+	title: "A-Linea | Alineadores invisibles en Chile",
+	// Máx. ~155 caracteres: Google corta lo que sobra con "…" y WhatsApp muestra solo 2-3 líneas.
+	// Un texto más largo queda en el HTML, pero no se ve completo al buscar ni al compartir.
+	description:
+		"A-Linea ofrece ortodoncia invisible en Chile con alineadores transparentes para transformar tu sonrisa de forma cómoda, discreta e innovadora.",
+	image: "/precentacion.jpeg", // archivo en public/ (se publica en la raíz, sin "/public")
+};
+
+// Datos de SEO de la página
+interface PropsDescripcion {
+	title?: string;
+	description?: string;
+	image?: string;
+	canonicalURL?: string;
+}
+
+// Props del componente: los de SEO + los propios del layout
+interface Props extends PropsDescripcion {
+	noindex?: boolean; // true en páginas de prueba para que Google no las muestre
+	bodyClass?: string;
+}
+
+const {
+	title = seoPorDefecto.title,
+	description = seoPorDefecto.description,
+	image = seoPorDefecto.image,
+	canonicalURL,
+	noindex = false,
+	bodyClass,
+} = Astro.props;
+
+// Base para las URLs absolutas. En `astro dev` se usa el dominio por el que entró la visita
+// (localhost o el túnel de Cloudflare), así la vista previa funciona al probar.
+// En el build se usa `site` de astro.config.mjs (https://a-linea.cl).
+// El túnel llega al servidor local por http, pero hacia afuera es https: si no es localhost/IP, se usa https.
+const esLocal = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(Astro.url.hostname);
+const base = import.meta.env.DEV
+	? `${esLocal ? Astro.url.protocol : "https:"}//${Astro.url.host}`
+	: (Astro.site ?? Astro.url);
+
+// Las redes sociales necesitan la URL completa de la imagen (https://…)
+const ogImage = new URL(image, base).href;
+const canonical = canonicalURL ?? new URL(Astro.url.pathname, base).href;
+---
+
+<html lang="es" class="scroll-smooth">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Ícono de la pestaña: logo de A-línea (generado desde src/assets/.../Logo AI Oficial SVG.webp) -->
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=2" />
+		<link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		{noindex && <meta name="robots" content="noindex" />}
+		<link rel="canonical" href={canonical} />
+
+		<!-- Open Graph (vista previa al compartir en WhatsApp, Facebook, LinkedIn) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_CL" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:secure_url" content={ogImage} />
+		<!-- Tamaño de la imagen: ayuda a WhatsApp/Facebook a mostrarla grande sin tener que descargarla primero.
+		     Si cambias la imagen por defecto, mantén 1200x630 o actualiza estos valores. -->
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={title} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="A-Linea" />
+
+		<!-- Twitter / X -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<slot name="head" />
+	</head>
+
+	<body class={bodyClass}>
+		<slot />
+	</body>
+</html>
