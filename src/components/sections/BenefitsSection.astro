@@ -41,11 +41,12 @@ const beneficios: Beneficio[] = [
   },
 ];
 
-// Los íconos (negros, fondo transparente) se usan como máscara y se pintan con el azul de la marca
+// Los íconos (negros, fondo transparente) se usan como máscara y se pintan con el azul de la marca.
+// Se muestran a 24px: 48px cubre pantallas de doble densidad sin bajar píxeles de más.
 const iconos = await Promise.all(
   beneficios.map(
     async (b) =>
-      (await getImage({ src: b.icono, width: 96, format: "webp" })).src,
+      (await getImage({ src: b.icono, width: 48, format: "webp" })).src,
   ),
 );
 ---
