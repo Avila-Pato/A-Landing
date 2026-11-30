@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+// URL final (con hash) de la fuente, para precargarla sin esperar a que llegue el CSS
+import interUrl from "../assets/fonts/inter-variable.woff2?url";
 import Navbar from "../components/layout/Navbar.astro";
 import Hero from "../components/sections/Hero.astro";
 import HeroVidrio from "../components/sections/HeroVidrio.astro";
@@ -19,6 +21,8 @@ import Burbujas from "../components/ui/Burbujas.astro";
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>A-Linea</title>
+		<!-- Precarga de Inter: se descarga en paralelo al CSS en vez de después (acorta la cadena crítica) -->
+		<link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
 		<!-- Aplica el hero elegido antes de pintar la página (sin parpadeo) -->
 		<script is:inline>
 			try { if (localStorage.getItem("hero-diseno") === "vidrio") document.documentElement.dataset.hero = "vidrio"; } catch {}
