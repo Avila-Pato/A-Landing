@@ -205,12 +205,12 @@ const iconos: Record<StepIcon, string> = {
                     id={`${uid}-tab-${i}`}
                     aria-controls={`${uid}-panel-${i}`}
                     aria-selected={i === 0 ? "true" : "false"}
-                    aria-label={`Paso ${i + 1}: ${step.title}`}
                     tabindex={i === 0 ? 0 : -1}
                     data-paso-tab
-                    class="flex size-14 cursor-pointer items-center justify-center rounded-xl border border-gray-200 bg-(--blanco) text-gray-400 transition-colors aria-selected:border-(--azul-principal) aria-selected:bg-(--azul-principal) aria-selected:font-semibold aria-selected:text-(--blanco)"
+                    class="flex size-14 cursor-pointer items-center justify-center rounded-xl border border-gray-200 bg-(--blanco) text-gray-500 transition-colors aria-selected:border-(--azul-texto) aria-selected:bg-(--azul-texto) aria-selected:font-semibold aria-selected:text-(--blanco)"
                   >
-                    {String(i + 1).padStart(2, "0")}
+                    <!-- El lector de pantalla oye "Paso 01: título"; el texto visible "01" queda incluido en el nombre -->
+                    <span class="sr-only">Paso </span>{String(i + 1).padStart(2, "0")}<span class="sr-only">: {step.title}</span>
                   </button>
                 ))}
               </div>
@@ -249,7 +249,7 @@ const iconos: Record<StepIcon, string> = {
                   <button
                     type="button"
                     data-paso-siguiente
-                    class="mt-auto self-start cursor-pointer pt-6 text-sm font-semibold text-(--azul-principal)"
+                    class="mt-auto self-start cursor-pointer pt-6 text-sm font-semibold text-(--azul-texto)"
                   >
                     {i < steps.length - 1
                       ? "Siguiente paso →"
@@ -302,7 +302,7 @@ const iconos: Record<StepIcon, string> = {
                 <span data-hero-version="actual" class="absolute top-2 left-2 rounded-md bg-white px-1.5 py-0.5 text-[14px] font-bold text-(--second-color)">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span data-hero-version="vidrio" class="hidden mb-1 text-sm font-bold text-(--azul-principal)">
+                <span data-hero-version="vidrio" class="hidden mb-1 text-sm font-bold text-(--azul-texto)">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 class="text-base font-bold leading-snug text-(--second-color)">

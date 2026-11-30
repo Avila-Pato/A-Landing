@@ -9,14 +9,17 @@
     --azul-suave: #B4D3F0;
     --azul-linea: #4088C6;
     --azul-muy-claro: #D8E8F8;
+    /* Azul para texto y fondos de botones con texto blanco: cumple contraste 4.5:1 (WCAG AA)
+       sobre blanco y sobre los celestes claros. --azul-principal queda para detalles decorativos */
+    --azul-texto: #2D6AA3;
     --blanco: #FFFFFF;
 
     /* ── Alias usados en los componentes ── */
     --paleta-primaria: var(--azul-muy-claro);
     --paleta-secundaria: var(--blanco);
     --paleta-terciaria: #333333;
-    --paleta-gris: #7F848A;
-    --texto-primario: var(--azul-principal);
+    --paleta-gris: #646A71; /* antes #7F848A: no llegaba a 4.5:1 sobre blanco */
+    --texto-primario: var(--azul-texto);
     --texto-secundario: var(--paleta-gris);
     --second-color: #145E9D;
 

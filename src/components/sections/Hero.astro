@@ -77,7 +77,7 @@ const stats = [
 
     <div class="w-full md:max-w-[36vw] md:text-[clamp(0.8rem,min(1.05vw,1.9svh),1.6rem)]">
       <!-- Etiqueta superior -->
-      <span class="mb-4 inline-flex items-center gap-[0.5em] rounded-full border border-(--azul-principal)/30 bg-(--azul-principal)/10 px-[0.9em] py-[0.35em] text-xs font-medium text-(--azul-principal) md:mb-[1.5em] md:text-[0.8em]">
+      <span class="mb-4 inline-flex items-center gap-[0.5em] rounded-full border border-(--azul-principal)/30 bg-(--azul-principal)/10 px-[0.9em] py-[0.35em] text-xs font-medium text-(--azul-texto) md:mb-[1.5em] md:text-[0.8em]">
         <svg aria-hidden="true" class="size-[1.15em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
         Ortodoncia invisible
       </span>
@@ -118,7 +118,7 @@ const stats = [
       >
         {stats.map((stat) => (
           <div class="flex flex-col items-center px-1 text-center md:items-start md:text-left md:px-0">
-            <h3 class="text-2xl md:text-[1.9em] leading-tight font-bold text-(--second-color)">{stat.numero}</h3>
+            <p class="text-2xl md:text-[1.9em] leading-tight font-bold text-(--second-color)">{stat.numero}</p>
             <p class:list={[texto.apagado, texto.font, "mt-0.5 text-sm leading-snug md:text-[0.8em]"]}>
               {stat.labelCorto}
             </p>
