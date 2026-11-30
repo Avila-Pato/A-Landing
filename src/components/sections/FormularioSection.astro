@@ -56,6 +56,8 @@ const turnstileSiteKey =
 
 		<img
 			src={fondoOptimizado.src}
+			width={fondoOptimizado.attributes.width}
+			height={fondoOptimizado.attributes.height}
 			alt=""
 			loading="lazy"
 			decoding="async"
@@ -130,7 +132,8 @@ const turnstileSiteKey =
 				     Turnstile en tema claro y ancho flexible para que combine con el formulario -->
 				<div class="col-span-2 flex flex-col gap-3 md:flex-row-reverse md:items-start md:gap-4">
 					<div class="group flex flex-col gap-1 md:w-[300px] md:shrink-0" data-campo="turnstile">
-						<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="es" data-theme="light" data-size="flexible"></div>
+						<!-- Reserva el alto del captcha (65px) antes de que cargue, para que el formulario no crezca y la foto no salte -->
+						<div class:list={["cf-turnstile", turnstileSiteKey && "min-h-[65px]"]} data-sitekey={turnstileSiteKey} data-language="es" data-theme="light" data-size="flexible"></div>
 						<p data-error class={formulario.error} aria-live="polite"></p>
 					</div>
 
