@@ -1,9 +1,13 @@
+import type { ImageMetadata } from "astro";
+
 export type StepIcon = "consulta" | "escaneo" | "paquete" | "evolucion";
 
 export interface Step {
   title: string;
   text: string;
   icon?: StepIcon; // ícono de la tarjeta de pasos en móvil
+  image?: ImageMetadata; // importada desde src/assets (no usar rutas en texto)
+  imagePosition?: string; // parte de la foto que se ve al recortar, ej. "top", "bottom", "center 20%"
 }
 
 export type FormFieldType = "text" | "email" | "tel" | "select";

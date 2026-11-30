@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Navbar from "../components/layout/Navbar.astro";
 import Hero from "../components/sections/Hero.astro";
+import HeroVidrio from "../components/sections/HeroVidrio.astro";
 import BenefitsSection from "../components/sections/BenefitsSection.astro";
 import ProcessSection from "../components/sections/ProcessSection.astro";
 import PartnerDentistas from "../components/sections/PartnerDentistas.astro";
@@ -18,13 +19,27 @@ import Burbujas from "../components/ui/Burbujas.astro";
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>A-Linea</title>
+		<!-- Aplica el hero elegido antes de pintar la página (sin parpadeo) -->
+		<script is:inline>
+			try { if (localStorage.getItem("hero-diseno") === "vidrio") document.documentElement.dataset.hero = "vidrio"; } catch {}
+		</script>
+		<style is:global>
+			html:not([data-hero="vidrio"]) [data-hero-version="vidrio"],
+			html[data-hero="vidrio"] [data-hero-version="actual"] { display: none; }
+			/* Elementos que vienen ocultos por defecto (ej. línea gris del footer) se muestran con el hero nuevo */
+			html[data-hero="vidrio"] [data-hero-version="vidrio"].hidden { display: block; }
+			/* El hero nuevo trae su propio menú: el Navbar fijo aparece solo al hacer scroll */
+			html[data-hero="vidrio"] [data-navbar]:not([data-scrolled]) { opacity: 0; pointer-events: none; }
+		</style>
 	</head>
 
 	<body>
 		<Navbar />
 
 		<main class="flex flex-col gap-16">
-			<Hero />
+			<!-- Dos versiones del hero; el botón flotante alterna cuál se ve -->
+			<div data-hero-version="actual"><Hero /></div>
+			<div data-hero-version="vidrio"><HeroVidrio agendaHref="https://yesno.wtf/" /></div>
 			<!-- Mismo gap que main: solo agrupa estas secciones para ponerles los globos de fondo -->
 			<div class="relative isolate flex flex-col gap-16 overflow-x-clip">
 				<Burbujas />
@@ -35,5 +50,31 @@ import Burbujas from "../components/ui/Burbujas.astro";
 			<FormularioSection />
 			<Footer />
 		</main>
+
+		<!-- Botón flotante para comparar los dos diseños del hero (recuerda la elección en este navegador) -->
+		<button
+			id="cambiar-hero"
+			type="button"
+			class="fixed right-4 bottom-4 z-50 cursor-pointer rounded-full bg-[#0d4f8f] px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#0a3f73] active:scale-95"
+		>
+			Ver nuevo diseño
+		</button>
+		<script>
+			const boton = document.getElementById("cambiar-hero")!;
+			const raiz = document.documentElement;
+
+			function actualizarTexto() {
+				boton.textContent = raiz.dataset.hero === "vidrio" ? "Ver diseño actual" : "Ver nuevo diseño";
+			}
+			actualizarTexto();
+
+			boton.addEventListener("click", () => {
+				const siguiente = raiz.dataset.hero === "vidrio" ? "actual" : "vidrio";
+				if (siguiente === "vidrio") raiz.dataset.hero = "vidrio";
+				else delete raiz.dataset.hero;
+				try { localStorage.setItem("hero-diseno", siguiente); } catch {}
+				actualizarTexto();
+			});
+		</script>
 	</body>
 </html>

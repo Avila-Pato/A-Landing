@@ -56,11 +56,14 @@ const turnstileSiteKey =
 
 		<img
 			src={fondoOptimizado.src}
+			width={fondoOptimizado.attributes.width}
+			height={fondoOptimizado.attributes.height}
 			alt=""
 			loading="lazy"
 			decoding="async"
 			class="absolute right-0 top-[calc(-13%-46px)] -z-10 hidden h-[calc(140%+35px)] w-auto max-w-none md:block mask-[linear-gradient(to_right,transparent,black_25%)]"
 		/>
+
 
 	<div class="px-4 pt-4 pb-6 md:px-12 md:pt-24 md:pb-14">
 		<div class="flex w-full max-w-2xl flex-col items-start gap-5 md:gap-8 md:translate-x-24">
@@ -123,14 +126,14 @@ const turnstileSiteKey =
 					<input id="_hp" name="_hp" type="text" tabindex="-1" autocomplete="off" />
 				</div>
 
-				<!-- Botón y Turnstile en una fila (desde md): el botón a la izquierda llena el espacio, con la
-				     misma altura del widget (65px), y el widget a su ancho (300px) a la derecha. Va con
-				     flex-row-reverse para que en el código (y al tabular) el Turnstile siga antes del botón.
+				<!-- Turnstile y botón en una fila (desde md): el widget a su ancho (300px) a la izquierda y el
+				     botón a la derecha llenando el espacio, con la misma altura del widget (65px).
 				     En celular van uno sobre otro, a lo ancho.
 				     Turnstile en tema claro y ancho flexible para que combine con el formulario -->
-				<div class="col-span-2 flex flex-col gap-3 md:flex-row-reverse md:items-start md:gap-4">
+				<div class="col-span-2 flex flex-col gap-3 md:flex-row md:items-start md:gap-4">
 					<div class="group flex flex-col gap-1 md:w-[300px] md:shrink-0" data-campo="turnstile">
-						<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="es" data-theme="light" data-size="flexible"></div>
+						<!-- Reserva el alto del captcha (65px) antes de que cargue, para que el formulario no crezca y la foto no salte -->
+						<div class:list={["cf-turnstile", turnstileSiteKey && "min-h-[65px]"]} data-sitekey={turnstileSiteKey} data-language="es" data-theme="light" data-size="flexible"></div>
 						<p data-error class={formulario.error} aria-live="polite"></p>
 					</div>
 

@@ -1,5 +1,9 @@
 ---
 import infosection from "../../assets/images/landing_odontologia/Image.webp";
+import imagenEvaluacion from "../../assets/images/landing_odontologia/Consulta dental moderna con tablet 1.png";
+import imagenEscaneo from "../../assets/images/landing_odontologia/1391 1.png";
+import imagenAlineadores from "../../assets/images/landing_odontologia/Cabecera.png";
+import imagenSeguimiento from "../../assets/images/landing_odontologia/3748 1.png";
 
 import SplitSection from "../ui/SplitSection.astro";
 import type { Step, Marcador } from "../../types/types";
@@ -8,22 +12,27 @@ const steps: Step[] = [
   {
     title: "Evaluación inicial",
     text: "Conoce las opciones disponibles para tu sonrisa.",
-    icon: "consulta",
+    image: imagenEvaluacion,
+    imagePosition: "center 20%",
+    icon: "consulta", // vista movil
   },
   {
     title: "Escaneo y planificación",
     text: "Se estudia tu caso para diseñar un tratamiento personalizado.",
-    icon: "escaneo",
+    image: imagenEscaneo,
+    icon: "escaneo", // vista movil
   },
   {
     title: "Recibe tus alineadores",
     text: "Comienza siguiendo las indicaciones de tu profesional.",
-    icon: "paquete",
+    image: imagenAlineadores,
+    icon: "paquete", // vista movil
   },
   {
     title: "Seguimiento de tu evolución",
     text: "Tu profesional dental supervisa el avance del tratamiento.",
-    icon: "evolucion",
+    image: imagenSeguimiento,
+    icon: "evolucion", // vista movil
   },
 ];
 

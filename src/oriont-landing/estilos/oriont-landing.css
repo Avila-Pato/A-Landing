@@ -5,5 +5,5 @@
 
 @theme {
   /* max-w-8xl: Tailwind llega hasta 7xl (80rem); este es un paso más (1408px) */
-  --container-8xl: 88rem;
+  --container-8xl: 90rem;
 }

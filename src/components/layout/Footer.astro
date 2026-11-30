@@ -16,7 +16,9 @@ const anio = new Date().getFullYear();
 <footer class="w-full">
 	<!-- Ondas de borde a borde: dos líneas de la paleta. El viewBox se estira al ancho
 	     (preserveAspectRatio none) y non-scaling-stroke mantiene el grosor parejo. -->
+	<!-- data-hero-version: con el hero nuevo (botón "Ver hero nuevo" de index) las ondas se cambian por una línea gris recta -->
 	<svg
+		data-hero-version="actual"
 		aria-hidden="true"
 		class="block h-12 w-full md:h-16"
 		viewBox="0 0 1440 80"
@@ -35,6 +37,8 @@ const anio = new Date().getFullYear();
 
 	<div class:list={[layout.seccion, "pt-6 pb-8 md:pt-8"]}>
 		<div class={layout.contenido}>
+			<!-- Línea gris recta (solo con el hero nuevo), mismo ancho que la del copyright -->
+			<div data-hero-version="vidrio" aria-hidden="true" class="hidden mb-8 border-t border-(--azul-muy-claro) md:mb-10"></div>
 			<!-- Móvil: todo centrado y compacto. md+: marca a la izquierda y condiciones a la derecha -->
 			<div class="flex flex-col items-center gap-8 text-center md:flex-row md:items-start md:justify-between md:gap-10 md:text-left">
 				<!-- Marca: logo + descripción -->

@@ -52,11 +52,11 @@ const uid = `pasos-${id ?? Math.random().toString(36).slice(2, 8)}`;
 // Íconos de línea (viewBox 24x24) para la tarjeta de pasos en móvil
 const iconos: Record<StepIcon, string> = {
   consulta: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z M8 12h.01 M12 12h.01 M16 12h.01",
-  escaneo: "M3 7V5a2 2 0 0 1 2-2h2 M17 3h2a2 2 0 0 1 2 2v2 M21 17v2a2 2 0 0 1-2 2h-2 M7 21H5a2 2 0 0 1-2-2v-2 M7 12h10",
+  escaneo:
+    "M3 7V5a2 2 0 0 1 2-2h2 M17 3h2a2 2 0 0 1 2 2v2 M21 17v2a2 2 0 0 1-2 2h-2 M7 21H5a2 2 0 0 1-2-2v-2 M7 12h10",
   paquete: "M21 8 12 3 3 8l9 5 9-5Z M3 8v8l9 5 9-5V8 M12 13v8",
   evolucion: "M22 7l-8.5 8.5-5-5L2 17 M16 7h6v6",
 };
-
 ---
 
 <section id={id} class={layout.seccion}>
@@ -68,10 +68,18 @@ const iconos: Record<StepIcon, string> = {
     ]}
   >
     <!-- Imagen acotada (~45% del ancho) para que quede en proporción con el texto -->
-    <div class:list={["relative w-full lg:w-[45%] lg:shrink-0", hideImageOnMobile && "hidden md:block"]}>
+    <div
+      class:list={[
+        "relative w-full lg:w-[45%] lg:shrink-0",
+        hideImageOnMobile && "hidden md:block",
+      ]}
+    >
       <Image
         src={image}
-        class:list={[seccion.imagen, "block w-full h-auto aspect-[4/3] object-cover lg:aspect-square"]}
+        class:list={[
+          seccion.imagen,
+          "block w-full h-auto aspect-[4/3] object-cover lg:aspect-square",
+        ]}
         alt={imageAlt}
         widths={[480, 720, 960]}
         sizes="(min-width: 1024px) 520px, 100vw"
@@ -82,11 +90,22 @@ const iconos: Record<StepIcon, string> = {
       {marcadores.length > 0 && (
         <div class="pointer-events-none absolute inset-0 hidden lg:block">
           <!-- Líneas y puntos: decorativos -->
-          <svg aria-hidden="true" class="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <svg
+            aria-hidden="true"
+            class="absolute inset-0 size-full"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
             {marcadores.map((m) => (
               <line
-                x1={m.desde[0]} y1={m.desde[1]} x2={m.punto[0]} y2={m.punto[1]}
-                stroke="white" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"
+                x1={m.desde[0]}
+                y1={m.desde[1]}
+                x2={m.punto[0]}
+                y2={m.punto[1]}
+                stroke="white"
+                stroke-width="1.5"
+                stroke-dasharray="3 4"
+                stroke-linecap="round"
                 vector-effect="non-scaling-stroke"
               />
             ))}
@@ -106,8 +125,12 @@ const iconos: Record<StepIcon, string> = {
                 class="pointer-events-auto absolute select-text rounded-xl bg-(--blanco)/95 px-4 py-2.5 shadow-lg backdrop-blur-sm"
                 style={`top:${m.etiqueta.y}%;${m.etiqueta.lado === "derecha" ? "right" : "left"}:${m.etiqueta.x}%`}
               >
-                <p class="text-sm xl:text-base font-bold leading-tight text-(--second-color)">{m.titulo}</p>
-                <p class="text-xs xl:text-sm leading-tight text-(--paleta-gris)">{m.texto}</p>
+                <p class="text-sm xl:text-base font-bold leading-tight text-(--second-color)">
+                  {m.titulo}
+                </p>
+                <p class="text-xs xl:text-sm leading-tight text-(--paleta-gris)">
+                  {m.texto}
+                </p>
               </li>
             ))}
           </ul>
@@ -115,7 +138,9 @@ const iconos: Record<StepIcon, string> = {
       )}
     </div>
 
-    <div class:list={["flex flex-1 items-center", diente && "relative isolate"]}>
+    <div
+      class:list={["flex flex-1 items-center", diente && "relative isolate"]}
+    >
       {diente && (
         <svg
           aria-hidden="true"
@@ -132,126 +157,188 @@ const iconos: Record<StepIcon, string> = {
         </svg>
       )}
       <div class="flex w-full flex-col items-start">
-      {
-        eyebrow && (
-          <p class:list={[texto.primario, "mb-3 text-sm font-semibold uppercase tracking-[0.18em]"]}>
+        {eyebrow && (
+          <p
+            class:list={[
+              texto.primario,
+              "mb-3 text-sm font-semibold uppercase tracking-[0.18em]",
+            ]}
+          >
             {eyebrow}
           </p>
-        )
-      }
+        )}
 
-      <h2
-        class:list={[seccion.titulo, "text-(--second-color) tracking-tight"]}
-        set:html={title}
-      />
+        <h2
+          class:list={[seccion.titulo, "text-(--second-color) tracking-tight"]}
+          set:html={title}
+        />
 
-      {
-        subtitle && (
+        {subtitle && (
           <p
             class:list={[texto.apagado, seccion.subtitulo, "mt-4"]}
             set:html={subtitle}
           />
-        )
-      }
+        )}
 
-      <!-- Móvil: pestañas numeradas a la izquierda y una tarjeta con el paso elegido -->
-      {mobileTabs && (
-      <div data-pasos class="mt-8 w-full md:hidden">
-        <p class="mb-3 text-lg font-bold text-(--second-color)">{stepsLabel}</p>
-        <div class:list={["flex gap-3", tabsPosition === "right" && "flex-row-reverse"]}>
-          <div role="tablist" aria-label={stepsLabel} aria-orientation="vertical" class="flex shrink-0 flex-col gap-2 ">
-            {steps.map((step, i) => (
-              <button
-                type="button"
-                role="tab"
-                id={`${uid}-tab-${i}`}
-                aria-controls={`${uid}-panel-${i}`}
-                aria-selected={i === 0 ? "true" : "false"}
-                aria-label={`Paso ${i + 1}: ${step.title}`}
-                tabindex={i === 0 ? 0 : -1}
-                data-paso-tab
-                class="flex size-14 cursor-pointer items-center justify-center rounded-xl border border-gray-200 bg-(--blanco) text-gray-400 transition-colors aria-selected:border-(--azul-principal) aria-selected:bg-(--azul-principal) aria-selected:font-semibold aria-selected:text-(--blanco)"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </button>
-            ))}
-          </div>
-
-          {steps.map((step, i) => (
+        <!-- Móvil: pestañas numeradas a la izquierda y una tarjeta con el paso elegido -->
+        {mobileTabs && (
+          <div data-pasos class="mt-8 w-full md:hidden">
+            <p class="mb-3 text-lg font-bold text-(--second-color)">
+              {stepsLabel}
+            </p>
             <div
-              role="tabpanel"
-              id={`${uid}-panel-${i}`}
-              aria-labelledby={`${uid}-tab-${i}`}
-              hidden={i !== 0}
-              data-paso-panel
-              class="flex flex-1 flex-col rounded-2xl bg-(--azul-muy-claro)/60 p-4"
+              class:list={[
+                "flex gap-3",
+                tabsPosition === "right" && "flex-row-reverse",
+              ]}
             >
-              {step.icon && (
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-7 text-(--azul-principal)">
-                  <path d={iconos[step.icon]} />
-                </svg>
-              )}
-              <h3 class="mt-4 text-lg font-bold leading-snug text-(--second-color)">{step.title}</h3>
-              <p class:list={[texto.textGris, "mt-1 text-base leading-snug"]}>{step.text}</p>
-              <button
-                type="button"
-                data-paso-siguiente
-                class="mt-auto self-start cursor-pointer pt-6 text-sm font-semibold text-(--azul-principal)"
+              <div
+                role="tablist"
+                aria-label={stepsLabel}
+                aria-orientation="vertical"
+                class="flex shrink-0 flex-col gap-2"
               >
-                {i < steps.length - 1 ? "Siguiente paso →" : "Volver al inicio ↺"}
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
-      )}
+                {steps.map((step, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`${uid}-tab-${i}`}
+                    aria-controls={`${uid}-panel-${i}`}
+                    aria-selected={i === 0 ? "true" : "false"}
+                    aria-label={`Paso ${i + 1}: ${step.title}`}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-paso-tab
+                    class="flex size-14 cursor-pointer items-center justify-center rounded-xl border border-gray-200 bg-(--blanco) text-gray-400 transition-colors aria-selected:border-(--azul-principal) aria-selected:bg-(--azul-principal) aria-selected:font-semibold aria-selected:text-(--blanco)"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </button>
+                ))}
+              </div>
 
-      <!-- Pasos en grilla 2x2 numerada (en md+, o también en móvil si no hay pestañas) -->
-      <hr class:list={["mt-8 w-full border-t border-(--azul-muy-claro)", mobileTabs && "hidden md:block"]} />
-      <!-- Cards: cabecera celeste con globos, ícono en círculo blanco y número; debajo título y texto.
+              {steps.map((step, i) => (
+                <div
+                  role="tabpanel"
+                  id={`${uid}-panel-${i}`}
+                  aria-labelledby={`${uid}-tab-${i}`}
+                  hidden={i !== 0}
+                  data-paso-panel
+                  class="flex flex-1 flex-col rounded-2xl bg-(--azul-muy-claro)/60 p-4"
+                >
+                  {step.icon && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="size-7 text-(--azul-principal)"
+                    >
+                      <path d={iconos[step.icon]} />
+                    </svg>
+                  )}
+                  <h3 class="mt-4 text-lg font-bold leading-snug text-(--second-color)">
+                    {step.title}
+                  </h3>
+                  <p
+                    class:list={[texto.textGris, "mt-1 text-base leading-snug"]}
+                  >
+                    {step.text}
+                  </p>
+                  <button
+                    type="button"
+                    data-paso-siguiente
+                    class="mt-auto self-start cursor-pointer pt-6 text-sm font-semibold text-(--azul-principal)"
+                  >
+                    {i < steps.length - 1
+                      ? "Siguiente paso →"
+                      : "Volver al inicio ↺"}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Pasos en grilla 2x2 numerada (en md+, o también en móvil si no hay pestañas) -->
+        <hr
+          class:list={[
+            "mt-8 w-full border-t border-(--azul-muy-claro)",
+            mobileTabs && "hidden md:block",
+          ]}
+        />
+        <!-- Cards: cabecera celeste con globos, ícono en círculo blanco y número; debajo título y texto.
            Entre las dos cards de cada fila, una línea punteada con puntos en los extremos (01→02, 03→04). -->
-      <ol class:list={["mt-8 w-full list-none grid-cols-2 gap-x-8 gap-y-5 max-w-3xl", mobileTabs ? "hidden md:grid" : "grid"]}>
-        {steps.map((step, i) => (
-          <li class="relative flex flex-col overflow-visible rounded-2xl bg-white p-1.5 shadow-[0_8px_24px_rgb(20_94_157/0.10)]">
-            <!-- Cabecera ilustrada -->
-            <div class="relative flex h-20 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-(--azul-muy-claro) to-(--azul-suave)/60">
-              <span aria-hidden="true" class="absolute top-2 left-3 size-5 rounded-full bg-white/50"></span>
-              <span aria-hidden="true" class="absolute top-2 right-8 size-2 rounded-full bg-white/60"></span>
-              <span aria-hidden="true" class="absolute right-4 bottom-2 size-7 rounded-full bg-white/40"></span>
-              <span class="grid size-14 place-items-center rounded-full bg-white text-(--azul-principal) shadow-sm">
-                {step.icon && (
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5.5">
-                    <path d={iconos[step.icon]} />
-                  </svg>
+        <ol
+          class:list={[
+            "mt-8 w-full list-none grid-cols-2 gap-x-8 gap-y-5 max-w-3xl",
+            mobileTabs ? "hidden md:grid" : "grid",
+          ]}
+        >
+          {steps.map((step, i) => (
+            <li class="relative flex flex-col overflow-visible  rounded-2xl bg-white p-1.5 shadow-[0_8px_24px_rgb(20_94_157/0.10)]">
+              <!-- Cabecera ilustrada -->
+              <div class="relative flex h-30 items-center  justify-center overflow-hidden rounded-xl bg-linear-to-br from-(--azul-muy-claro) to-(--azul-suave)/60">
+                {step.image && (
+                  <Image
+                    src={step.image}
+                    alt=""
+                    aria-hidden="true"
+                    widths={[240, 480]}
+                    sizes="(min-width: 768px) 240px, 50vw"
+                    class="absolute inset-0 size-full object-cover"
+                    style={
+                      step.imagePosition &&
+                      `object-position: ${step.imagePosition}`
+                    }
+                  />
                 )}
-              </span>
-              <span class="absolute bottom-2 left-2 rounded-md bg-white px-1.5 py-0.5 text-[11px] font-bold text-(--second-color)">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            </div>
+              </div>
 
-            <div class="px-2 pt-3 pb-2">
-              <h3 class="text-base font-bold leading-snug text-(--second-color)">{step.title}</h3>
-              <p class:list={[texto.textGris, "mt-0.5 text-sm leading-snug"]}>{step.text}</p>
-            </div>
+              <div class="px-2 pt-3 pb-2">
+                <!-- Número: con el hero actual va en una etiqueta sobre la foto;
+                     con el hero nuevo (botón de index) va en azul arriba del título -->
+                <span data-hero-version="actual" class="absolute top-2 left-2 rounded-md bg-white px-1.5 py-0.5 text-[14px] font-bold text-(--second-color)">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span data-hero-version="vidrio" class="hidden mb-1 text-sm font-bold text-(--azul-principal)">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 class="text-base font-bold leading-snug text-(--second-color)">
+                  {step.title}
+                </h3>
 
-            <!-- Conector hacia la card de la derecha (solo la columna izquierda) -->
-            {i % 2 === 0 && i < steps.length - 1 && (
-              <span aria-hidden="true" class="absolute top-11.5 -right-8 flex w-8 items-center">
-                <span class="size-2 shrink-0 rounded-full bg-(--azul-principal)"></span>
-                <span class="flex-1 border-t-2 border-dashed border-(--azul-suave)"></span>
-                <span class="size-2 shrink-0 rounded-full bg-(--azul-principal)"></span>
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
+                <p class:list={[texto.textGris, "mt-0.5 text-sm leading-snug"]}>
+                  {step.text}
+                </p>
+              </div>
 
-      <!-- Con pestañas, en móvil el botón va a ancho completo -->
-      <div class:list={["mt-8", mobileTabs && "w-full md:w-auto"]}>
-        <Button href={ctaHref} icono={ctaIcono} class={mobileTabs ? "max-md:w-full" : undefined}>{cta}</Button>
-      </div>
+              <!-- Conector hacia la card de la derecha (solo la columna izquierda) -->
+              {i % 2 === 0 && i < steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  class="absolute top-11.5 -right-8 flex w-8 items-center"
+                >
+                  <span class="size-2 shrink-0 rounded-full bg-(--azul-principal)"></span>
+                  <span class="flex-1 border-t-2 border-dashed border-(--azul-suave)"></span>
+                  <span class="size-2 shrink-0 rounded-full bg-(--azul-principal)"></span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
 
+        <!-- Con pestañas, en móvil el botón va a ancho completo -->
+        <div class:list={["mt-8", mobileTabs && "w-full md:w-auto"]}>
+          <Button
+            href={ctaHref}
+            icono={ctaIcono}
+            class={mobileTabs ? "max-md:w-full" : undefined}
+          >
+            {cta}
+          </Button>
+        </div>
       </div>
     </div>
   </div>
@@ -260,8 +347,12 @@ const iconos: Record<StepIcon, string> = {
 <script>
   // Pestañas de pasos (móvil). Funciona para cada sección que use SplitSection.
   document.querySelectorAll<HTMLElement>("[data-pasos]").forEach((bloque) => {
-    const tabs = [...bloque.querySelectorAll<HTMLButtonElement>("[data-paso-tab]")];
-    const paneles = [...bloque.querySelectorAll<HTMLElement>("[data-paso-panel]")];
+    const tabs = [
+      ...bloque.querySelectorAll<HTMLButtonElement>("[data-paso-tab]"),
+    ];
+    const paneles = [
+      ...bloque.querySelectorAll<HTMLElement>("[data-paso-panel]"),
+    ];
 
     function elegir(i: number, enfocar = false) {
       tabs.forEach((t, j) => {
@@ -285,7 +376,9 @@ const iconos: Record<StepIcon, string> = {
 
     // "Siguiente paso": avanza; en el último vuelve al primero
     paneles.forEach((p, i) =>
-      p.querySelector("[data-paso-siguiente]")?.addEventListener("click", () => elegir((i + 1) % paneles.length)),
+      p
+        .querySelector("[data-paso-siguiente]")
+        ?.addEventListener("click", () => elegir((i + 1) % paneles.length)),
     );
   });
 </script>

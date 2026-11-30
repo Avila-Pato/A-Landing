@@ -13,10 +13,10 @@ const { href, variante = "claro", type = "button", class: className, ...rest } =
 const esExterno = !!href && /^https?:\/\//.test(href);
 
 const clases = [
-	"inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold leading-none text-(--second-color)",
+	// Texto en negrita (700) y borde azul fino, como en los diseños desktop y mobile
+	"inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-base font-bold leading-none text-(--second-color)",
 	"shadow-[0_6px_14px_rgb(20_94_157/0.22)] cursor-pointer transition duration-150 active:scale-95",
-	// Móvil: borde azul fino, como en el diseño mobile
-	"max-md:border max-md:border-(--azul-principal)",
+	"border border-(--azul-principal)",
 	variante === "claro"
 		? "bg-(--azul-muy-claro) hover:bg-(--azul-suave)"
 		: "bg-(--blanco) hover:bg-(--azul-muy-claro)",
