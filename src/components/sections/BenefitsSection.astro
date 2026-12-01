@@ -76,15 +76,19 @@ const iconos = await Promise.all(
        Cada columna es una grilla de 3 filas (1fr / ícono / 1fr), así el ícono queda siempre
        a media altura y la línea horizontal (top-1/2) pasa por todos. -->
     <ol
-      class="relative isolate grid w-full list-none 
-    grid-cols-1
-   gap-10 sm:grid-cols-2
-   lg:grid-cols-4 lg:gap-12 "
+      class="relative isolate grid w-full list-none
+              grid-cols-1
+              gap-10 sm:grid-cols-2
+              lg:grid-cols-4 lg:gap-12"
     >
-      <span
+    <span
         aria-hidden="true"
-        class="absolute inset-x-0 top-1/2 -z-10 hidden h-px bg-(--azul-linea) lg:block"
-      ></span>
+        class="absolute inset-x-0 top-1/2 -z-10 hidden h-px bg-(--azul-linea)
+              before:absolute before:left-0 before:top-1/2 before:size-2 before:-translate-y-1/2 before:rounded-full before:bg-(--azul-linea)
+              after:absolute after:right-0 after:top-1/2 after:size-2 after:-translate-y-1/2 after:rounded-full after:bg-(--azul-linea)
+              lg:block "
+      >
+    </span>
 
       {beneficios.map((b, i) => {
         const datoArriba = i % 2 === 0;
@@ -116,12 +120,14 @@ const iconos = await Promise.all(
           </div>
         );
         return (
-          <li class="relative flex flex-row flex-wrap items-center gap-3 lg:grid lg:items-stretch
+          <li
+            class="relative flex flex-row flex-wrap items-center gap-3 lg:grid lg:items-stretch
           lg:grid-rows-[1fr_auto_1fr] lg:gap-0
            max-sm:w-[calc(100%-2rem)] max-sm:odd:justify-self-start max-sm:even:justify-self-end
            odd:bg-[#f3f8fd] even:bg-white
             rounded-3xl border border-(--azul-linea) shadow-[0_10px_28px_-10px_rgba(30,80,140,0.28)] lg:border-0 lg:shadow-none
-            lg:bg-transparent! p-4 lg:p-0">
+            lg:bg-transparent! p-4 lg:p-0"
+          >
             <!-- Arriba de la línea (en móvil: orden ícono → dato → textos) -->
             <div
               class:list={[
@@ -141,7 +147,11 @@ const iconos = await Promise.all(
                 aria-hidden="true"
               >
                 <path
-                  d={i % 2 === 0 ? "M60 0 C60 24, 240 16, 240 40" : "M240 0 C240 24, 60 16, 60 40"}
+                  d={
+                    i % 2 === 0
+                      ? "M60 0 C60 24, 240 16, 240 40"
+                      : "M240 0 C240 24, 60 16, 60 40"
+                  }
                   fill="none"
                   stroke="#a9c8ea"
                   stroke-width="1.5"
@@ -151,7 +161,7 @@ const iconos = await Promise.all(
               </svg>
             )}
 
-            <span class="order-1 flex size-12 items-center  justify-center rounded-full border border-(--azul-linea) bg-(--blanco) lg:order-none">
+            <span class="order-1 flex size-12 items-center justify-center rounded-full border border-(--azul-linea) bg-(--blanco) lg:order-none">
               <span
                 aria-hidden="true"
                 class="block size-6 bg-(--azul-principal)"
@@ -195,7 +205,12 @@ const iconos = await Promise.all(
     const clasesDe = (el: HTMLElement) => ocultas[el.dataset.zz ?? ""] ?? [];
 
     items.forEach((el) => {
-      el.classList.add("transition", "duration-700", "ease-out", ...clasesDe(el));
+      el.classList.add(
+        "transition",
+        "duration-700",
+        "ease-out",
+        ...clasesDe(el),
+      );
     });
 
     // Lee data-contar, data-prefijo y data-sufijo del elemento

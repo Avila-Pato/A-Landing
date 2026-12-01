@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Button from "./Button.astro";
+import ImagenParallax from "./ImagenParallax.astro";
 import type { Step, StepIcon, Marcador } from "../../types/types";
 import { layout, texto, seccion } from "../../styles/constants/clases";
 
@@ -24,6 +25,7 @@ interface Props {
   mobileTabs?: boolean; // false = en móvil se mantiene la grilla 2x2 (sin pestañas)
   tabsPosition?: "left" | "right"; // lado de los números 01–04 en móvil
   diente?: boolean; // Diente de línea grande y tenue detrás del texto, a la derecha (solo decorativo)
+  parallax?: string; // Prueba: foto de public/images con efecto de profundidad en vez de `image` (ej. "/images/pacientes.jpg")
 }
 
 const {
@@ -44,6 +46,7 @@ const {
   mobileTabs = true,
   tabsPosition = "left",
   diente = false,
+  parallax,
 } = Astro.props;
 
 // Prefijo único para los ids de pestañas/paneles (hay dos secciones con pasos en la página)
@@ -74,16 +77,27 @@ const iconos: Record<StepIcon, string> = {
         hideImageOnMobile && "hidden md:block",
       ]}
     >
-      <Image
-        src={image}
-        class:list={[
-          seccion.imagen,
-          "block w-full h-auto aspect-[4/3] object-cover lg:aspect-square",
-        ]}
-        alt={imageAlt}
-        widths={[480, 720, 960]}
-        sizes="(min-width: 1024px) 520px, 100vw"
-      />
+      {parallax ? (
+        <ImagenParallax
+          src={parallax}
+          alt={imageAlt}
+          class:list={[
+            seccion.imagen,
+            "block w-full h-auto aspect-[4/3] object-cover lg:aspect-square",
+          ]}
+        />
+      ) : (
+        <Image
+          src={image}
+          class:list={[
+            seccion.imagen,
+            "block w-full h-auto aspect-[4/3] object-cover lg:aspect-square",
+          ]}
+          alt={imageAlt}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+        />
+      )}
 
       <!-- Marcadores sobre la foto. Las posiciones son % de la imagen cuadrada, por eso solo
            se muestran en desktop (lg), donde la foto es aspect-square y no se recorta. -->

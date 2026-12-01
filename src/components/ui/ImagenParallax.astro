@@ -1,0 +1,23 @@
+---
+// Foto con efecto de profundidad (img-auto-parallax): se mueve con el mouse en desktop y al inclinar el celular.
+// La foto debe estar en public/images/ (jpg o png). Su mapa de profundidad (foto.depth.png) lo genera
+// el plugin depthMaps de astro.config.mjs, así el navegador no tiene que calcularlo.
+// Si el navegador no soporta WebGPU, se ve la foto normal.
+interface Props {
+  src: string; // ej. "/images/pacientes.jpg"
+  alt: string;
+  class?: string;
+}
+
+const { src, alt, class: clase } = Astro.props;
+//guarda una nueva ruta de imagen, cambiando la extensión original png, jpg etc por .depth.png.
+const srcDepth = src.replace(/\.(jpe?g|png)$/i, ".depth.png");
+---
+
+<img-auto-parallax src={src} src-depth={srcDepth} alt={alt} loading="lazy" decoding="async" class={clase}
+></img-auto-parallax>
+
+<script>
+  // Registra la etiqueta <img-auto-parallax>. Solo se carga en las páginas que usan este componente.
+  import "img-auto-parallax/define";
+</script>

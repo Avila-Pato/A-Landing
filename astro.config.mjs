@@ -1,5 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+// Plugin de Vite que genera los mapas de profundidad (foto.depth.png) en el build
+import { depthMaps } from 'img-auto-parallax-build/vite';
+
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
@@ -13,7 +16,12 @@ export default defineConfig({
   server: { host: true },
 
   vite: {
-    plugins: [tailwindcss()],
+    optimizeDeps: {
+      exclude: ['img-auto-parallax', 'onnxruntime-web'],
+    },
+
+    plugins: [tailwindcss(), depthMaps({ include: 'public/images/*.{jpg,png}' })],
+
     server: {
        allowedHosts: ['.trycloudflare.com'],
       // Solo en `astro dev`: reenvía /mailsender/* a MailSender para probar en local
@@ -35,4 +43,5 @@ export default defineConfig({
       filter: (page) => !/\/(anterior|oriont-landing)\/?$/.test(page),
     }),
   ],
+  
 });
