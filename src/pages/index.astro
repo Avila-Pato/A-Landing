@@ -2,6 +2,7 @@
 // Incluye global.css + lo propio del diseño "oriont-landing" (sus secciones se usan en móvil)
 import "../oriont-landing/estilos/oriont-landing.css";
 import BaseLayout from "../components/layout/BaseLayout.astro";
+import DatosEstructurados from "../components/layout/DatosEstructurados.astro";
 // URL final (con hash) de la fuente, para precargarla sin esperar a que llegue el CSS
 import interUrl from "../assets/fonts/inter-variable.woff2?url";
 import Navbar from "../components/layout/Navbar.astro";
@@ -19,6 +20,8 @@ import FooterOriont from "../oriont-landing/layout/Footer.astro";
 
 <BaseLayout title="A-línea - Ortodoncia Invisible en Chile">
 	<Fragment slot="head">
+		<!-- Datos del negocio para Google (JSON-LD) -->
+		<DatosEstructurados />
 		<!-- Precarga de Inter: se descarga en paralelo al CSS en vez de después (acorta la cadena crítica) -->
 		<link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
 		<!-- Aplica el hero elegido antes de pintar la página (sin parpadeo) -->

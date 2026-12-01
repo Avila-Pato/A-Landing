@@ -1,0 +1,43 @@
+---
+// Datos estructurados (JSON-LD) para Google: describen qué es A-línea con el vocabulario de schema.org.
+// No se ven en la página. Se usan en la página principal (slot "head" del BaseLayout).
+//
+// Tipo "Organization": A-línea es una marca con cobertura nacional a través de odontólogos, no una
+// clínica con dirección física, así que no requiere dirección. Si más adelante hay consulta propia,
+// conviene pasar a "Dentist"/"LocalBusiness", que sí exige dirección.
+import { getImage } from "astro:assets";
+import Logo from "../../assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
+
+const sitio = Astro.site ?? Astro.url;
+
+// Google pide el logo como URL absoluta, en un formato estándar y de al menos 112x112 px
+const logo = await getImage({ src: Logo, format: "png", width: 512 });
+
+const organizacion = {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	"@id": new URL("/#organizacion", sitio).href,
+	name: "A-línea",
+	alternateName: "A-Linea",
+	url: new URL("/", sitio).href,
+	logo: new URL(logo.src, sitio).href,
+	description:
+		"A-Linea ofrece ortodoncia invisible en Chile con alineadores transparentes para transformar tu sonrisa de forma cómoda, discreta e innovadora.",
+	areaServed: { "@type": "Country", name: "Chile" },
+	// Pendiente: agregar cuando estén los datos
+	// sameAs: ["https://www.instagram.com/...", "https://www.facebook.com/..."],
+	// contactPoint: { "@type": "ContactPoint", telephone: "+56 9 ...", contactType: "customer service", availableLanguage: "es" },
+};
+
+const sitioWeb = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: "A-línea",
+	url: new URL("/", sitio).href,
+	inLanguage: "es-CL",
+	publisher: { "@id": organizacion["@id"] },
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(organizacion)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(sitioWeb)} />

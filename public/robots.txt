@@ -1,0 +1,7 @@
+# Permite que los buscadores lean todo el sitio.
+# Las páginas de prueba (/anterior, /oriont-landing) se excluyen con <meta name="robots" content="noindex">,
+# no aquí: si se bloquearan en este archivo, Google no podría leer ese noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://a-linea.cl/sitemap-index.xml

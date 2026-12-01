@@ -2,12 +2,16 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
+import sitemap from '@astrojs/sitemap';
+
 // https://astro.build/config
 export default defineConfig({
   // URL pública del sitio: se usa para armar URLs absolutas (canonical, og:image, og:url)
   site: 'https://a-linea.cl',
+
   // Escucha en IPv4 e IPv6 (0.0.0.0), necesario para que el túnel de cloudflared llegue al dev server.
   server: { host: true },
+
   vite: {
     plugins: [tailwindcss()],
     server: {
@@ -23,4 +27,12 @@ export default defineConfig({
       },
     },
   },
+
+  // Sitemap para Google (se genera en el build: /sitemap-index.xml).
+  // Se excluyen las páginas de prueba, que además llevan noindex.
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(anterior|oriont-landing)\/?$/.test(page),
+    }),
+  ],
 });

@@ -63,6 +63,7 @@ const canonical = canonicalURL ?? new URL(Astro.url.pathname, base).href;
 		{description && <meta name="description" content={description} />}
 		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
 
 		<!-- Open Graph (vista previa al compartir en WhatsApp, Facebook, LinkedIn) -->
 		<meta property="og:type" content="website" />
