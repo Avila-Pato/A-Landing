@@ -21,6 +21,9 @@ const campos: FormField[] = [
 const control =
 	"w-full rounded-lg border border-(--celeste) bg-white px-4 py-3.5 text-base md:rounded-md md:border-(--azul-suave) md:px-3 md:py-2.5 md:text-sm text-gray-700 placeholder:text-gray-400 focus:border-(--azul-principal) focus:outline-none focus:ring-2 focus:ring-(--azul-principal)/30 group-data-[invalid]:border-red-500";
 
+// id de la sección: en la página principal se usa otro para no repetir el del diseño original
+const { id = "contacto" } = Astro.props as { id?: string };
+
 // Site key pública de Turnstile. En dev, si no hay .env, usa la clave de prueba oficial de Cloudflare.
 const turnstileSiteKey =
 	import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? "1x00000000000000000000AA" : "");
@@ -29,7 +32,7 @@ const turnstileSiteKey =
 <!-- Fondo celeste con la foto a la derecha que se funde hacia la izquierda; formulario en tarjeta de vidrio -->
 <!-- Móvil: título azul sobre blanco; debajo la foto de borde a borde (cara grande arriba) con el formulario de vidrio encima.
      md+: bloque celeste redondeado con la foto de fondo y el formulario a la izquierda -->
-<section id="contacto" class="w-full md:px-(--page-gutter)">
+<section id={id} class="w-full md:px-(--page-gutter)">
 	<!-- md+: bloque cerrado al mismo ancho que las demás secciones -->
 	<div class="relative isolate mx-auto max-w-8xl md:overflow-hidden md:rounded-3xl md:bg-linear-to-b md:from-(--azul-suave) md:via-(--celeste)/70 md:to-(--azul-suave)">
 	<!-- md+: la foto cubre todo el bloque (su fondo ya es celeste): la persona queda grande a la derecha y
@@ -152,7 +155,8 @@ const turnstileSiteKey =
 	const textoBoton = submitLabel?.textContent ?? "";
 
 	// ── Toast ──────────────────────────────────────────────
-	const toast = document.querySelector<HTMLDivElement>("[data-toast]");
+	// Se busca dentro de esta sección: la página principal puede tener otro formulario con su propio toast
+	const toast = form?.closest("section")?.querySelector<HTMLDivElement>("[data-toast]") ?? null;
 	const toastIcon = toast?.querySelector<HTMLSpanElement>("[data-toast-icon]");
 	const toastMsg = toast?.querySelector<HTMLParagraphElement>("[data-toast-msg]");
 	const VISIBLE = ["opacity-100", "translate-y-0", "pointer-events-auto"];
@@ -188,15 +192,16 @@ const turnstileSiteKey =
 
 	// ── Turnstile diferido: se carga cuando el formulario se acerca a la pantalla ──
 	function cargarTurnstile() {
-		if (document.querySelector("script[data-turnstile]")) return;
 		// Móvil: la verificación se mueve fuera de la tarjeta (debajo de la foto) antes de dibujarla
 		const slotMovil = form?.querySelector<HTMLElement>("[data-turnstile-movil]");
 		const bloqueTurnstile = form?.querySelector<HTMLElement>('[data-campo="turnstile"]');
 		if (slotMovil && bloqueTurnstile && window.matchMedia("(max-width: 47.99rem)").matches) {
 			slotMovil.appendChild(bloqueTurnstile);
 		}
-		const widget = document.querySelector<HTMLElement>(".cf-turnstile");
-		if (widget && widget.clientWidth < 300) widget.dataset.size = "compact";
+		const widget = form?.querySelector<HTMLElement>(".cf-turnstile");
+		if (widget && widget.clientWidth > 0 && widget.clientWidth < 300) widget.dataset.size = "compact"; // 0 = oculto (otro diseño)
+		// El script de Cloudflare se carga una sola vez y dibuja todos los .cf-turnstile de la página
+		if (document.querySelector("script[data-turnstile]")) return;
 		const s = document.createElement("script");
 		s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 		s.async = true;
@@ -293,7 +298,7 @@ const turnstileSiteKey =
 			console.error(err);
 			showStatus("error", "No se pudo enviar. Inténtalo de nuevo.");
 		} finally {
-			window.turnstile?.reset();
+			window.turnstile?.reset(form.querySelector<HTMLElement>(".cf-turnstile") ?? undefined);
 			setLoading(false);
 		}
 	});

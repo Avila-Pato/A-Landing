@@ -181,8 +181,8 @@ const turnstileSiteKey =
 	const form = document.getElementById("form-contacto") as HTMLFormElement | null;
 	const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-	// Toast
-	const toast = document.querySelector<HTMLDivElement>("[data-toast]");
+	// Toast (dentro de esta sección: la página puede tener otro formulario con su propio toast)
+	const toast = form?.closest("section")?.querySelector<HTMLDivElement>("[data-toast]") ?? null;
 	const toastIcon = toast?.querySelector<HTMLSpanElement>("[data-toast-icon]");
 	const toastMsg = toast?.querySelector<HTMLParagraphElement>("[data-toast-msg]");
 	const VISIBLE = ["opacity-100", "translate-y-0", "pointer-events-auto"];
@@ -225,12 +225,13 @@ const turnstileSiteKey =
 	// El script de Cloudflare se carga recién cuando el formulario se acerca a la pantalla
 	// (200px antes), así no pesa en la carga inicial. Al cargar, renderiza solo los .cf-turnstile.
 	function cargarTurnstile() {
-		if (document.querySelector("script[data-turnstile]")) return;
 		// El widget normal/flexible mide mínimo 300px: en celulares angostos la columna es más chica
 		// y quedaba cortado. Ahí se usa el compacto (150px). Se decide antes de cargar el script,
 		// que lee data-size al dibujarlo.
-		const widget = document.querySelector<HTMLElement>(".cf-turnstile");
-		if (widget && widget.clientWidth < 300) widget.dataset.size = "compact";
+		const widget = form?.querySelector<HTMLElement>(".cf-turnstile");
+		if (widget && widget.clientWidth > 0 && widget.clientWidth < 300) widget.dataset.size = "compact"; // 0 = oculto (otro diseño)
+		// El script de Cloudflare se carga una sola vez y dibuja todos los .cf-turnstile de la página
+		if (document.querySelector("script[data-turnstile]")) return;
 		const s = document.createElement("script");
 		s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 		s.async = true;
@@ -330,7 +331,7 @@ const turnstileSiteKey =
 			console.error(err);
 			showStatus("error", "No se pudo enviar. Inténtalo de nuevo.");
 		} finally {
-			window.turnstile?.reset(); // el token es de un solo uso
+			window.turnstile?.reset(form.querySelector<HTMLElement>(".cf-turnstile") ?? undefined); // el token es de un solo uso
 			setLoading(false);
 		}
 	});

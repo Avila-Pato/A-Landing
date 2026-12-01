@@ -3,58 +3,17 @@
 // y no modifica ningún archivo del diseño original (src/components, src/styles, src/pages/index.astro).
 import "./estilos/oriont-landing.css";
 import BaseLayout from "../components/layout/BaseLayout.astro";
-import imagenPaciente from "../assets/images/landing_odontologia/Image.webp";
-import imagenOdontologo from "../assets/images/landing_odontologia/parner.jpg";
 import Hero from "./secciones/Hero.astro";
-import Beneficios from "./secciones/Beneficios.astro";
-import BloqueImagenTexto from "./secciones/BloqueImagenTexto.astro";
-import Contacto from "./secciones/Contacto.astro";
+import SeccionesBajoHero from "./SeccionesBajoHero.astro";
 import Footer from "./layout/Footer.astro";
 
 const agendaHref = "https://yesno.wtf/";
-
-const pasosPaciente = [
-	{ titulo: "Evaluación inicial:", texto: "Conoce las opciones disponibles para tu sonrisa." },
-	{ titulo: "Escaneo y planificación digital:", texto: "Se estudia tu caso para diseñar un tratamiento personalizado." },
-	{ titulo: "Recibe tus alineadores:", texto: "Comienza tu tratamiento siguiendo las indicaciones profesionales." },
-	{ titulo: "Seguimiento de tu evolución:", texto: "Tu profesional dental supervisa el avance de tu tratamiento." },
-];
-
-const pasosOdontologo = [
-	{ titulo: "Evaluación del paciente", texto: "Identifica los casos que pueden ser tratados con alineadores." },
-	{ titulo: "Registro y planificación digital", texto: "Se desarrolla la planificación personalizada del caso." },
-	{ titulo: "Fabricación de los alineadores", texto: "Cada etapa se produce siguiendo el plan establecido." },
-	{ titulo: "Seguimiento clínico", texto: "Acompañas al paciente durante su evolución con el respaldo del sistema A-Línea." },
-];
 ---
 
 <BaseLayout title="A-Linea" bodyClass="bg-white" noindex>
 	<main class="flex flex-col gap-16 md:gap-24">
 		<Hero agendaHref={agendaHref} />
-		<Beneficios />
-		<BloqueImagenTexto
-			id="pacientes"
-			imagen={imagenPaciente}
-			imagenAlt="Persona sonriendo mientras sostiene un alineador transparente"
-			titulo="Tu nueva sonrisa,<br class='hidden md:block' /> paso a paso"
-			imagenMovil="oculta"
-			items={pasosPaciente}
-			cta="Agenda tu evaluación"
-			ctaHref={agendaHref}
-		/>
-		<BloqueImagenTexto
-			id="odontologos"
-			imagen={imagenOdontologo}
-			imagenAlt="Odontólogo sosteniendo un alineador en su consulta"
-			imagenLado="derecha"
-			titulo="Incorpora A-Línea a tu práctica"
-			subtitulo="Accede a tecnología, planificación digital y soporte para ofrecer alineadores transparentes a tus pacientes."
-			items={pasosOdontologo}
-			cta="Soy odontologo/a"
-			ctaBlancoMovil
-			ctaHref="#contacto"
-		/>
-		<Contacto />
+		<SeccionesBajoHero agendaHref={agendaHref} />
 	</main>
 	<Footer />
 </BaseLayout>

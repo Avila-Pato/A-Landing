@@ -13,13 +13,16 @@ const beneficios: { titulo: string; texto: string; icono: ImageMetadata }[] = [
 	{ titulo: "Cobertura nacional", texto: "Acceso a una red dental en Chile.", icono: iconoUbicacion },
 ];
 
+// id de la sección: en la página principal se usa otro para no repetir el del diseño original
+const { id = "beneficios" } = Astro.props as { id?: string };
+
 // Los íconos (negros, fondo transparente) se usan como máscara y se pintan con el azul de la marca
 const iconos = await Promise.all(
 	beneficios.map(async (b) => (await getImage({ src: b.icono, width: 96, format: "webp" })).src),
 );
 ---
 
-<section id="beneficios" class="w-full px-(--page-gutter)">
+<section id={id} class="w-full px-(--page-gutter)">
 	<div class="mx-auto max-w-8xl">
 		<header class="mx-auto max-w-3xl md:text-center">
 			<h2 class="text-[2rem] font-semibold leading-tight tracking-tight text-(--azul-principal) max-md:font-bold md:text-4xl lg:text-[2.6rem]">

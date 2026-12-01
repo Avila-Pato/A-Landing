@@ -1,5 +1,6 @@
 ---
-import "../styles/global.css";
+// Incluye global.css + lo propio del diseño "oriont-landing" (sus secciones se usan en móvil)
+import "../oriont-landing/estilos/oriont-landing.css";
 import BaseLayout from "../components/layout/BaseLayout.astro";
 // URL final (con hash) de la fuente, para precargarla sin esperar a que llegue el CSS
 import interUrl from "../assets/fonts/inter-variable.woff2?url";
@@ -12,6 +13,8 @@ import PartnerDentistas from "../components/sections/PartnerDentistas.astro";
 import FormularioSection from "../components/sections/FormularioSection.astro";
 import Footer from "../components/layout/Footer.astro";
 import Burbujas from "../components/ui/Burbujas.astro";
+import SeccionesBajoHero from "../oriont-landing/SeccionesBajoHero.astro";
+import FooterOriont from "../oriont-landing/layout/Footer.astro";
 ---
 
 <BaseLayout title="A-línea - Ortodoncia Invisible en Chile">
@@ -29,6 +32,14 @@ import Burbujas from "../components/ui/Burbujas.astro";
 			html[data-hero="vidrio"] [data-hero-version="vidrio"].hidden { display: block; }
 			/* El hero nuevo trae su propio menú: el Navbar fijo aparece solo al hacer scroll */
 			html[data-hero="vidrio"] [data-navbar]:not([data-scrolled]) { opacity: 0; pointer-events: none; }
+
+			/* Móvil: con el diseño nuevo, todo lo que va bajo el hero cambia a las secciones de "oriont-landing".
+			   En desktop siempre se ven las secciones originales. */
+			[data-movil="nuevo"] { display: none; }
+			@media (max-width: 47.99rem) {
+				html[data-hero="vidrio"] [data-movil="original"] { display: none; }
+				html[data-hero="vidrio"] [data-movil="nuevo"] { display: contents; }
+			}
 		</style>
 	</Fragment>
 	<Navbar />
@@ -37,15 +48,23 @@ import Burbujas from "../components/ui/Burbujas.astro";
 		<!-- Dos versiones del hero; el botón flotante alterna cuál se ve -->
 		<div data-hero-version="actual"><Hero /></div>
 		<div data-hero-version="vidrio"><HeroVidrio agendaHref="https://yesno.wtf/" /></div>
-		<!-- Mismo gap que main: solo agrupa estas secciones para ponerles los globos de fondo -->
-		<div class="relative isolate flex flex-col gap-16 overflow-x-clip">
-			<Burbujas />
-			<BenefitsSection />
-			<ProcessSection />
-			<PartnerDentistas />
+		<!-- Secciones del diseño original (desktop siempre; en móvil solo con el diseño actual) -->
+		<div data-movil="original" class="contents">
+			<!-- Mismo gap que main: solo agrupa estas secciones para ponerles los globos de fondo -->
+			<div class="relative isolate flex flex-col gap-16 overflow-x-clip">
+				<Burbujas />
+				<BenefitsSection />
+				<ProcessSection />
+				<PartnerDentistas />
+			</div>
+			<FormularioSection />
+			<Footer />
 		</div>
-		<FormularioSection />
-		<Footer />
+		<!-- Móvil con el diseño nuevo: secciones de "oriont-landing". Sus id llevan "-v2" para no repetir los del original -->
+		<div data-movil="nuevo">
+			<SeccionesBajoHero agendaHref="https://yesno.wtf/" sufijoId="-v2" />
+			<FooterOriont />
+		</div>
 	</main>
 
 	<!-- Botón flotante para comparar los dos diseños del hero (recuerda la elección en este navegador) -->
@@ -64,6 +83,20 @@ import Burbujas from "../components/ui/Burbujas.astro";
 			boton.textContent = raiz.dataset.hero === "vidrio" ? "Ver diseño actual" : "Ver nuevo diseño";
 		}
 		actualizarTexto();
+
+		// Links internos (#contacto, #pacientes…): si la sección original está oculta, ir a su versión "-v2"
+		document.addEventListener("click", (e) => {
+			const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+			const id = link?.getAttribute("href")?.slice(1);
+			if (!id) return;
+			const visible = (el: HTMLElement | null) => !!el && el.getClientRects().length > 0;
+			const original = document.getElementById(id);
+			const alternativa = document.getElementById(`${id}-v2`);
+			if (visible(original) || !visible(alternativa)) return;
+			e.preventDefault();
+			alternativa!.scrollIntoView({ behavior: "smooth" });
+			history.replaceState(null, "", `#${id}`);
+		});
 
 		boton.addEventListener("click", () => {
 			const siguiente = raiz.dataset.hero === "vidrio" ? "actual" : "vidrio";

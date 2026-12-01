@@ -88,6 +88,8 @@ const iconos = await Promise.all(
 
       {beneficios.map((b, i) => {
         const datoArriba = i % 2 === 0;
+        // Móvil: el efecto escalera se logra con tarjetas más angostas (no con translate), pegadas
+        // a la izquierda y a la derecha. Así no se salen del ancho y quedan alineadas con la imagen de abajo.
         const dato = (
           <p
             class:list={[
@@ -114,11 +116,12 @@ const iconos = await Promise.all(
           </div>
         );
         return (
-          <li class="relative flex flex-row flex-wrap items-center gap-3 lg:grid lg:items-stretch 
+          <li class="relative flex flex-row flex-wrap items-center gap-3 lg:grid lg:items-stretch
           lg:grid-rows-[1fr_auto_1fr] lg:gap-0
-           odd:-translate-x-4 even:translate-x-4  odd:bg-[#f3f8fd] even:bg-white
-            rounded-3xl shadow-[0_8px_24px_-12px_rgba(30,80,140,0.18)] lg:shadow-none
-            lg:translate-x-0! lg:bg-transparent! p-4 lg:p-0">
+           max-sm:w-[calc(100%-2rem)] max-sm:odd:justify-self-start max-sm:even:justify-self-end
+           odd:bg-[#f3f8fd] even:bg-white
+            rounded-3xl border border-(--azul-linea) shadow-[0_10px_28px_-10px_rgba(30,80,140,0.28)] lg:border-0 lg:shadow-none
+            lg:bg-transparent! p-4 lg:p-0">
             <!-- Arriba de la línea (en móvil: orden ícono → dato → textos) -->
             <div
               class:list={[

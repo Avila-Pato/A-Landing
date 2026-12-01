@@ -1,0 +1,57 @@
+---
+// Todo lo que va debajo del hero en el diseño "oriont-landing": beneficios, pacientes, odontólogos y contacto.
+// Lo usan /oriont-landing y la página principal (en móvil, al cambiar de diseño), así los textos viven en un solo lugar.
+import imagenPaciente from "../assets/images/landing_odontologia/Image.webp";
+import imagenOdontologo from "../assets/images/landing_odontologia/parner.jpg";
+import Beneficios from "./secciones/Beneficios.astro";
+import BloqueImagenTexto from "./secciones/BloqueImagenTexto.astro";
+import Contacto from "./secciones/Contacto.astro";
+
+interface Props {
+	agendaHref: string;
+	// Se agrega a los id de las secciones. En la página principal conviven con las del diseño original,
+	// que ya usan "beneficios", "pacientes", "odontologos" y "contacto".
+	sufijoId?: string;
+}
+
+const { agendaHref, sufijoId = "" } = Astro.props;
+
+const pasosPaciente = [
+	{ titulo: "Evaluación inicial:", texto: "Conoce las opciones disponibles para tu sonrisa." },
+	{ titulo: "Escaneo y planificación digital:", texto: "Se estudia tu caso para diseñar un tratamiento personalizado." },
+	{ titulo: "Recibe tus alineadores:", texto: "Comienza tu tratamiento siguiendo las indicaciones profesionales." },
+	{ titulo: "Seguimiento de tu evolución:", texto: "Tu profesional dental supervisa el avance de tu tratamiento." },
+];
+
+const pasosOdontologo = [
+	{ titulo: "Evaluación del paciente", texto: "Identifica los casos que pueden ser tratados con alineadores." },
+	{ titulo: "Registro y planificación digital", texto: "Se desarrolla la planificación personalizada del caso." },
+	{ titulo: "Fabricación de los alineadores", texto: "Cada etapa se produce siguiendo el plan establecido." },
+	{ titulo: "Seguimiento clínico", texto: "Acompañas al paciente durante su evolución con el respaldo del sistema A-Línea." },
+];
+---
+
+<Beneficios id={`beneficios${sufijoId}`} />
+<BloqueImagenTexto
+	id={`pacientes${sufijoId}`}
+	imagen={imagenPaciente}
+	imagenAlt="Persona sonriendo mientras sostiene un alineador transparente"
+	titulo="Tu nueva sonrisa,<br class='hidden md:block' /> paso a paso"
+	imagenMovil="oculta"
+	items={pasosPaciente}
+	cta="Agenda tu evaluación"
+	ctaHref={agendaHref}
+/>
+<BloqueImagenTexto
+	id={`odontologos${sufijoId}`}
+	imagen={imagenOdontologo}
+	imagenAlt="Odontólogo sosteniendo un alineador en su consulta"
+	imagenLado="derecha"
+	titulo="Incorpora A-Línea a tu práctica"
+	subtitulo="Accede a tecnología, planificación digital y soporte para ofrecer alineadores transparentes a tus pacientes."
+	items={pasosOdontologo}
+	cta="Soy odontologo/a"
+	ctaBlancoMovil
+	ctaHref="#contacto"
+/>
+<Contacto id={`contacto${sufijoId}`} />
