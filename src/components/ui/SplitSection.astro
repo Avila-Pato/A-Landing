@@ -102,7 +102,7 @@ const iconos: Record<StepIcon, string> = {
       <!-- Marcadores sobre la foto. Las posiciones son % de la imagen cuadrada, por eso solo
            se muestran en desktop (lg), donde la foto es aspect-square y no se recorta. -->
       {marcadores.length > 0 && (
-        <div class="pointer-events-none absolute inset-0 hidden lg:block">
+        <div data-marcadores class="pointer-events-none absolute inset-0 hidden lg:block transition-[translate] duration-150 ease-out">
           <!-- Líneas y puntos: decorativos -->
           <svg
             aria-hidden="true"
@@ -359,6 +359,34 @@ const iconos: Record<StepIcon, string> = {
 </section>
 
 <script>
+  // etiquetas moviendose el mouse junto ocn la img
+  document.querySelectorAll<HTMLElement>("[data-marcadores]").forEach((capa) => {
+    const caja = capa.parentElement as HTMLElement;
+    const foto = caja?.querySelector<HTMLImageElement>("img-auto-parallax");
+    if(!caja || !foto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+     // Misma fuerza que la foto, para que se muevan parejo
+    const fuerza = Number(foto.getAttribute("strength") ?? 0.03);
+    // Qué tan "adelante" están los puntos (0 = no se mueven, 1 = se mueven como lo más cercano de la foto)
+    const profundidad = 0.3;
+
+    caja.addEventListener("pointermove", (e) => {
+      const r = caja.getBoundingClientRect();
+      // Posición del mouse de -1 a 1 (centro = 0)
+      const x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      const px = -fuerza * profundidad * r.height; // negativo: se mueve al lado contrario del mouse
+      capa.style.translate = `${x * px}px ${y * px}px`;
+    });
+
+    // Al salir el mouse, vuelve a su lugar (igual que la foto con refocus)
+    caja.addEventListener("pointerleave", () => {
+      capa.style.translate = "0px 0px";
+    });
+  })
+
+
+
   // Pestañas de pasos (móvil). Funciona para cada sección que use SplitSection.
   document.querySelectorAll<HTMLElement>("[data-pasos]").forEach((bloque) => {
     const tabs = [

@@ -14,10 +14,43 @@ const { src, alt, class: clase } = Astro.props;
 const srcDepth = src.replace(/\.(jpe?g|png)$/i, ".depth.png");
 ---
 
-<img-auto-parallax src={src} src-depth={srcDepth} alt={alt} loading="lazy" decoding="async" class={clase}
-></img-auto-parallax>
+<img-auto-parallax
+  src={src}
+  src-depth={srcDepth}
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+  class={clase}
+  strength="0.035"
+  focus-depth="0.39"
+  defocus="0.12"
+  refocus
+  smoothing="110"
+>
+<!-- se ve mientras carga el script del efecto. al cargar, el componente usa su propia foto y esta se oculta sola -->
+<img src={src} alt={alt} loading="lazy" decoding="async" class="size-full rounded-[inherit] object-cover" />
+
+</img-auto-parallax>
 
 <script>
-  // Registra la etiqueta <img-auto-parallax>. Solo se carga en las páginas que usan este componente.
-  import "img-auto-parallax/define";
+  // El script del efecto pesa ~280 KB: se descarga solo cuando una foto está por aparecer en pantalla.
+
+  const fotos = document.querySelectorAll("img-auto-parallax");
+
+  const cargar = () => import("img-auto-parallax/define");
+
+  if("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+          if(!entries.some((e) => e.isIntersecting)) return;
+          observer.disconnect(); // basta con cargarlo 1 ves para todas las fotos
+          cargar();
+        },
+      { rootMargin: "400px" } // empieza a cargar cuando la foto está a 400px de entrar en pantalla 
+      )
+      fotos.forEach((foto) => observer.observe(foto));
+  } else {
+    cargar();
+  }
+ 
 </script>

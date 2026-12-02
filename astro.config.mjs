@@ -7,6 +7,32 @@ import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
 
+import { readdir, rm} from 'node:fs/promises';
+
+
+// img-auto-parallax trae modelos de IA para calcular la profundidad
+// en el navegador, como usamos src.depth nunca se descargan:
+// con esta funcion se borran del build para no subir los modelos en cada deploy
+
+
+
+/** @returns {import('astro').AstroIntegration} */
+function quitarModelosParallas() {
+  return {
+    name: 'quitar-modelos-parallax',
+    hooks: {
+      'astro:build:done': async ({ dir, logger}) => {
+        const carpeta = new URL('_astro/', dir);
+        const archivos = await readdir(carpeta);
+        const sobran = archivos.filter((f) => /\.(onnx|wasm)$/.test(f) || f.startsWith('ort.'));
+        await Promise.all(sobran.map((f) => rm(new URL(f, carpeta))));
+        logger.info(`Se borraron ${sobran.length} modelos de IA de img-auto-parallax del build`);
+      }
+    }
+  }
+}
+
+
 // https://astro.build/config
 export default defineConfig({
   // URL pública del sitio: se usa para armar URLs absolutas (canonical, og:image, og:url)
@@ -42,6 +68,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !/\/(anterior|oriont-landing)\/?$/.test(page),
     }),
+    quitarModelosParallas(),
   ],
   
 });
