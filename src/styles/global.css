@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "./constants/paletas.css";
+/* Poppins (títulos y botones), servida desde el propio sitio vía @fontsource: solo los grosores que se usan */
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
 
 
 /* ── Tipografía: Inter variable (Fontsource) ─────────────
@@ -11,7 +15,19 @@
 
 
 @theme {
---font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;}
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* font-display: Poppins para títulos y botones; el resto del texto sigue en Inter */
+  --font-display: "Poppins", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* tracking-tight más suave (Tailwind: -0.025em): con Poppins las letras de los títulos quedaban pegadas */
+  --tracking-tight: -0.01em;
+}
+
+/* Títulos en Poppins en todo el sitio */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
 
 html {
   font-optical-sizing: auto;

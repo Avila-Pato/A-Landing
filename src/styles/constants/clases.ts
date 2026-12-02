@@ -32,7 +32,7 @@ export const fondo = {
 
 // ── Botones ───────────────────────────────────────────────
 export const boton = {
-  base: "inline-block rounded-full font-semibold cursor-pointer transition duration-100 active:scale-95",
+  base: "inline-block rounded-full font-display font-semibold cursor-pointer transition duration-100 active:scale-95",
   borde: "border border-(--azul-principal)",
   texto: "text-(--second-color)",
   textoPrimario: "text-(--texto-primario)",
@@ -42,8 +42,8 @@ export const boton = {
   secundario: "bg-(--paleta-secundaria) hover:bg-(--paleta-primaria)",
   // Botones de acción homogéneos en toda la web: mismo alto, padding simétrico e ícono + texto centrados.
   // (el ícono lleva su propio ancho y el gap es fijo, así el contenido no queda corrido a un lado)
-  cta: "inline-flex items-center justify-center gap-[0.6em] rounded-full border border-(--azul-texto) bg-(--azul-texto) px-[1.75em] py-[0.85em] font-semibold leading-none text-white shadow-[0_6px_16px_rgb(20_94_157/0.25)] cursor-pointer transition duration-150 hover:bg-(--second-color) hover:border-(--second-color) active:scale-95",
-  ctaSecundario: "inline-flex items-center justify-center gap-[0.6em] rounded-full border border-(--azul-principal) bg-white px-[1.75em] py-[0.85em] font-semibold leading-none text-(--azul-texto) cursor-pointer transition duration-150 hover:bg-(--azul-muy-claro) active:scale-95",
+  cta: "inline-flex items-center justify-center gap-[0.6em] rounded-full border border-(--azul-texto) bg-(--azul-texto) px-[1.75em] py-[0.85em] font-display font-semibold leading-none text-white shadow-[0_6px_16px_rgb(20_94_157/0.25)] cursor-pointer transition duration-150 hover:bg-(--second-color) hover:border-(--second-color) active:scale-95",
+  ctaSecundario: "inline-flex items-center justify-center gap-[0.6em] rounded-full border border-(--azul-principal) bg-white px-[1.75em] py-[0.85em] font-display font-semibold leading-none text-(--azul-texto) cursor-pointer transition duration-150 hover:bg-(--azul-muy-claro) active:scale-95",
 };
 
 // ── Formulario ────────────────────────────────────────────
