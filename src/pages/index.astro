@@ -1,21 +1,21 @@
 ---
 // Incluye global.css + lo propio del diseño "oriont-landing" (sus secciones se usan en móvil)
-import "../oriont-landing/estilos/oriont-landing.css";
-import BaseLayout from "../components/layout/BaseLayout.astro";
-import DatosEstructurados from "../components/layout/DatosEstructurados.astro";
+import "@/oriont-landing/estilos/oriont-landing.css";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import DatosEstructurados from "@/components/layout/DatosEstructurados.astro";
 // URL final (con hash) de la fuente, para precargarla sin esperar a que llegue el CSS
 import interUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
-import Navbar from "../components/layout/Navbar.astro";
-import Hero from "../components/sections/Hero.astro";
-import HeroVidrio from "../components/sections/HeroVidrio.astro";
-import BenefitsSection from "../components/sections/BenefitsSection.astro";
-import ProcessSection from "../components/sections/ProcessSection.astro";
-import PartnerDentistas from "../components/sections/PartnerDentistas.astro";
-import FormularioSection from "../components/sections/FormularioSection.astro";
-import Footer from "../components/layout/Footer.astro";
-import Burbujas from "../components/ui/Burbujas.astro";
-import SeccionesBajoHero from "../oriont-landing/SeccionesBajoHero.astro";
-import FooterOriont from "../oriont-landing/layout/Footer.astro";
+import Navbar from "@/components/layout/Navbar.astro";
+import Hero from "@/components/sections/Hero.astro";
+import HeroVidrio from "@/components/sections/HeroVidrio.astro";
+import BenefitsSection from "@/components/sections/BenefitsSection.astro";
+import ProcessSection from "@/components/sections/ProcessSection.astro";
+import PartnerDentistas from "@/components/sections/PartnerDentistas.astro";
+import FormularioSection from "@/components/sections/FormularioSection.astro";
+import Footer from "@/components/layout/Footer.astro";
+import Burbujas from "@/components/ui/Burbujas.astro";
+import SeccionesBajoHero from "@/oriont-landing/SeccionesBajoHero.astro";
+import FooterOriont from "@/oriont-landing/layout/Footer.astro";
 ---
 
 <BaseLayout title="A-línea - Ortodoncia Invisible en Chile">

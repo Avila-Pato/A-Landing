@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import imagenFondo from "../../assets/images/landing_odontologia/2_fondo.png";
-import type { FormField } from "../../types/types";
-import { layout, texto, boton, formulario, seccion } from "../../styles/constants/clases";
+import imagenFondo from "@/assets/images/landing_odontologia/2_fondo.png";
+import type { FormField } from "@/types/types";
+// Site key pública de Turnstile (validada en astro.config.mjs; en dev viene de .env.development)
+import { PUBLIC_TURNSTILE_SITE_KEY as turnstileSiteKey } from "astro:env/client";
+import { layout, texto, boton, formulario, seccion } from "@/styles/constants/clases";
 
 
 const regiones = [
@@ -24,10 +26,7 @@ const labelMovil =
 	"max-md:static max-md:translate-y-0 max-md:rounded-none max-md:bg-transparent max-md:p-0 max-md:text-sm max-md:font-semibold max-md:leading-normal max-md:text-(--second-color) max-md:shadow-none";
 const inputMovil = "max-md:rounded-xl max-md:border-gray-200 max-md:py-3 max-md:placeholder:text-gray-400";
 
-// Site key pública de Turnstile. En dev, si no hay .env, usa la clave de prueba
-// oficial de Cloudflare (siempre pasa) para poder probar el flujo.
-const turnstileSiteKey =
-	import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? "1x00000000000000000000AA" : "");
+
 ---
 
 <!-- Móvil: una tarjeta blanca con la foto arriba (borde inferior curvo) y el formulario debajo.
@@ -169,7 +168,7 @@ const turnstileSiteKey =
 
 
 <script>
-	import { sendFormEmail } from "../../services/mailSender";
+	import { sendFormEmail } from "@/services/mailSender";
 
 	declare global {
 		interface Window {

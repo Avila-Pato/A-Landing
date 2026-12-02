@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -20,6 +21,8 @@
     "tailwindcss": "^4.3.4"
   },
   "devDependencies": {
-    "img-auto-parallax-build": "^0.2.1"
+    "@astrojs/check": "^0.9.12",
+    "img-auto-parallax-build": "^0.2.1",
+    "typescript": "^6.0.3"
   }
 }

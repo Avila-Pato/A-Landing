@@ -1,4 +1,4 @@
-import { MAILSENDER_URL, FROM_ALIAS, PROVIDER, LEAD_TO, TEMPLATE_B64 } from "../config/mailSender";
+import { MAILSENDER_URL, FROM_ALIAS, PROVIDER, LEAD_TO, TEMPLATE_B64 } from "@/config/mailSender";
 
 // Logs solo en `astro dev`; en producción no se imprime nada.
 const log = (...args: unknown[]) => import.meta.env.DEV && console.log("[MailSender]", ...args);

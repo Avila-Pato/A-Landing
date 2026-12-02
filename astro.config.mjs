@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 // Plugin de Vite que genera los mapas de profundidad (foto.depth.png) en el build
 import { depthMaps } from 'img-auto-parallax-build/vite';
 
@@ -40,6 +40,15 @@ export default defineConfig({
 
   // Escucha en IPv4 e IPv6 (0.0.0.0), necesario para que el túnel de cloudflared llegue al dev server.
   server: { host: true },
+
+  // Variables de entorno validadas: si falta una obligatoria, el build se detiene con un aviso.
+  // Valores: .env (producción/build) y .env.development (npm run dev).
+  env: {
+    schema: {
+      // Site key pública de Cloudflare Turnstile: sin ella el formulario no puede enviarse
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public' }),
+    },
+  },
 
   vite: {
     optimizeDeps: {

@@ -3,8 +3,8 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Button from "./Button.astro";
 import ImagenParallax from "./ImagenParallax.astro";
-import type { Step, StepIcon, Marcador } from "../../types/types";
-import { layout, texto, seccion } from "../../styles/constants/clases";
+import type { Step, StepIcon, Marcador } from "@/types/types";
+import { layout, texto, seccion } from "@/styles/constants/clases";
 
 interface Props {
   image: ImageMetadata;
@@ -311,8 +311,7 @@ const iconos: Record<StepIcon, string> = {
               </div>
 
               <div class="px-2 pt-3 pb-2">
-                <!-- Número: con el hero actual va en una etiqueta sobre la foto;
-                     con el hero nuevo (botón de index) va en azul arriba del título -->
+                <!-- Número: con el hero actual va en una etiqueta sobre la foto; con el hero nuevo (botón de index) va en azul arriba del título -->
                 <span data-hero-version="actual" class="absolute top-2 left-2 rounded-md bg-white px-1.5 py-0.5 text-[14px] font-bold text-(--second-color)">
                   {String(i + 1).padStart(2, "0")}
                 </span>

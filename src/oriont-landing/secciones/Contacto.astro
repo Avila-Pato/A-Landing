@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import imagenFondo from "../../assets/images/landing_odontologia/2_fondo.png";
-import type { FormField } from "../../types/types";
-import BotonClaro from "../ui/BotonClaro.astro";
+import imagenFondo from "@/assets/images/landing_odontologia/2_fondo.png";
+import type { FormField } from "@/types/types";
+// Site key pública de Turnstile (validada en astro.config.mjs; en dev viene de .env.development)
+import { PUBLIC_TURNSTILE_SITE_KEY as turnstileSiteKey } from "astro:env/client";
+import BotonClaro from "@/oriont-landing/ui/BotonClaro.astro";
 
 const regiones = [
 	"Arica y Parinacota", "Tarapacá", "Antofagasta", "Atacama", "Coquimbo", "Valparaíso",
@@ -24,9 +26,7 @@ const control =
 // id de la sección: en la página principal se usa otro para no repetir el del diseño original
 const { id = "contacto" } = Astro.props as { id?: string };
 
-// Site key pública de Turnstile. En dev, si no hay .env, usa la clave de prueba oficial de Cloudflare.
-const turnstileSiteKey =
-	import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? "1x00000000000000000000AA" : "");
+
 ---
 
 <!-- Fondo celeste con la foto a la derecha que se funde hacia la izquierda; formulario en tarjeta de vidrio -->
@@ -140,7 +140,7 @@ const turnstileSiteKey =
 </section>
 
 <script>
-	import { sendFormEmail } from "../../services/mailSender";
+	import { sendFormEmail } from "@/services/mailSender";
 
 	declare global {
 		interface Window {
