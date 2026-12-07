@@ -5,11 +5,11 @@
 
 // Valores de SEO por defecto: se usan cuando la página no manda los suyos
 const seoPorDefecto = {
-	title: "A-Linea | Alineadores invisibles en Chile",
+	title: "A-línea | Alineadores invisibles en Chile",
 	// Máx. ~155 caracteres: Google corta lo que sobra con "…" y WhatsApp muestra solo 2-3 líneas.
 	// Un texto más largo queda en el HTML, pero no se ve completo al buscar ni al compartir.
 	description:
-		"A-Linea ofrece ortodoncia invisible en Chile con alineadores transparentes para transformar tu sonrisa de forma cómoda, discreta e innovadora.",
+		"A-línea ofrece ortodoncia invisible en Chile con alineadores transparentes para transformar tu sonrisa de forma cómoda, discreta e innovadora.",
 	image: "/precentacion.jpeg", // archivo en public/ (se publica en la raíz, sin "/public")
 };
 
@@ -79,7 +79,7 @@ const canonical = canonicalURL ?? new URL(Astro.url.pathname, base).href;
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={title} />
 		<meta property="og:url" content={canonical} />
-		<meta property="og:site_name" content="A-Linea" />
+		<meta property="og:site_name" content="A-línea" />
 
 		<!-- Twitter / X -->
 		<meta name="twitter:card" content="summary_large_image" />

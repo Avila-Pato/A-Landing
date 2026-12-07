@@ -1,0 +1,52 @@
+---
+// Página de error 404: se muestra cuando alguien entra a una ruta que no existe.
+// En Azure Static Web Apps se activa con "responseOverrides" en public/staticwebapp.config.json.
+import "@/styles/global.css";
+import { Image } from "astro:assets";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import Button from "@/components/ui/Button.astro";
+import logoColor from "@/assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
+import { seccion, texto } from "@/styles/constants/clases";
+---
+
+<BaseLayout
+	title="Página no encontrada | A-línea"
+	description="La página que buscas no existe o cambió de dirección."
+	noindex
+	bodyClass="font-sans"
+>
+	<main
+		class="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-linear-to-b from-(--azul-muy-claro) to-white px-(--page-gutter) py-16 text-center"
+	>
+		<!-- Círculos difuminados de fondo (decorativos) -->
+		<div aria-hidden="true" class="pointer-events-none absolute -top-32 -left-32 -z-10 size-96 rounded-full bg-(--celeste) opacity-40 blur-3xl"></div>
+		<div aria-hidden="true" class="pointer-events-none absolute -right-24 -bottom-40 -z-10 size-112 rounded-full bg-(--azul-suave) opacity-50 blur-3xl"></div>
+
+		<a href="/" class="mb-10 inline-block" aria-label="A-línea, ir al inicio">
+			<Image src={logoColor} alt="A-línea" class="h-12 w-auto" loading="eager" />
+		</a>
+
+		<!-- "404" grande con degradado de marca -->
+		<p
+			aria-hidden="true"
+			class="bg-linear-to-br from-(--azul-principal) to-(--second-color) bg-clip-text font-display text-[clamp(6rem,22vw,13rem)] leading-none font-bold tracking-tight text-transparent select-none"
+		>
+			404
+		</p>
+
+		<h1 class:list={[seccion.titulo, texto.primario, "mt-4 max-w-2xl"]}>
+			Esta página no existe.
+		</h1>
+		<p class:list={[seccion.subtitulo, texto.secundario, "mt-4 max-w-xl"]}>
+			Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.
+			Tu sonrisa sigue en buenas manos: vuelve al inicio o agenda tu evaluación.
+		</p>
+
+		<div class="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+			<Button href="/" icono="flecha" class="w-full sm:w-auto">Volver al inicio</Button>
+			<Button href="/#contacto" variante="secundario" icono="calendario" class="w-full sm:w-auto">
+				Agendar evaluación
+			</Button>
+		</div>
+	</main>
+</BaseLayout>

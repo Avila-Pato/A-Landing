@@ -1,4 +1,5 @@
 ---
+import { AGENDA_URL } from "@/config/enlaces";
 // Incluye global.css + lo propio del diseño "oriont-landing" (sus secciones se usan en móvil)
 import "@/oriont-landing/estilos/oriont-landing.css";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
@@ -50,7 +51,7 @@ import FooterOriont from "@/oriont-landing/layout/Footer.astro";
 	<main class="flex flex-col gap-16">
 		<!-- Dos versiones del hero; el botón flotante alterna cuál se ve -->
 		<div data-hero-version="actual"><Hero /></div>
-		<div data-hero-version="vidrio"><HeroVidrio agendaHref="https://yesno.wtf/" /></div>
+		<div data-hero-version="vidrio"><HeroVidrio agendaHref={AGENDA_URL} /></div>
 		<!-- Secciones del diseño original (desktop siempre; en móvil solo con el diseño actual) -->
 		<div data-movil="original" class="contents">
 			<!-- Mismo gap que main: solo agrupa estas secciones para ponerles los globos de fondo -->
@@ -65,7 +66,7 @@ import FooterOriont from "@/oriont-landing/layout/Footer.astro";
 		</div>
 		<!-- Móvil con el diseño nuevo: secciones de "oriont-landing". Sus id llevan "-v2" para no repetir los del original -->
 		<div data-movil="nuevo">
-			<SeccionesBajoHero agendaHref="https://yesno.wtf/" sufijoId="-v2" />
+			<SeccionesBajoHero agendaHref={AGENDA_URL} sufijoId="-v2" />
 			<FooterOriont />
 		</div>
 	</main>

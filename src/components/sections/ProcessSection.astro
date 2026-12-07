@@ -1,4 +1,5 @@
 ---
+import { AGENDA_URL } from "@/config/enlaces";
 import infosection from "@/assets/images/landing_odontologia/Image.webp";
 import imagenEvaluacion from "@/assets/images/landing_odontologia/Consulta dental moderna con tablet 1.png";
 import imagenEscaneo from "@/assets/images/landing_odontologia/1391 1.png";
@@ -73,7 +74,7 @@ const marcadores: Marcador[] = [
   title="Tu nueva sonrisa, <br class='hidden sm:block' /><span class='text-(--texto-primario)'>paso a paso</span>"
   subtitle="Un tratamiento con alineadores transparentes, guiado por tu profesional desde la primera evaluación hasta el resultado final."
   steps={steps}
-  ctaHref="https://yesno.wtf/"
+  ctaHref={AGENDA_URL}
   cta="Agenda tu evaluación"
   marcadores={marcadores}
   diente

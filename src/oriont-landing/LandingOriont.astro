@@ -1,4 +1,5 @@
 ---
+import { AGENDA_URL } from "@/config/enlaces";
 // Landing "Odontólogo Landing" (diseño nuevo). Todo lo de este diseño vive en src/oriont-landing/
 // y no modifica ningún archivo del diseño original (src/components, src/styles, src/pages/index.astro).
 import "./estilos/oriont-landing.css";
@@ -7,10 +8,10 @@ import Hero from "./secciones/Hero.astro";
 import SeccionesBajoHero from "./SeccionesBajoHero.astro";
 import Footer from "./layout/Footer.astro";
 
-const agendaHref = "https://yesno.wtf/";
+const agendaHref = AGENDA_URL;
 ---
 
-<BaseLayout title="A-Linea" bodyClass="bg-white" noindex>
+<BaseLayout title="A-línea" bodyClass="bg-white" noindex>
 	<main class="flex flex-col gap-16 md:gap-24">
 		<Hero agendaHref={agendaHref} />
 		<SeccionesBajoHero agendaHref={agendaHref} />

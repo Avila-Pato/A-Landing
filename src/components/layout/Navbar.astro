@@ -1,4 +1,5 @@
 ---
+import { AGENDA_URL, esExterno } from "@/config/enlaces";
 import { Image } from "astro:assets";
 import logoBlanco from "@/assets/images/landing_odontologia/a_linea_logo_blanco.webp";
 import logoColor from "@/assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
@@ -11,7 +12,7 @@ const links = [
 ];
 
 // Mismo destino que el botón "Agenda tu evaluación" de la sección de pacientes
-const agendaHref = "https://yesno.wtf/";
+const agendaHref = AGENDA_URL;
 ---
 
 <!-- Barra fija. Sobre el hero es transparente y a todo el ancho (logo blanco); al bajar,
@@ -35,7 +36,7 @@ const agendaHref = "https://yesno.wtf/";
 		>
 			<!-- Logo: vuelve al inicio. Se cruzan los dos logos con opacidad.
 			     En md+ siempre va el de color: arriba queda sobre el panel blanco del hero -->
-			<a href="#" aria-label="A-Linea, ir al inicio" class="relative block h-9 w-[4.6rem] shrink-0 transition-all duration-300 md:h-11 md:w-[5.6rem] group-data-[scrolled]:h-8 group-data-[scrolled]:w-[4.1rem] md:group-data-[scrolled]:h-9 md:group-data-[scrolled]:w-[4.6rem]">
+			<a href="/" aria-label="A-línea, ir al inicio" class="relative block h-9 w-[4.6rem] shrink-0 transition-all duration-300 md:h-11 md:w-[5.6rem] group-data-[scrolled]:h-8 group-data-[scrolled]:w-[4.1rem] md:group-data-[scrolled]:h-9 md:group-data-[scrolled]:w-[4.6rem]">
 				<Image
 					src={logoBlanco}
 					alt=""
@@ -86,8 +87,8 @@ const agendaHref = "https://yesno.wtf/";
 				<!-- En móvil se oculta: el hero ya muestra "Agenda tu evaluación" y el menú también lo incluye -->
 				<a
 					href={agendaHref}
-					target="_blank"
-					rel="noopener noreferrer"
+					target={esExterno(agendaHref) ? "_blank" : undefined}
+					rel={esExterno(agendaHref) ? "noopener noreferrer" : undefined}
 					class:list={[
 						boton.base,
 						"max-md:hidden px-5 py-2.5 text-sm",
@@ -142,8 +143,8 @@ const agendaHref = "https://yesno.wtf/";
 				</ul>
 				<a
 					href={agendaHref}
-					target="_blank"
-					rel="noopener noreferrer"
+					target={esExterno(agendaHref) ? "_blank" : undefined}
+					rel={esExterno(agendaHref) ? "noopener noreferrer" : undefined}
 					data-menu-link
 					class:list={[boton.base, "mt-2 block w-full py-3 text-center text-(--blanco) bg-(--azul-principal) hover:bg-(--second-color)"]}
 				>
