@@ -68,7 +68,7 @@ const agendaHref = AGENDA_URL;
 						<a
 							href={href}
 							data-nav-link
-							class="block rounded-full px-5 py-2 text-sm font-medium text-(--blanco) transition-colors hover:bg-white/15 group-data-[scrolled]:text-(--second-color) group-data-[scrolled]:hover:bg-(--azul-muy-claro)/60 data-[activo]:bg-(--blanco)! data-[activo]:font-semibold data-[activo]:text-(--azul-principal)! data-[activo]:shadow-sm group-data-[scrolled]:data-[activo]:bg-(--azul-muy-claro)! group-data-[scrolled]:data-[activo]:shadow-none"
+							class="block whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-(--blanco) lg:px-5 transition-colors hover:bg-white/15 group-data-[scrolled]:text-(--second-color) group-data-[scrolled]:hover:bg-(--azul-muy-claro)/60 data-[activo]:bg-(--blanco)! data-[activo]:font-semibold data-[activo]:text-(--azul-principal)! data-[activo]:shadow-sm group-data-[scrolled]:data-[activo]:bg-(--azul-muy-claro)! group-data-[scrolled]:data-[activo]:shadow-none"
 						>
 							{label}
 						</a>
@@ -80,7 +80,7 @@ const agendaHref = AGENDA_URL;
 			<div class="flex items-center justify-end gap-6">
 				<a
 					href="#contacto"
-					class="hidden text-sm font-medium text-(--blanco) transition-opacity hover:opacity-80 md:block group-data-[scrolled]:text-(--second-color)"
+					class="hidden whitespace-nowrap text-sm font-medium text-(--blanco) transition-opacity hover:opacity-80 lg:block group-data-[scrolled]:text-(--second-color)"
 				>
 					Contáctanos
 				</a>
@@ -91,7 +91,7 @@ const agendaHref = AGENDA_URL;
 					rel={esExterno(agendaHref) ? "noopener noreferrer" : undefined}
 					class:list={[
 						boton.base,
-						"max-md:hidden px-5 py-2.5 text-sm",
+						"max-md:hidden whitespace-nowrap px-5 py-2.5 text-sm",
 						"bg-(--blanco) text-(--second-color) hover:bg-(--azul-muy-claro)",
 						"group-data-[scrolled]:bg-(--azul-principal) group-data-[scrolled]:text-(--blanco) group-data-[scrolled]:hover:bg-(--second-color)",
 					]}
