@@ -37,7 +37,9 @@ const sitioWeb = {
 	inLanguage: "es-CL",
 	publisher: { "@id": organizacion["@id"] },
 };
+// Escapa "<" para que un texto con </script> no pueda cerrar la etiqueta (evita XSS si algún dato viene de afuera)
+const json = (datos: object) => JSON.stringify(datos).replace(/</g, "\\u003c");
 ---
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(organizacion)} />
-<script type="application/ld+json" is:inline set:html={JSON.stringify(sitioWeb)} />
+<script type="application/ld+json" is:inline set:html={json(organizacion)} />
+<script type="application/ld+json" is:inline set:html={json(sitioWeb)} />
