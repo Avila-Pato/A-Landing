@@ -1,0 +1,387 @@
+---
+// Texto legal. BaseLayout aporta <meta charset="utf-8"> (sin él se ven letras raras como "Ã³").
+// global.css trae Tailwind: BaseLayout no lo importa, cada página lo hace.
+import "@/styles/global.css";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { Image } from "astro:assets";
+import logoColor from "@/assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
+import { PRIVACY } from "@/types/types";
+import PrivacyIndex from "@/components/PrivacyIndex.astro";
+
+// Índice lateral: cada id debe coincidir con el de su <section>, y el orden con el número que lleva
+const sections = [
+  { grupo: "Privacidad", id: "responsable", title: "Responsable" },
+  { grupo: "Privacidad", id: "datos", title: "Qué datos recogemos" },
+  { grupo: "Privacidad", id: "uso", title: "Para qué los usamos" },
+  { grupo: "Privacidad", id: "base-legal", title: "Base legal" },
+  { grupo: "Privacidad", id: "proveedores", title: "Quién más los procesa" },
+  { grupo: "Privacidad", id: "plazo", title: "Cuánto tiempo los guardamos" },
+  { grupo: "Privacidad", id: "derechos", title: "Tus derechos" },
+  { grupo: "Privacidad", id: "seguridad", title: "Seguridad" },
+  { grupo: "Privacidad", id: "cookies", title: "Cookies" },
+  { grupo: "Aviso legal", id: "titular", title: "Titular del sitio" },
+  { grupo: "Aviso legal", id: "caracter-informativo", title: "Carácter informativo" },
+  { grupo: "Aviso legal", id: "propiedad-intelectual", title: "Propiedad intelectual" },
+  { grupo: "Condiciones", id: "uso-del-sitio", title: "Uso del sitio" },
+  { grupo: "Condiciones", id: "datos-que-envias", title: "Datos que envías" },
+  { grupo: "Condiciones", id: "cambios", title: "Disponibilidad y cambios" },
+  { grupo: "Condiciones", id: "ley-aplicable", title: "Ley aplicable" },
+];
+---
+
+<BaseLayout
+  title="Políticas y condiciones | A-línea"
+  description="Política de privacidad, cookies, aviso legal y condiciones de servicio de a-linea.cl."
+>
+  <!-- El fondo va en <main> (ancho completo); `container` limita el ancho del contenido y mx-auto lo centra -->
+  <main class="min-h-dvh text-(--second-color)">
+    <div class="container mx-auto flex flex-col px-4 py-6 md:px-6 md:py-8">
+      <header class="flex items-center justify-between gap-6">
+        <!-- Mismo logo y tamaño que el Navbar de la landing -->
+        <a href="/" aria-label="A-línea, ir al inicio" class="block h-9 w-[4.6rem] shrink-0 md:h-11 md:w-[5.6rem]">
+          <Image src={logoColor} alt="" width={180} widths={[90, 180]} sizes="6rem" loading="eager" class="size-full object-contain object-left" />
+        </a>
+        <a href="/" class="group inline-flex items-center gap-2 text-[13px]">
+          <span class="transition-transform group-hover:-translate-x-0.5">←</span>
+          Volver al inicio
+        </a>
+      </header>
+
+      <!-- Cabecera: título + lo esencial en tres tarjetas, para quien no va a leer todo -->
+      <div class="border-b border-(--second-color)/10 pt-12 pb-12 lg:pt-16 lg:pb-16">
+        <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">Políticas y condiciones de uso de a-linea.cl</h1>
+
+        <!-- Las líneas divisorias salen del fondo del <ul> que se ve por el gap-px -->
+        <ul class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-(--second-color)/10 bg-(--second-color)/10 sm:grid-cols-3">
+          {PRIVACY.puntos.map(({ titulo, texto }) => (
+            <li class="bg-(--blanco) p-6">
+              <p class="font-semibold">{titulo}</p>
+              <p class="mt-2 text-sm leading-relaxed text-(--paleta-gris)">{texto}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p class="mt-6 font-mono text-xs text-(--paleta-gris)">Última actualización: {PRIVACY.actualizado}</p>
+      </div>
+
+      <!-- Índice fijo a la izquierda en escritorio; el texto legal a la derecha.
+           El texto legal es HTML sin clases: sus estilos están en el <style> al final del archivo -->
+      <div class="grid gap-12 py-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20 lg:py-16 xl:grid-cols-[260px_minmax(0,1fr)]">
+        <PrivacyIndex sections={sections} />
+
+        <article class="legal">
+          <!-- ───────────────────────── Política de privacidad ───────────────────────── -->
+          <div id="privacidad">
+            <h2>Política de privacidad</h2>
+
+            <section id="responsable">
+              <span>01</span>
+              <div>
+                <h3>Responsable</h3>
+                <p>
+                  El responsable del tratamiento de los datos personales recogidos en este sitio es [RAZÓN SOCIAL],
+                  RUT [RUT], con domicilio en [DOMICILIO], titular de la marca A-línea. Para cualquier consulta sobre
+                  privacidad puedes escribir a [CORREO DE CONTACTO].
+                </p>
+              </div>
+            </section>
+
+            <section id="datos">
+              <span>02</span>
+              <div>
+                <h3>Qué datos recogemos</h3>
+                <p>Solo recogemos los datos que tú ingresas en el formulario de contacto:</p>
+                <ul>
+                  <li>Nombre completo (obligatorio).</li>
+                  <li>Correo electrónico (obligatorio).</li>
+                  <li>Teléfono (obligatorio).</li>
+                  <li>Nombre de tu clínica (opcional).</li>
+                  <li>Ciudad o región (opcional).</li>
+                </ul>
+                <p>
+                  No pedimos datos de salud, datos bancarios ni documentos de identidad a través de este sitio. Te
+                  pedimos no incluir ese tipo de información en el formulario.
+                </p>
+              </div>
+            </section>
+
+            <section id="uso">
+              <span>03</span>
+              <div>
+                <h3>Para qué los usamos</h3>
+                <p>
+                  Usamos tus datos únicamente para responder tu solicitud: contactarte, entregarte información sobre
+                  A-línea y, si corresponde, coordinar una evaluación o una alianza con tu clínica. No vendemos ni
+                  cedemos tus datos a terceros para fines comerciales.
+                </p>
+              </div>
+            </section>
+
+            <section id="base-legal">
+              <span>04</span>
+              <div>
+                <h3>Base legal</h3>
+                <p>
+                  Tratamos tus datos porque tú nos los entregas voluntariamente al enviar el formulario, con el fin de
+                  que te contactemos, conforme a la Ley N° 19.628 sobre Protección de la Vida Privada, modificada por
+                  la Ley N° 21.719.
+                </p>
+              </div>
+            </section>
+
+            <section id="proveedores">
+              <span>05</span>
+              <div>
+                <h3>Quién más los procesa</h3>
+                <p>Para que el sitio funcione usamos proveedores tecnológicos que procesan datos por cuenta nuestra:</p>
+                <ul>
+                  <li>
+                    <strong>Microsoft (Azure y Microsoft 365):</strong> aloja el sitio y procesa el envío del
+                    formulario, que llega como correo electrónico a nuestro equipo.
+                  </li>
+                  <li>
+                    <strong>Cloudflare (Turnstile):</strong> verifica que el formulario lo envía una persona y no un
+                    programa automático. Para ello analiza datos técnicos de tu navegador y tu conexión.
+                  </li>
+                </ul>
+                <p>
+                  Estos proveedores pueden procesar datos en servidores ubicados fuera de Chile, bajo sus propias
+                  medidas de seguridad.
+                </p>
+              </div>
+            </section>
+
+            <section id="plazo">
+              <span>06</span>
+              <div>
+                <h3>Cuánto tiempo los guardamos</h3>
+                <p>
+                  Conservamos tus datos durante [PLAZO] desde tu último contacto con nosotros, o hasta que solicites
+                  su eliminación, lo que ocurra primero.
+                </p>
+              </div>
+            </section>
+
+            <section id="derechos">
+              <span>07</span>
+              <div>
+                <h3>Tus derechos</h3>
+                <p>
+                  Puedes pedir en cualquier momento acceder a tus datos, rectificarlos, eliminarlos u oponerte a su
+                  tratamiento, además de los demás derechos que te reconoce la ley. Para hacerlo, escribe a [CORREO DE
+                  CONTACTO] indicando tu nombre y el correo con que nos contactaste. Si no quedas conforme con nuestra
+                  respuesta, puedes acudir a la Agencia de Protección de Datos Personales.
+                </p>
+              </div>
+            </section>
+
+            <section id="seguridad">
+              <span>08</span>
+              <div>
+                <h3>Seguridad</h3>
+                <p>
+                  El sitio funciona solo con conexión cifrada (HTTPS) y el formulario cuenta con protección contra
+                  envíos automáticos. Aun así, ningún sistema en internet es completamente seguro.
+                </p>
+              </div>
+            </section>
+
+            <section id="cookies">
+              <span>09</span>
+              <div>
+                <h3>Cookies</h3>
+                <p>
+                  Este sitio no usa cookies propias de publicidad ni de analítica, y no hace seguimiento de tu
+                  navegación.
+                </p>
+                <p>
+                  Solo se usan elementos técnicos necesarios para que el sitio funcione: el almacenamiento local del
+                  navegador para recordar el diseño de la página que estás viendo, y la verificación de Cloudflare
+                  Turnstile cuando usas el formulario. Puedes borrar estos datos desde la configuración de tu
+                  navegador.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- ───────────────────────── Aviso legal ───────────────────────── -->
+          <div id="aviso-legal">
+            <h2>Aviso legal</h2>
+
+            <section id="titular">
+              <span>10</span>
+              <div>
+                <h3>Titular del sitio</h3>
+                <p>
+                  El sitio a-linea.cl es operado por [RAZÓN SOCIAL], RUT [RUT], con domicilio en [DOMICILIO].
+                  Contacto: [CORREO DE CONTACTO].
+                </p>
+              </div>
+            </section>
+
+            <section id="caracter-informativo">
+              <span>11</span>
+              <div>
+                <h3>Carácter informativo</h3>
+                <p>
+                  La información de este sitio es general y no reemplaza una evaluación clínica. Solo un odontólogo,
+                  tras evaluarte, puede indicar si el tratamiento con alineadores es adecuado para ti. Los plazos y
+                  resultados dependen de cada caso.
+                </p>
+              </div>
+            </section>
+
+            <section id="propiedad-intelectual">
+              <span>12</span>
+              <div>
+                <h3>Propiedad intelectual</h3>
+                <p>
+                  La marca A-línea, el logo, los textos, las imágenes y el diseño de este sitio pertenecen a su titular
+                  o se usan con autorización, y están protegidos por la Ley N° 17.336 sobre Propiedad Intelectual. No
+                  está permitido copiarlos o reutilizarlos sin autorización previa por escrito.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- ───────────────────────── Condiciones de servicio ───────────────────────── -->
+          <div id="condiciones">
+            <h2>Condiciones de servicio</h2>
+
+            <section id="uso-del-sitio">
+              <span>13</span>
+              <div>
+                <h3>Uso del sitio</h3>
+                <p>
+                  Al usar este sitio aceptas estas condiciones. El sitio sirve para conocer A-línea y para solicitar
+                  que te contactemos. Enviar el formulario no constituye la contratación de un tratamiento ni de ningún
+                  servicio.
+                </p>
+              </div>
+            </section>
+
+            <section id="datos-que-envias">
+              <span>14</span>
+              <div>
+                <h3>Datos que envías</h3>
+                <p>
+                  Te comprometes a entregar datos verdaderos y propios. No está permitido usar el formulario para
+                  enviar spam, contenido ofensivo o datos de otras personas sin su autorización.
+                </p>
+              </div>
+            </section>
+
+            <section id="cambios">
+              <span>15</span>
+              <div>
+                <h3>Disponibilidad y cambios</h3>
+                <p>
+                  Podemos modificar el contenido del sitio y estas condiciones en cualquier momento. Los cambios rigen
+                  desde su publicación en esta página. No garantizamos que el sitio esté disponible sin
+                  interrupciones.
+                </p>
+              </div>
+            </section>
+
+            <section id="ley-aplicable">
+              <span>16</span>
+              <div>
+                <h3>Ley aplicable</h3>
+                <p>
+                  Estas condiciones se rigen por las leyes de la República de Chile. Cualquier controversia se someterá
+                  a los tribunales ordinarios de justicia de [CIUDAD].
+                </p>
+              </div>
+            </section>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  /* Texto legal: HTML puro. Cada <section> = número (span) + contenido (div). Astro limita estos estilos a esta página. */
+  .legal {
+    max-width: 45rem;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--paleta-gris);
+  }
+
+  /* Bloques: Política de privacidad / Aviso legal / Condiciones. El título es una etiqueta pequeña */
+  .legal > div {
+    scroll-margin-top: 2rem;
+  }
+
+  .legal > div + div {
+    margin-top: 4rem;
+  }
+
+  .legal h2 {
+    padding-bottom: 1.5rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--paleta-gris);
+  }
+
+  .legal section {
+    scroll-margin-top: 2rem; /* deja aire arriba al saltar desde el índice */
+    padding-block: 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--second-color) 10%, transparent);
+  }
+
+  .legal h2 + section {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Número en su propia columna desde 640px; en celular va arriba del título */
+  @media (min-width: 640px) {
+    .legal section {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+    }
+  }
+
+  .legal section > span {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8125rem;
+    line-height: 2rem;
+    color: var(--azul-texto);
+  }
+
+  .legal h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 2rem;
+    letter-spacing: -0.01em;
+    color: var(--second-color);
+  }
+
+  .legal p,
+  .legal ul {
+    margin-top: 0.75rem;
+  }
+
+  .legal ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .legal li + li {
+    margin-top: 0.25rem;
+  }
+
+  .legal li::marker {
+    color: var(--azul-principal);
+  }
+
+  .legal strong {
+    font-weight: 600;
+    color: var(--second-color);
+  }
+</style>

@@ -6,7 +6,6 @@ import { layout, texto } from "@/styles/constants/clases";
 const condiciones = [
 	{ label: "Política de privacidad", href: "#" },
 	{ label: "Aviso legal", href: "#" },
-	{ label: "Política de cookies", href: "#" },
 	{ label: "Condiciones de servicio", href: "#" },
 ];
 
@@ -57,7 +56,8 @@ const anio = new Date().getFullYear();
 					<ul class="grid grid-cols-2 gap-x-4 gap-y-1 md:flex md:flex-col md:gap-2">
 						{condiciones.map(({ label, href }) => (
 							<li>
-								<a href={href} class:list={[texto.textGris, "block py-1.5 text-sm transition-colors hover:text-(--texto-primario) md:py-0"]}>
+								<a href="/privacidad" 
+								class:list={[texto.textGris, "block py-1.5 text-sm transition-colors hover:text-(--texto-primario) md:py-0"]}>
 									{label}
 								</a>
 							</li>
