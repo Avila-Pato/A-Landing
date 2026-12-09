@@ -46,6 +46,7 @@ sections.forEach((s, i) => {
 </nav>
 
 <script>
+    // Js para marcar con aria-current la sección que cruza la mitad de la pantalla
   const nav = document.querySelector<HTMLElement>("[data-privacy-index]");
   if (nav) {
     const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
