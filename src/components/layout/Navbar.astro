@@ -2,7 +2,7 @@
 import { AGENDA_URL, esExterno } from "@/config/enlaces";
 import { Image } from "astro:assets";
 import logoBlanco from "@/assets/images/landing_odontologia/a_linea_logo_blanco.webp";
-import logoColor from "@/assets/images/landing_odontologia/Logo AI Oficial SVG.webp";
+import logoColor from "@/assets/images/landing_odontologia/logoColor.webp";
 import { layout, boton } from "@/styles/constants/clases";
 
 const links = [
@@ -20,6 +20,7 @@ const agendaHref = AGENDA_URL;
      y centrada (logo a color). La sección visible marca su link con data-activo. -->
 <header
 	data-navbar
+	data-sin-transicion
 	style="--progreso: 0"
 	class="group fixed inset-x-0 top-0 z-40 transition-[padding] duration-300 data-scrolled:pt-3"
 >
@@ -191,7 +192,20 @@ const agendaHref = AGENDA_URL;
 		},
 		{ passive: true },
 	);
-	actualizar(); // por si la página carga ya desplazada (recarga, link con #)
+	actualizar(); // al cargar la página, por si ya está desplazada (recarga, link con #)
+
+	// Las transiciones se activan con la primera interacción real del usuario (no en "load"):
+	// el navegador puede restaurar el scroll después de "load", y ese cambio no debe animarse.
+	const interaccion = new AbortController();
+	function activarTransiciones() {
+		interaccion.abort(); // basta con la primera: se quitan todos estos listeners
+		actualizar(); // por si el scroll cambió desde la última actualización
+		void navbar?.offsetHeight; // fuerza al navegador a aplicar el estado ahora, sin transición
+		navbar?.removeAttribute("data-sin-transicion"); // recién ahora se reactivan las transiciones
+	}
+	for (const evento of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+		window.addEventListener(evento, activarTransiciones, { passive: true, signal: interaccion.signal });
+	}
 
 	// ── Menú móvil ─────────────────────────────────────────
 	const menuBoton = navbar?.querySelector<HTMLButtonElement>("[data-menu-boton]");
@@ -241,3 +255,13 @@ const agendaHref = AGENDA_URL;
 		secciones.forEach((s) => obs.observe(s));
 	}
 </script>
+
+
+
+<style is:global>
+	/* Al cargar, el header toma su estado (con o sin scroll) de golpe, sin animar */
+	[data-navbar][data-sin-transicion],
+	[data-navbar][data-sin-transicion] * {
+		transition: none !important;
+	}
+</style>
