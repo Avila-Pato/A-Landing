@@ -1,0 +1,30 @@
+---
+// Lista de pasos con un check celeste a la izquierda (secciones "paso a paso" y "práctica").
+interface Props {
+	items: { titulo: string; texto: string }[];
+	class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={["flex list-none flex-col gap-6", className]}>
+	{
+		items.map(({ titulo, texto }) => (
+			<li class="flex items-start gap-3">
+				<span
+					aria-hidden="true"
+					class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-(--azul-muy-claro) text-(--azul-principal)"
+				>
+					<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M5 12.5l4.5 4.5L19 7.5" />
+					</svg>
+				</span>
+				<div>
+					<p class="text-base font-medium text-(--azul-principal) md:text-xl">{titulo}</p>
+					<p class="mt-1 text-sm text-gray-600 md:text-base">{texto}</p>
+				</div>
+			</li>
+		))
+	}
+</ul>

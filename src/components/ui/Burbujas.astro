@@ -36,25 +36,36 @@ const iconos: { icono: keyof typeof trazos; top: string; left: string; size: str
 ---
 
 <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+  <!-- Sin filter: blur (obligaba al navegador a pintar cada globo en una capa aparte).
+       El borde suave lo da el mismo degradado, que se desvanece en el último 8% -->
   {globos.map((g) => (
     <span
-      class="absolute rounded-full bg-radial-[at_30%_30%] from-(--azul-muy-claro) to-(--azul-muy-claro)/20 blur-[2px]"
+      class="absolute rounded-full bg-radial-[at_30%_30%] from-(--azul-muy-claro) via-(--azul-muy-claro)/20 via-92% to-transparent"
       style={`top:${g.top};left:${g.left};width:${g.size};height:${g.size};opacity:${g.opacity}`}
     ></span>
   ))}
 
+  <!-- Cada trazo se define una sola vez (symbol) y los íconos lo reutilizan con <use> -->
+  <svg class="absolute hidden size-0 md:block">
+    <defs>
+      {Object.entries(trazos).map(([nombre, d]) => (
+        <symbol id={`burbuja-${nombre}`} viewBox="0 0 100 100">
+          <path d={d} />
+        </symbol>
+      ))}
+    </defs>
+  </svg>
   {iconos.map((i) => (
     <svg
       class="absolute hidden text-(--azul-principal) opacity-15 md:block"
       style={`top:${i.top};left:${i.left};width:${i.size};height:${i.size};rotate:${i.rot ?? 0}deg`}
-      viewBox="0 0 100 100"
       fill="none"
       stroke="currentColor"
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path d={trazos[i.icono]} />
+      <use href={`#burbuja-${i.icono}`} />
     </svg>
   ))}
 </div>

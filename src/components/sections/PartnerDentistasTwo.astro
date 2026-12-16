@@ -1,0 +1,121 @@
+---
+// Versión "vidrio" de la sección para odontólogos: título, bajada y 4 pasos con check, imagen al lado.
+import { boton, layout, seccion, texto } from "@/styles/constants/clases";
+import ImagenParallax from "@/components/ui/ImagenParallax.astro";
+
+
+
+// Check: círculo celeste con el ticket calado (el color sale de currentColor)
+const check = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-full">
+  <path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.7 7.7a1 1 0 0 0-1.4-1.4L10.5 13l-1.8-1.8a1 1 0 0 0-1.4 1.4l2.5 2.5a1 1 0 0 0 1.4 0l5.5-5.4Z"/>
+</svg>`;
+
+interface Paso {
+  titulo: string;
+  descripcion: string;
+}
+
+const pasos: Paso[] = [
+  {
+    titulo: "Evaluación clínica",
+    descripcion:
+      "Evalúa al paciente e identifica si es candidato para un tratamiento con alineadores transparentes.",
+  },
+  {
+    titulo: "Registro y planificación digital",
+    descripcion:
+      "Desarrollamos una planificación personalizada a partir de los registros clínicos del paciente.",
+  },
+  {
+    titulo: "Fabricación de los alineadores",
+    descripcion:
+      "Los alineadores se elaboran a medida de acuerdo con la planificación del tratamiento.",
+  },
+  {
+    titulo: "Seguimiento del tratamiento",
+    descripcion:
+      "Acompaña la evolución de tu paciente con el respaldo del equipo de A-Línea.",
+  },
+];
+---
+
+<!-- id con "-vidrio": el link #odontologos del menú salta acá cuando el diseño nuevo está activo -->
+<section id="odontologos-vidrio" class:list={[layout.seccion]}>
+  <!-- Mismo ancho que las demás secciones (layout.contenido); min-w-0 evita que las columnas desborden -->
+  <div class:list={[layout.contenido, "grid items-center gap-10 lg:grid-cols-2 lg:gap-12"]}>
+    <div class="min-w-0">
+      <!-- Título, bajada y pasos con las mismas clases que las demás secciones (SplitSection) -->
+      <h2 class:list={[seccion.titulo, "text-(--second-color) tracking-tight"]}>
+        De la planificación digital a la sonrisa de tu paciente
+      </h2>
+      <p class:list={[texto.apagado, seccion.subtitulo, "mt-4 max-w-xl"]}>
+        Un proceso de trabajo colaborativo que integra la experiencia del
+        ortodoncista y la tecnología de A-Línea.
+      </p>
+
+      <ul class="mt-6 flex flex-col gap-4">
+        {pasos.map((p) => (
+          <li class="flex gap-3">
+            <span set:html={check} class="mt-0.5 block size-5 shrink-0 text-[#a9cdf0]" />
+            <div>
+              <h3 class="text-lg font-bold leading-snug text-(--second-color)">
+                {p.titulo}
+              </h3>
+              <p class:list={[texto.textGris, "mt-1 text-base leading-snug"]}>
+                {p.descripcion}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <button type="button" class:list={[boton.ctaSecundario, "mt-6"]}>
+        Soy ortodoncista
+      </button>
+    </div>
+
+    <!-- Misma foto que women.png, en public/images para tener efecto de profundidad (su .depth.png lo genera astro.config.mjs) -->
+    <ImagenParallax
+      src="/images/234132132.png"
+      alt="Odontóloga de A-Línea"
+      class:list={[seccion.imagen, "block aspect-3/2 w-full min-w-0 overflow-hidden"]}
+    />
+  </div>
+
+
+  
+  
+</section>
+
+
+<!-- Testimonio: tarjeta azul con el texto a la izquierda y la foto a la derecha (abajo en móvil) -->
+<section class:list={[layout.seccion, "mt-12 md:mt-16"]}>
+  <div
+    class:list={[
+      layout.contenido,
+      "grid items-center gap-8 rounded-[2rem] bg-linear-to-br from-blue-400 to-blue-500 p-6 text-white shadow-[0_20px_50px_rgb(13_79_143/0.25)] md:grid-cols-2 md:gap-12 md:p-10 lg:p-14",
+    ]}
+  >
+    <div>
+      <h2 class:list={[seccion.titulo, "tracking-tight"]}>
+        Profesionales que confían en A-Línea
+      </h2>
+      <p class="mt-5 inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">
+        Especialista en Ortodoncia | Clínica Torrealba
+      </p>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-white/90 md:text-2xl">
+        Director clínico de Clínica Torrealba y cofundador de A-Línea:
+        alineadores invisibles planificados por ortodoncistas con tecnología
+        alemana y fabricados en Chile.
+      </p>
+
+    </div>
+
+    <!-- toto.jpg: Toto.webp aplanado a jpg (sin transparencia) para el efecto de profundidad -->
+    <ImagenParallax
+      src="/images/toto.jpg"
+      alt="Ortodoncista de Clínica Torrealba sosteniendo un alineador transparente"
+      class="block aspect-552/395 w-full overflow-hidden rounded-2xl shadow-lg"
+    />
+  </div>
+</section>

@@ -1,29 +1,39 @@
 ---
-import infosection from "../../assets/images/landing_odontologia/Image.webp";
+import { AGENDA_URL } from "@/config/enlaces";
+import infosection from "@/assets/images/landing_odontologia/Image.webp";
+import imagenEvaluacion from "@/assets/images/landing_odontologia/Consulta dental moderna con tablet 1.png";
+import imagenEscaneo from "@/assets/images/landing_odontologia/1391 1.png";
+import imagenAlineadores from "@/assets/images/landing_odontologia/Cabecera.png";
+import imagenSeguimiento from "@/assets/images/landing_odontologia/3748 1.png";
 
-import SplitSection from "../ui/SplitSection.astro";
-import type { Step, Marcador } from "../../types/types";
+import SplitSection from "@/components/ui/SplitSection.astro";
+import type { Step, Marcador } from "@/types/types";
 
 const steps: Step[] = [
   {
     title: "Evaluación inicial",
     text: "Conoce las opciones disponibles para tu sonrisa.",
-    icon: "consulta",
+    image: imagenEvaluacion,
+    imagePosition: "center 20%",
+    icon: "consulta", // vista movil
   },
   {
     title: "Escaneo y planificación",
     text: "Se estudia tu caso para diseñar un tratamiento personalizado.",
-    icon: "escaneo",
+    image: imagenEscaneo,
+    icon: "escaneo", // vista movil
   },
   {
     title: "Recibe tus alineadores",
     text: "Comienza siguiendo las indicaciones de tu profesional.",
-    icon: "paquete",
+    image: imagenAlineadores,
+    icon: "paquete", // vista movil
   },
   {
     title: "Seguimiento de tu evolución",
     text: "Tu profesional dental supervisa el avance del tratamiento.",
-    icon: "evolucion",
+    image: imagenSeguimiento,
+    icon: "evolucion", // vista movil
   },
 ];
 
@@ -56,13 +66,15 @@ const marcadores: Marcador[] = [
 <SplitSection
   id="pacientes"
   image={infosection}
+  parallax="/images/pacientes.jpg"
   imageAlt="Paciente sonriendo durante su tratamiento con alineadores"
   imagePosition="left"
+  mobileTabs={false}
   eyebrow="Para pacientes"
   title="Tu nueva sonrisa, <br class='hidden sm:block' /><span class='text-(--texto-primario)'>paso a paso</span>"
   subtitle="Un tratamiento con alineadores transparentes, guiado por tu profesional desde la primera evaluación hasta el resultado final."
   steps={steps}
-  ctaHref="https://yesno.wtf/"
+  ctaHref={AGENDA_URL}
   cta="Agenda tu evaluación"
   marcadores={marcadores}
   diente

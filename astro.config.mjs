@@ -1,13 +1,62 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+// Plugin de Vite que genera los mapas de profundidad (foto.depth.png) en el build
+import { depthMaps } from 'img-auto-parallax-build/vite';
+
 import tailwindcss from '@tailwindcss/vite';
+
+import sitemap from '@astrojs/sitemap';
+
+import { readdir, rm} from 'node:fs/promises';
+
+
+// img-auto-parallax trae modelos de IA para calcular la profundidad
+// en el navegador, como usamos src.depth nunca se descargan:
+// con esta funcion se borran del build para no subir los modelos en cada deploy
+
+
+
+/** @returns {import('astro').AstroIntegration} */
+function quitarModelosParallas() {
+  return {
+    name: 'quitar-modelos-parallax',
+    hooks: {
+      'astro:build:done': async ({ dir, logger}) => {
+        const carpeta = new URL('_astro/', dir);
+        const archivos = await readdir(carpeta);
+        const sobran = archivos.filter((f) => /\.(onnx|wasm)$/.test(f) || f.startsWith('ort.'));
+        await Promise.all(sobran.map((f) => rm(new URL(f, carpeta))));
+        logger.info(`Se borraron ${sobran.length} modelos de IA de img-auto-parallax del build`);
+      }
+    }
+  }
+}
+
 
 // https://astro.build/config
 export default defineConfig({
+  // URL pública del sitio: se usa para armar URLs absolutas (canonical, og:image, og:url)
+  site: 'https://a-linea.cl',
+
   // Escucha en IPv4 e IPv6 (0.0.0.0), necesario para que el túnel de cloudflared llegue al dev server.
   server: { host: true },
+
+  // Variables de entorno validadas: si falta una obligatoria, el build se detiene con un aviso.
+  // Valores: .env (producción/build) y .env.development (npm run dev).
+  env: {
+    schema: {
+      // Site key pública de Cloudflare Turnstile: sin ella el formulario no puede enviarse
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public' }),
+    },
+  },
+
   vite: {
-    plugins: [tailwindcss()],
+    optimizeDeps: {
+      exclude: ['img-auto-parallax', 'onnxruntime-web'],
+    },
+
+    plugins: [tailwindcss(), depthMaps({ include: 'public/images/*.{jpg,png}' })],
+
     server: {
        allowedHosts: ['.trycloudflare.com'],
       // Solo en `astro dev`: reenvía /mailsender/* a MailSender para probar en local
@@ -21,4 +70,14 @@ export default defineConfig({
       },
     },
   },
+
+  // Sitemap para Google (se genera en el build: /sitemap-index.xml).
+  // Se excluyen las páginas de prueba, que además llevan noindex.
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(anterior|oriont-landing)\/?$/.test(page),
+    }),
+    quitarModelosParallas(),
+  ],
+  
 });

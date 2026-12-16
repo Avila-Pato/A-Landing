@@ -1,5 +1,13 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "types": ["astro/client"],
+    "verbatimModuleSyntax": true,
+    // Alias de importación: "@/..." apunta a src/ (ej. "@/components/ui/SplitSection.astro")
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
 }
