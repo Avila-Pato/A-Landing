@@ -2,8 +2,14 @@
 // Versión "vidrio" de la sección para odontólogos: título, bajada y 4 pasos con check, imagen al lado.
 import { boton, layout, seccion, texto } from "@/styles/constants/clases";
 import ImagenParallax from "@/components/ui/ImagenParallax.astro";
+import { esExterno } from "@/config/enlaces";
 
 
+interface Props {
+  agendaHref: string
+}
+
+const { agendaHref } = Astro.props;
 
 // Check: círculo celeste con el ticket calado (el color sale de currentColor)
 const check = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-full">
@@ -69,9 +75,14 @@ const pasos: Paso[] = [
         ))}
       </ul>
 
-      <button type="button" class:list={[boton.ctaSecundario, "mt-6"]}>
+      <a 
+        href={agendaHref}
+        target={esExterno(agendaHref) ? "_blank" : undefined}
+        rel={esExterno(agendaHref) ? "noopener noreferrer" : undefined}
+        class:list={[boton.ctaSecundario, "mt-6"]}>
         Soy ortodoncista
-      </button>
+      </a>
+      
     </div>
 
     <!-- Misma foto que women.png, en public/images para tener efecto de profundidad (su .depth.png lo genera astro.config.mjs) -->
