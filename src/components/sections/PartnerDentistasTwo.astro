@@ -82,7 +82,7 @@ const pasos: Paso[] = [
         class:list={[boton.ctaSecundario, "mt-6"]}>
         Soy ortodoncista
       </a>
-      
+
     </div>
 
     <!-- Misma foto que women.png, en public/images para tener efecto de profundidad (su .depth.png lo genera astro.config.mjs) -->
@@ -92,12 +92,7 @@ const pasos: Paso[] = [
       class:list={[seccion.imagen, "block aspect-3/2 w-full min-w-0 overflow-hidden"]}
     />
   </div>
-
-
-  
-  
 </section>
-
 
 <!-- Testimonio: tarjeta azul con el texto a la izquierda y la foto a la derecha (abajo en móvil) -->
 <section class:list={[layout.seccion, "mt-12 md:mt-16"]}>
@@ -122,9 +117,14 @@ const pasos: Paso[] = [
 
     </div>
 
-    <!-- toto.jpg: Toto.webp aplanado a jpg (sin transparencia) para el efecto de profundidad -->
+    <!-- toto.jpg: Toto.webp aplanado a jpg (sin transparencia) para el efecto de profundidad.
+         Ajustes suaves para que la silueta no se rompa: él queda quieto (focusDepth ≈ su profundidad, 0.57),
+         se mueve poco y usa un mapa con bordes difuminados (public/images/depth/toto.png, hecho desde toto.depth.png) -->
     <ImagenParallax
       src="/images/toto.jpg"
+      srcDepth="/images/depth/toto.png"
+      strength={0.018}
+      focusDepth={0.57}
       alt="Ortodoncista de Clínica Torrealba sosteniendo un alineador transparente"
       class="block aspect-552/395 w-full overflow-hidden rounded-2xl shadow-lg"
     />
