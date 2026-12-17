@@ -72,8 +72,15 @@ import PartnerDentistasTwo from "@/components/sections/PartnerDentistasTwo.astro
 
 
 				<div data-hero-version="actual">
-					<ProcessSection />
-					<PartnerDentistas />
+					<!-- Desktop: "paso a paso" y odontólogos del diseño original -->
+					<div class="max-md:hidden">
+						<ProcessSection />
+						<PartnerDentistas />
+					</div>
+					<!-- Móvil: en su lugar, la misma sección de odontólogos del diseño nuevo (igual que con el hero vidrio) -->
+					<div class="md:hidden">
+						<PartnerDentistasTwo agendaHref={AGENDA_URL} id="odontologos-movil" />
+					</div>
 				</div>
 
 				<div data-hero-version="vidrio">
@@ -84,14 +91,21 @@ import PartnerDentistasTwo from "@/components/sections/PartnerDentistasTwo.astro
 			</div>
 
 
-			<FormularioSection />
-			<Footer />
 		</div>
 		<!-- Móvil con el diseño nuevo: secciones de "oriont-landing". Sus id llevan "-v2" para no repetir los del original -->
 		<div data-movil="nuevo">
-			<SeccionesBajoHero agendaHref={AGENDA_URL} sufijoId="-v2" />
-			<FooterOriont />
+			<!-- Sin los bloques "paso a paso" y "práctica": en su lugar va la misma sección de odontólogos que en desktop.
+			     Sin su formulario: se usa el de abajo, compartido por los dos diseños -->
+			<SeccionesBajoHero agendaHref={AGENDA_URL} sufijoId="-v2" sinPasos sinContacto>
+				<PartnerDentistasTwo agendaHref={AGENDA_URL} id="odontologos-v2" />
+			</SeccionesBajoHero>
 		</div>
+
+		<!-- Formulario de contacto: uno solo para los dos diseños y todos los anchos (así #contacto siempre funciona) -->
+		<FormularioSection />
+
+		<div data-movil="original" class="contents"><Footer /></div>
+		<div data-movil="nuevo"><FooterOriont /></div>
 	</main>
 
 	<!-- Botón flotante para comparar los dos diseños del hero (recuerda la elección en este navegador) -->

@@ -12,9 +12,14 @@ interface Props {
 	// Se agrega a los id de las secciones. En la página principal conviven con las del diseño original,
 	// que ya usan "beneficios", "pacientes", "odontologos" y "contacto".
 	sufijoId?: string;
+	// true: omite los bloques "paso a paso" (pacientes) y "práctica" (odontólogos).
+	// En su lugar se muestra lo que venga en el slot (la página principal pone ahí PartnerDentistasTwo en móvil).
+	sinPasos?: boolean;
+	// true: omite el formulario de contacto de este diseño (la página principal usa el del diseño original)
+	sinContacto?: boolean;
 }
 
-const { agendaHref, sufijoId = "" } = Astro.props;
+const { agendaHref, sufijoId = "", sinPasos = false, sinContacto = false } = Astro.props;
 
 const pasosPaciente = [
 	{ titulo: "Evaluación inicial:", texto: "Conoce las opciones disponibles para tu sonrisa." },
@@ -32,6 +37,7 @@ const pasosOdontologo = [
 ---
 
 <Beneficios id={`beneficios${sufijoId}`} />
+{sinPasos ? <slot /> : (<>
 <BloqueImagenTexto
 	id={`pacientes${sufijoId}`}
 	imagen={imagenPaciente}
@@ -54,4 +60,5 @@ const pasosOdontologo = [
 	ctaBlancoMovil
 	ctaHref="#contacto"
 />
-<Contacto id={`contacto${sufijoId}`} />
+</>)}
+{!sinContacto && <Contacto id={`contacto${sufijoId}`} />}
