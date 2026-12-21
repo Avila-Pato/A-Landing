@@ -3,74 +3,32 @@ import { Image } from "astro:assets";
 import Logo from "@/assets/images/landing_odontologia/logoColor.webp";
 import { layout, texto } from "@/styles/constants/clases";
 
-const condiciones = [
-	{ label: "Política de privacidad", href: "#" },
-	{ label: "Aviso legal", href: "#" },
-	{ label: "Condiciones de servicio", href: "#" },
-];
-
 const anio = new Date().getFullYear();
 ---
 
 <footer class="w-full">
-	<!-- Ondas de borde a borde: dos líneas de la paleta. El viewBox se estira al ancho
-	     (preserveAspectRatio none) y non-scaling-stroke mantiene el grosor parejo. -->
-	<!-- data-hero-version: con el hero nuevo (botón "Ver hero nuevo" de index) las ondas se cambian por una línea gris recta -->
-	<svg
-		data-hero-version="actual"
-		aria-hidden="true"
-		class="block h-12 w-full md:h-16"
-		viewBox="0 0 1440 80"
-		preserveAspectRatio="none"
-		fill="none"
-	>
-		<path
-			d="M0 46 C 260 0, 520 0, 760 38 S 1200 74, 1440 6"
-			stroke="var(--azul-principal)" stroke-width="2" vector-effect="non-scaling-stroke"
-		/>
-		<path
-			d="M0 60 C 280 22, 540 26, 780 54 S 1220 76, 1440 30"
-			stroke="var(--azul-suave)" stroke-width="2" vector-effect="non-scaling-stroke"
-		/>
-	</svg>
-
-	<div class:list={[layout.seccion, "pt-6 pb-8 md:pt-8"]}>
+	<div class:list={[layout.seccion, "pb-20 md:pb-16"]}>
 		<div class={layout.contenido}>
-			<!-- Línea gris recta (solo con el hero nuevo), mismo ancho que la del copyright -->
-			<!-- <div data-hero-version="vidrio" aria-hidden="true" class="hidden mb-8 border-t border-(--azul-muy-claro) md:mb-10"></div> -->
-			<!-- Móvil: todo centrado y compacto. md+: marca a la izquierda y condiciones a la derecha -->
-			<div class="flex flex-col items-center gap-8 text-center md:flex-row md:items-start md:justify-between md:gap-10 md:text-left">
-				<!-- Marca: logo + descripción -->
-				<div class="flex max-w-sm flex-col items-center md:items-start">
-					<Image class="h-auto w-32 md:w-40" src={Logo} alt="Logo A-línea" width={320} widths={[160, 320]} sizes="10rem" />
-					<p class:list={[texto.textGris, "mt-4 text-sm leading-relaxed md:mt-5"]}>
-						Tecnología, planificación digital y acompañamiento para pacientes y profesionales de la odontología.
+			<!-- Línea fina superior -->
+			<div aria-hidden="true" class="border-t border-(--azul-muy-claro)"></div>
+
+			<!-- Móvil: logo arriba y puntos + copyright abajo, centrado.
+			     md+: puntos + copyright a la izquierda, logo a la derecha -->
+			<div class="flex flex-col-reverse items-center gap-6 pt-8 md:flex-row md:justify-between md:pt-10">
+				<div class="flex flex-col items-center gap-4 md:flex-row md:gap-5">
+					<!-- Tres puntos azules decorativos del diseño -->
+					<div aria-hidden="true" class="flex items-center gap-2">
+						<span class="block size-6 rounded-full bg-(--azul-principal)"></span>
+						<span class="block size-6 rounded-full bg-(--azul-principal)"></span>
+						<span class="block size-6 rounded-full bg-(--azul-principal)"></span>
+					</div>
+					<p class:list={[texto.textGris, "text-xs"]}>
+						© {anio} A-línea. Todos los derechos reservados.
 					</p>
 				</div>
 
-				<!-- Condiciones: en móvil, 2 columnas para no hacer una lista larga -->
-				<nav aria-labelledby="footer-condiciones" class="w-full md:w-auto">
-					<h2 id="footer-condiciones" class="mb-3 text-base font-bold text-(--second-color) md:mb-4">
-						Condiciones
-					</h2>
-					<ul class="grid grid-cols-2 gap-x-4 gap-y-1 md:flex md:flex-col md:gap-2">
-						{condiciones.map(({ label, href }) => (
-							<li>
-								<a href="/privacidad" 
-								class:list={[texto.textGris, "block py-1.5 text-sm transition-colors hover:text-(--texto-primario) md:py-0"]}>
-									{label}
-								</a>
-							</li>
-						))}
-					</ul>
-				</nav>
-			</div>
-
-			<!-- Copyright -->
-			<div class="mt-8 border-t border-(--azul-muy-claro) pt-5 md:mt-10 md:pt-6">
-				<p class:list={[texto.textGris, "text-center text-xs"]}>
-					© {anio} A-línea. Todos los derechos reservados.
-				</p>
+				<!-- width/height fijos en el HTML: el logo mide 144 px aunque el CSS tarde en cargar -->
+				<Image class="h-auto w-36" src={Logo} alt="Logo A-línea" width={144} densities={[1, 2]} />
 			</div>
 		</div>
 	</div>
