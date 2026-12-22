@@ -7,11 +7,16 @@ interface Props {
   src: string; // ej. "/images/pacientes.jpg"
   alt: string;
   class?: string;
+  // Ajustes por foto (opcionales). Si la silueta se ve "rota" al moverse, bajar strength,
+  // poner focusDepth en la profundidad de la persona y usar un mapa suavizado en srcDepth.
+  strength?: number; // cuánto se mueve (default 0.035)
+  focusDepth?: number; // profundidad que queda quieta: 0 = fondo, 1 = lo más cercano (default 0.39)
+  srcDepth?: string; // mapa de profundidad propio; por defecto foto.depth.png (el que genera el plugin)
 }
 
-const { src, alt, class: clase } = Astro.props;
+const { src, alt, class: clase, strength = 0.035, focusDepth = 0.39 } = Astro.props;
 //guarda una nueva ruta de imagen, cambiando la extensión original png, jpg etc por .depth.png.
-const srcDepth = src.replace(/\.(jpe?g|png)$/i, ".depth.png");
+const srcDepth = Astro.props.srcDepth ?? src.replace(/\.(jpe?g|png)$/i, ".depth.png");
 ---
 
 <img-auto-parallax
@@ -21,8 +26,8 @@ const srcDepth = src.replace(/\.(jpe?g|png)$/i, ".depth.png");
   loading="lazy"
   decoding="async"
   class={clase}
-  strength="0.035"
-  focus-depth="0.39"
+  strength={strength}
+  focus-depth={focusDepth}
   defocus="0.12"
   refocus
   smoothing="110"

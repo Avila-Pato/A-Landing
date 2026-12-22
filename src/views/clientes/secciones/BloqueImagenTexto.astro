@@ -1,0 +1,51 @@
+---
+import ImagenParallax from "@/components/ui/ImagenParallax.astro";
+import BotonClaro from "@/views/clientes/ui/BotonClaro.astro";
+import ListaCheck from "@/views/clientes/ui/ListaCheck.astro";
+
+// Sección en dos columnas: foto cuadrada a un lado y título + lista con checks + botón al otro.
+// En móvil se muestra solo el texto.
+interface Props {
+	id?: string;
+	imagen: string; // foto en public/images/ (con efecto de profundidad, ver ImagenParallax)
+	imagenAlt: string;
+	titulo: string; // admite <br>
+	items: { titulo: string; texto: string }[];
+	cta: string;
+	ctaHref: string;
+}
+
+const {
+	id,
+	imagen,
+	imagenAlt,
+	titulo,
+	items,
+	cta,
+	ctaHref,
+} = Astro.props;
+---
+
+<section id={id} class="w-full px-(--page-gutter)">
+	<div class="mx-auto grid max-w-8xl items-center gap-12 md:grid-cols-2 md:gap-12 lg:gap-16">
+		<ImagenParallax
+			src={imagen}
+			alt={imagenAlt}
+			class="block aspect-square w-full overflow-hidden max-md:hidden"
+		/>
+
+		<div>
+			<h2
+				class="text-[2rem] font-bold leading-[1.05] tracking-tight text-(--second-color) md:text-[clamp(2.5rem,4vw,3.75rem)]"
+				set:html={titulo}
+			/>
+			<ListaCheck items={items} class="mt-6 md:mt-8" />
+			<BotonClaro
+				href={ctaHref}
+				class="mt-10 w-60 py-4! md:w-auto md:px-10! md:py-5! md:text-xl!"
+			>
+				{cta}
+			</BotonClaro>
+		</div>
+	</div>
+</section>

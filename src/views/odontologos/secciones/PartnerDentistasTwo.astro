@@ -1,0 +1,144 @@
+---
+// Versión "vidrio" de la sección para odontólogos: título, bajada y 4 pasos con check, imagen al lado.
+import { boton, layout, seccion, texto } from "@/styles/constants/clases";
+import ImagenParallax from "@/components/ui/ImagenParallax.astro";
+import { esExterno } from "@/config/enlaces";
+
+
+interface Props {
+  agendaHref: string;
+  // La sección aparece dos veces en la página principal (desktop y móvil): cada copia necesita su propio id
+  id?: string;
+}
+
+const { agendaHref, id = "odontologos-vidrio" } = Astro.props;
+
+// Check: círculo celeste con el ticket calado (el color sale de currentColor)
+const check = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-full">
+  <path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.7 7.7a1 1 0 0 0-1.4-1.4L10.5 13l-1.8-1.8a1 1 0 0 0-1.4 1.4l2.5 2.5a1 1 0 0 0 1.4 0l5.5-5.4Z"/>
+</svg>`;
+
+interface Paso {
+  titulo: string;
+  descripcion: string;
+}
+
+const pasos: Paso[] = [
+  {
+    titulo: "Evaluación clínica",
+    descripcion:
+      "Evalúa al paciente e identifica si es candidato para un tratamiento con alineadores transparentes.",
+  },
+  {
+    titulo: "Registro y planificación digital",
+    descripcion:
+      "Desarrollamos una planificación personalizada a partir de los registros clínicos del paciente.",
+  },
+  {
+    titulo: "Fabricación de los alineadores",
+    descripcion:
+      "Los alineadores se elaboran a medida de acuerdo con la planificación del tratamiento.",
+  },
+  {
+    titulo: "Seguimiento del tratamiento",
+    descripcion:
+      "Acompaña la evolución de tu paciente con el respaldo del equipo de A-Línea.",
+  },
+];
+---
+
+<!-- id con "-vidrio": el link #odontologos del menú salta acá cuando el diseño nuevo está activo -->
+<section id={id} class:list={[layout.seccion]}>
+  <!-- Mismo ancho que las demás secciones (layout.contenido); min-w-0 evita que las columnas desborden -->
+  <!-- Distribución según ancho:
+       - móvil: todo apilado (título, bajada, pasos, botón, foto)
+       - lg (pantallas apretadas): título a la izquierda y bajada a la derecha arriba; debajo pasos | foto
+       - xl: título, bajada y pasos en la columna izquierda; foto a la derecha ocupando las dos filas -->
+  <div class:list={[layout.contenido, "grid gap-x-12 gap-y-6 lg:grid-cols-2 lg:gap-y-10 xl:gap-y-6"]}>
+    <!-- Título y bajada con las mismas clases que las demás secciones (SplitSection) -->
+    <!-- En lg el título toma más ancho (3fr) para quedar en 2 líneas, y la bajada se centra a su lado con una línea celeste -->
+    <div class="min-w-0 lg:col-span-2 lg:grid lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-12 xl:col-span-1 xl:block xl:self-end">
+      <h2 class:list={[seccion.titulo, "text-(--second-color) tracking-tight"]}>
+        De la planificación digital a la sonrisa de tu paciente
+      </h2>
+      <p class:list={[texto.apagado, seccion.subtitulo, "mt-4 max-w-xl lg:mt-0 lg:border-l-2 lg:border-[#a9cdf0] lg:pl-6 xl:mt-4 xl:border-0 xl:pl-0"]}>
+        Un proceso de trabajo colaborativo que integra la experiencia del
+        ortodoncista y la tecnología de A-Línea.
+      </p>
+    </div>
+
+    <div class="min-w-0 lg:self-center xl:col-start-1 xl:self-start">
+      <ul class="flex flex-col gap-4">
+        {pasos.map((p) => (
+          <li class="flex gap-3">
+            <span set:html={check} class="mt-0.5 block size-5 shrink-0 text-[#a9cdf0]" />
+            <div>
+              <h3 class="text-lg font-bold leading-snug text-(--second-color)">
+                {p.titulo}
+              </h3>
+              <p class:list={[texto.textGris, "mt-1 text-base leading-snug"]}>
+                {p.descripcion}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <a 
+        href={agendaHref}
+        target={esExterno(agendaHref) ? "_blank" : undefined}
+        rel={esExterno(agendaHref) ? "noopener noreferrer" : undefined}
+        class:list={[boton.ctaSecundario, "mt-6"]}>
+        Soy ortodoncista
+      </a>
+
+    </div>
+
+    <!-- Misma foto que women.png, en public/images para tener efecto de profundidad (su .depth.png lo genera astro.config.mjs) -->
+    <ImagenParallax
+      src="/images/234132132.png"
+      alt="Odontóloga de A-Línea"
+      class:list={[seccion.imagen, "mt-4 block aspect-3/2 w-full min-w-0 self-center overflow-hidden lg:col-start-2 lg:row-start-2 lg:mt-0 xl:row-span-2 xl:row-start-1"]}
+    />
+    
+  </div>
+</section>
+
+<!-- Testimonio: tarjeta azul con el texto a la izquierda y la foto a la derecha (abajo en móvil) -->
+<section class:list={[layout.seccion, "mt-12 md:mt-16"]}>
+  <div
+    class:list={[
+      layout.contenido,
+      "grid items-center gap-8 rounded-[2rem] bg-linear-to-br from-blue-400 to-blue-500 p-6 text-white shadow-[0_20px_50px_rgb(13_79_143/0.25)] md:grid-cols-2 md:gap-12 md:p-10 lg:p-14",
+    ]}
+  >
+    <div>
+      <h2 class:list={[seccion.titulo, "tracking-tight"]}>
+        Profesionales que confían en A-Línea
+      </h2>
+      <p class="mt-5 inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">
+        Especialista en Ortodoncia | Clínica Torrealba
+      </p>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-white/90 md:text-2xl">
+        Director clínico de Clínica Torrealba y cofundador de A-Línea:
+        alineadores invisibles planificados por ortodoncistas con tecnología
+        alemana y fabricados en Chile.
+      </p>
+
+    </div>
+
+    <!-- toto.jpg: Toto.webp aplanado a jpg (sin transparencia) para el efecto de profundidad.
+         Ajustes suaves para que la silueta no se rompa: él queda quieto (focusDepth ≈ su profundidad, 0.57),
+         se mueve poco y usa un mapa con bordes difuminados (public/images/depth/toto.png, hecho desde toto.depth.png) -->
+    <ImagenParallax
+      src="/images/toto.jpg"
+      srcDepth="/images/depth/toto.png"
+      strength={0.018}
+      focusDepth={0.57}
+      alt="Ortodoncista de Clínica Torrealba sosteniendo un alineador transparente"
+      class="block aspect-552/395 w-full overflow-hidden rounded-2xl shadow-lg"
+    />
+  </div>
+
+
+</section>

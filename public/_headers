@@ -1,0 +1,11 @@
+# Cabeceras para Cloudflare Workers (se copia a dist/; worker/index.ts repite las de /* para la raíz). En Azure se usan las de public/staticwebapp.config.json.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Archivos con hash en el nombre: se pueden guardar en caché para siempre
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

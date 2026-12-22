@@ -36,10 +36,16 @@ function quitarModelosParallas() {
 // https://astro.build/config
 export default defineConfig({
   // URL pública del sitio: se usa para armar URLs absolutas (canonical, og:image, og:url)
-  site: 'https://a-linea.cl',
+  site: 'https://vida.a-linea.cl', // landing de clientes; odontólogos en red.a-linea.cl (ver src/middleware/subdominios.ts)
 
   // Escucha en IPv4 e IPv6 (0.0.0.0), necesario para que el túnel de cloudflared llegue al dev server.
   server: { host: true },
+
+  // Dos vistas: /odontologos (dominio principal) y /clientes. La raíz lleva a odontólogos.
+  redirects: {
+    // La vista de clientes vive en la raíz (vida.a-linea.cl); se mantiene /clientes por enlaces antiguos.
+    '/clientes': '/',
+  },
 
   // Variables de entorno validadas: si falta una obligatoria, el build se detiene con un aviso.
   // Valores: .env (producción/build) y .env.development (npm run dev).
@@ -58,7 +64,10 @@ export default defineConfig({
     plugins: [tailwindcss(), depthMaps({ include: 'public/images/*.{jpg,png}' })],
 
     server: {
-       allowedHosts: ['.trycloudflare.com'],
+      allowedHosts: ['.trycloudflare.com'],
+      // El proyecto vive en OneDrive: los eventos de archivo de Windows llegan tarde o se pierden.
+      // Polling hace que el watcher detecte los cambios de forma confiable.
+      watch: { usePolling: true, interval: 300 },
       // Solo en `astro dev`: reenvía /mailsender/* a MailSender para probar en local
       // sin depender del CORS de fn-mail-oriont. En producción se llama directo.
       proxy: {
@@ -71,12 +80,10 @@ export default defineConfig({
     },
   },
 
-  // Sitemap para Google (se genera en el build: /sitemap-index.xml).
-  // Se excluyen las páginas de prueba, que además llevan noindex.
+  // Sitemap para Google (se genera en el build: /sitemap-index.xml)
   integrations: [
-    sitemap({
-      filter: (page) => !/\/(anterior|oriont-landing)\/?$/.test(page),
-    }),
+    // /odontologos se publica en red.a-linea.cl (su canonical), así que no va en el sitemap de vida.a-linea.cl
+    sitemap({ filter: (pagina) => !pagina.includes('/odontologos') }),
     quitarModelosParallas(),
   ],
   

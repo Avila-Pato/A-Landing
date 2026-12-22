@@ -1,0 +1,18 @@
+// Configuración de Cloudflare Workers (proyecto "a-landing"). La usa `npx wrangler deploy` después de `npm run build`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "a-landing",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    // Sitio estático generado por Astro
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Rutas que no existen → dist/404.html con estado 404
+    "not_found_handling": "404-page",
+    // El Worker solo corre en la raíz, para elegir la landing según el subdominio (worker/index.ts).
+    // Todo lo demás lo entrega Cloudflare directo desde dist/, sin pasar por el Worker.
+    "run_worker_first": ["/"]
+  }
+}

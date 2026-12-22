@@ -1,0 +1,240 @@
+---
+// Campos "Día" y "Hora" del formulario de clientes. Se ven igual que los demás inputs (etiqueta flotante);
+// al tocarlos se despliega el calendario o los horarios. Lo elegido se guarda en dos inputs ocultos
+// (fecha y hora) que viajan con el formulario y se validan como el resto
+// (reglas "fecha" y "hora" de src/scripts/formularioContacto.ts).
+import { HORARIOS } from "../agenda";
+import { formulario } from "@/styles/constants/clases";
+
+const campo = "group relative flex min-w-0 flex-col gap-1";
+const disparador = [
+	formulario.input,
+	formulario.inputMovil,
+	"flex cursor-pointer items-center justify-between gap-2 text-left disabled:cursor-not-allowed disabled:opacity-60",
+];
+const etiqueta = [formulario.labelFlotante, formulario.labelArriba, formulario.labelMovil];
+// Panel desplegable: se abre suave (crece de 0 a su alto con grid-rows y aparece con opacidad).
+// Cerrado queda "inert" (sin foco ni clics) para que sus botones no se alcancen con Tab.
+const panel =
+	"group/panel col-span-2 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-abierto:grid-rows-[1fr] data-abierto:opacity-100";
+const tarjeta =
+	"mb-3 -translate-y-2 rounded-2xl border border-(--azul-suave) bg-white p-4 shadow-sm transition-transform duration-300 ease-out group-data-abierto/panel:translate-y-0";
+---
+
+<!-- Día y Hora en una fila (como Clínica y Región en el formulario de odontólogos) -->
+<div data-selector-fecha-hora class="grid grid-cols-2 gap-x-3 md:gap-x-4">
+	<!-- Día -->
+	<div class={campo} data-campo="fecha">
+		<div class="relative max-md:flex max-md:flex-col-reverse max-md:gap-1.5">
+			<button type="button" id="fecha-btn" data-abrir="dias" aria-haspopup="dialog" aria-expanded="false" aria-describedby="fecha-error" class:list={disparador}>
+				<span data-texto-fecha class="truncate text-(--texto-secundario) max-md:text-gray-400">Elige un día</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 shrink-0 text-(--azul-principal)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+			</button>
+			<label for="fecha-btn" class:list={etiqueta}>Día<span aria-hidden="true"> *</span></label>
+		</div>
+		<p id="fecha-error" data-error class={formulario.error} aria-live="polite"></p>
+		<input type="hidden" name="fecha" />
+
+	</div>
+
+	<!-- Hora -->
+	<div class={campo} data-campo="hora">
+		<div class="relative max-md:flex max-md:flex-col-reverse max-md:gap-1.5">
+			<button type="button" id="hora-btn" data-abrir="horas" aria-haspopup="dialog" aria-expanded="false" aria-describedby="hora-error" disabled class:list={disparador}>
+				<span data-texto-hora class="truncate text-(--texto-secundario) max-md:text-gray-400">Elige la hora</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 shrink-0 text-(--azul-principal)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+			</button>
+			<label for="hora-btn" class:list={etiqueta}>Hora<span aria-hidden="true"> *</span></label>
+		</div>
+		<p id="hora-error" data-error class={formulario.error} aria-live="polite"></p>
+		<input type="hidden" name="hora" />
+
+	</div>
+
+	<!-- Paneles: se abren debajo de la fila Día/Hora, a lo ancho del formulario (dentro de la tarjeta, sin recortarse) -->
+	<!-- Calendario desplegable -->
+	<div data-panel="dias" class={panel} inert>
+		<div class="min-h-0 overflow-hidden">
+		<div role="dialog" aria-label="Elegir día" class={tarjeta}>
+		<!-- Calendario a todo el ancho del panel -->
+		<div class="w-full">
+		<div class="mb-3 flex items-center justify-between">
+			<p data-mes-titulo class="font-semibold text-(--second-color)"></p>
+			<div class="flex gap-1">
+				<button type="button" data-mes-anterior aria-label="Mes anterior" class="flex size-8 cursor-pointer items-center justify-center rounded-full text-(--second-color) transition hover:bg-(--azul-muy-claro) disabled:cursor-default disabled:text-gray-300 disabled:hover:bg-transparent">
+					<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+				</button>
+				<button type="button" data-mes-siguiente aria-label="Mes siguiente" class="flex size-8 cursor-pointer items-center justify-center rounded-full text-(--second-color) transition hover:bg-(--azul-muy-claro)">
+					<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="grid grid-cols-7 pb-1 text-center text-xs font-semibold text-gray-500" aria-hidden="true">
+			{["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"].map((d) => <span>{d}</span>)}
+		</div>
+		<!-- Las celdas las dibuja el script (cambian con el mes) -->
+		<div data-dias class="grid grid-cols-7 gap-1"></div>
+			</div>
+		</div>
+		</div>
+	</div>
+	<!-- Horarios desplegables -->
+	<div data-panel="horas" class={panel} inert>
+		<div class="min-h-0 overflow-hidden">
+		<div role="dialog" aria-label="Elegir hora" class={tarjeta}>
+		<div data-horas class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+			{
+				HORARIOS.map(({ hora, agotado }) => (
+					<button
+						type="button"
+						data-hora={hora}
+						disabled={agotado}
+						aria-pressed="false"
+						aria-label={agotado ? `${hora}, agotado` : hora}
+						class="flex cursor-pointer flex-col items-center rounded-lg border border-(--azul-principal) py-1.5 text-sm font-semibold text-(--second-color) transition hover:bg-(--azul-muy-claro) aria-pressed:bg-(--azul-principal) aria-pressed:text-white disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-300 disabled:hover:bg-transparent"
+					>
+						{hora}
+						<span class="text-[10px] leading-tight font-normal">{agotado ? "Agotado" : "Disponible"}</span>
+					</button>
+				))
+			}
+		</div>
+		</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	for (const raiz of document.querySelectorAll<HTMLElement>("[data-selector-fecha-hora]")) {
+		const form = raiz.closest("form");
+		const $ = <T extends HTMLElement>(sel: string) => raiz.querySelector<T>(sel)!;
+		const tituloMes = $("[data-mes-titulo]");
+		const btnAnterior = $<HTMLButtonElement>("[data-mes-anterior]");
+		const dias = $("[data-dias]");
+		const horas = $("[data-horas]");
+		const btnHora = $<HTMLButtonElement>('[data-abrir="horas"]');
+		const textoFecha = $("[data-texto-fecha]");
+		const textoHora = $("[data-texto-hora]");
+		const inputFecha = $<HTMLInputElement>('input[name="fecha"]');
+		const inputHora = $<HTMLInputElement>('input[name="hora"]');
+
+		const hoy = new Date();
+		hoy.setHours(0, 0, 0, 0);
+		const primerMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+		let mes = new Date(primerMes);
+		let elegido: Date | null = null;
+
+		const formatoMes = new Intl.DateTimeFormat("es-CL", { month: "long", year: "numeric" });
+		const formatoLargo = new Intl.DateTimeFormat("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+		const formatoCorto = new Intl.DateTimeFormat("es-CL", { weekday: "short", day: "numeric", month: "short" });
+		const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+		// ── Abrir / cerrar paneles ──
+		function cerrar() {
+			raiz.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => { p.removeAttribute("data-abierto"); p.inert = true; });
+			raiz.querySelectorAll("[data-abrir]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+		}
+		raiz.querySelectorAll<HTMLButtonElement>("[data-abrir]").forEach((b) =>
+			b.addEventListener("click", () => {
+				const panel = $(`[data-panel="${b.dataset.abrir}"]`);
+				const estabaAbierto = panel.hasAttribute("data-abierto");
+				cerrar();
+				if (!estabaAbierto) {
+					panel.setAttribute("data-abierto", "");
+					panel.inert = false;
+					b.setAttribute("aria-expanded", "true");
+				}
+			}),
+		);
+		document.addEventListener("click", (e) => { if (!raiz.contains(e.target as Node)) cerrar(); });
+		document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+
+		// Avisa al formulario para que re-valide (y borre el error si ya se eligió)
+		function avisar(input: HTMLInputElement, valor: string) {
+			input.value = valor;
+			input.dispatchEvent(new Event("input", { bubbles: true }));
+		}
+
+		function mostrar(span: HTMLElement, texto: string | null, vacio: string) {
+			span.textContent = texto ?? vacio;
+			span.classList.toggle("text-(--texto-secundario)", !texto);
+			span.classList.toggle("max-md:text-gray-400", !texto);
+		}
+
+		// ── Calendario ──
+		function dibujarMes() {
+			tituloMes.textContent = mayuscula(formatoMes.format(mes).replace(" de ", " "));
+			btnAnterior.disabled = mes <= primerMes;
+			// Lunes como primer día: getDay() da 0 = domingo
+			const inicio = new Date(mes);
+			inicio.setDate(1 - ((mes.getDay() + 6) % 7));
+			const celdas: string[] = [];
+			for (let i = 0; i < 42; i++) {
+				const d = new Date(inicio);
+				d.setDate(inicio.getDate() + i);
+				if (i % 7 === 0 && i > 0 && d.getMonth() !== mes.getMonth()) break; // sin semanas sobrantes
+				if (d.getMonth() !== mes.getMonth()) {
+					celdas.push(`<span class="flex h-10 items-center justify-center text-sm text-gray-300" aria-hidden="true">${d.getDate()}</span>`);
+					continue;
+				}
+				const pasado = d < hoy;
+				const activo = !!elegido && elegido.getTime() === d.getTime();
+				// Celdas con borde fino y suave: se ve la grilla sin recargar el calendario
+				const clases = activo
+					? "border-(--azul-principal) bg-(--azul-principal) text-white"
+					: pasado
+						? "border-gray-100 text-gray-300"
+						: "cursor-pointer border-(--azul-muy-claro) text-gray-900 hover:border-(--azul-suave) hover:bg-(--azul-muy-claro)";
+				celdas.push(
+					`<button type="button" data-dia="${d.getTime()}" ${pasado ? "disabled" : ""} aria-pressed="${activo}" aria-label="${formatoLargo.format(d)}" class="flex h-10 w-full items-center justify-center rounded-lg border text-sm transition ${clases}">${d.getDate()}</button>`,
+				);
+			}
+			dias.innerHTML = celdas.join("");
+		}
+
+		function elegirHora(boton: HTMLButtonElement | null) {
+			horas.querySelectorAll<HTMLButtonElement>("[data-hora]").forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+			mostrar(textoHora, boton?.dataset.hora ?? null, "Elige la hora");
+			avisar(inputHora, boton?.dataset.hora ?? "");
+		}
+
+		$("[data-mes-siguiente]").addEventListener("click", () => { mes.setMonth(mes.getMonth() + 1); dibujarMes(); });
+		btnAnterior.addEventListener("click", () => { mes.setMonth(mes.getMonth() - 1); dibujarMes(); });
+
+		dias.addEventListener("click", (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-dia]");
+			if (!b || b.disabled) return;
+			elegido = new Date(Number(b.dataset.dia));
+			dibujarMes();
+			mostrar(textoFecha, mayuscula(formatoCorto.format(elegido)), "Elige un día");
+			avisar(inputFecha, mayuscula(formatoLargo.format(elegido)));
+			// Nuevo día: se habilita (y se vuelve a pedir) la hora
+			btnHora.disabled = false;
+			elegirHora(null);
+			cerrar();
+		});
+
+		horas.addEventListener("click", (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hora]");
+			if (!b || b.disabled) return;
+			elegirHora(b);
+			cerrar();
+		});
+
+		// Tras enviar, el formulario se limpia: los inputs ocultos no se borran solos con reset()
+		form?.addEventListener("reset", () => {
+			elegido = null;
+			mes = new Date(primerMes);
+			inputFecha.value = "";
+			inputHora.value = "";
+			horas.querySelectorAll("[data-hora]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+			mostrar(textoFecha, null, "Elige un día");
+			mostrar(textoHora, null, "Elige la hora");
+			btnHora.disabled = true;
+			cerrar();
+			dibujarMes();
+		});
+
+		dibujarMes();
+	}
+</script>

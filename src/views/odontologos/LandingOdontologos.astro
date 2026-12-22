@@ -1,0 +1,114 @@
+---
+// Vista para ODONTÓLOGOS (ruta /odontologos). Todo lo propio de esta vista vive en esta carpeta;
+// lo compartido con clientes (layout, footer, botones) está en src/components. Sin navbar: el logo va en el hero.
+import { AGENDA_URL } from "@/config/enlaces";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { urlDeVista } from "@/middleware/subdominios";
+import DatosEstructurados from "@/components/layout/DatosEstructurados.astro";
+import HeroVidrio from "./secciones/HeroVidrio.astro";
+import Beneficios, { type Beneficio } from "@/components/sections/Beneficios.astro";
+import iconoDiente from "@/assets/images/landing_odontologia/Diente II.webp";
+import iconoAlineador from "@/assets/images/landing_odontologia/alineador.webp";
+import iconoSoporte from "@/assets/images/landing_odontologia/soporte.webp";
+import iconoUbicacion from "@/assets/images/landing_odontologia/Icono Ubicacion.webp";
+import PartnerDentistasTwo from "./secciones/PartnerDentistasTwo.astro";
+import FormularioContacto from "@/components/sections/FormularioContacto.astro";
+import { CAMPOS_PERSONA, CAMPO_REGION } from "@/config/formularioContacto";
+import type { FormField } from "@/types/types";
+import Footer from "@/components/layout/Footer.astro";
+
+// Beneficios: en desktop y en móvil se muestran textos distintos (mismo diseño)
+const beneficiosDesktop: Beneficio[] = [
+	{ titulo: "Amplía tu oferta de tratamientos", texto: "Cada paso se desarrolla con un plan 3D personalizado.", icono: iconoDiente },
+	{ titulo: "Planificación digital personalizada", texto: "Fabricados con alta precisión y moldeados a tu medida.", icono: iconoAlineador },
+	{ titulo: "Respaldo profesional", texto: "Acompañamiento en todas las etapas del tratamiento.", icono: iconoSoporte },
+	{ titulo: "Forma parte de nuestra red", texto: "Acceso a una red dental en Chile.", icono: iconoUbicacion },
+];
+
+const beneficios: Beneficio[] = [
+	{ titulo: "Planificación digital", texto: "Cada caso se desarrolla con un plan 3D personalizado.", icono: iconoDiente },
+	{ titulo: "Alineadores a medida", texto: "Fabricados con alta precisión y moldeados a tu medida.", icono: iconoAlineador },
+	{ titulo: "Soporte profesional", texto: "Acompañamiento en todas las etapas del tratamiento.", icono: iconoSoporte },
+	{ titulo: "Cobertura nacional", texto: "Acceso a una red dental en Chile.", icono: iconoUbicacion },
+];
+
+// Campos del formulario de odontólogos (mitad: en móvil comparten fila)
+const campos: FormField[] = [
+	...CAMPOS_PERSONA,
+	{ name: "clinica", label: "Clínica", type: "text", placeholder: "Nombre de tu clínica", maxLength: 160, autocomplete: "organization", mitad: true },
+	{ ...CAMPO_REGION, mitad: true },
+];
+---
+
+<BaseLayout
+	title="A-línea para odontólogos | Alineadores para tu clínica"
+	description="Incorpora alineadores transparentes a tu consulta con planificación digital, tecnología y respaldo profesional en cada etapa del tratamiento."
+	image="/og-odontologos.jpg"
+	canonicalURL={urlDeVista("odontologos")}
+>
+	<Fragment slot="head">
+		<DatosEstructurados />
+	</Fragment>
+
+	<main class="flex flex-col gap-16">
+		<HeroVidrio agendaHref={AGENDA_URL} />
+
+		<!-- Desktop: beneficios y sección de odontólogos del diseño de vidrio -->
+		<div class="contents max-md:hidden">
+			<div class="relative isolate flex flex-col gap-16 overflow-x-clip">
+				<Beneficios
+					id="beneficios-vidrio"
+					beneficios={beneficiosDesktop}
+					descripcion="Descubre cómo nuestra tecnología y apoyo profesional pueden ayudarte a ampliar las posibilidades de tu consulta y ofrecer nuevas soluciones a tus pacientes."
+				>
+					<Fragment slot="titulo">¿Por qué trabajar con A-Línea?</Fragment>
+				</Beneficios>
+				<PartnerDentistasTwo agendaHref={AGENDA_URL} />
+			</div>
+		</div>
+
+		<!-- Móvil: beneficios en su versión móvil y la misma sección de odontólogos
+		     (id con "-v2" para no repetir los de desktop) -->
+		<div class="hidden max-md:contents">
+			<Beneficios
+				id="beneficios-v2"
+				beneficios={beneficios}
+				descripcion="Te acompañamos con tecnología, soporte y planificación para que puedas usar alineadores transparentes con seguridad y confianza."
+			>
+				<Fragment slot="titulo">Amplía las posibilidades de tu consulta con <span class="whitespace-nowrap">A-línea</span></Fragment>
+			</Beneficios>
+			<PartnerDentistasTwo agendaHref={AGENDA_URL} id="odontologos-v2" />
+		</div>
+
+		<!-- Formulario de contacto: uno solo para todos los anchos (así #contacto siempre funciona) -->
+		<FormularioContacto
+			tituloExito="¡Gracias por tu interés!"
+			textoExito="Recibimos tus datos. Te contactaremos pronto con toda la información de A-línea."
+			campos={campos}
+			correo="odontologos"
+			descripcion="Déjanos tus datos y conversamos sobre cómo incorporar alineadores transparentes en tu práctica."
+			textoBoton="Quiero recibir información"
+		>
+			<Fragment slot="titulo">Lleva <strong class="text-(--texto-primario)">A-línea</strong> a tu consulta</Fragment>
+		</FormularioContacto>
+
+		<Footer />
+	</main>
+
+	<script>
+		// Links internos (#beneficios, #odontologos…): si la sección está oculta en este ancho,
+		// ir a su versión visible ("-v2" en móvil)
+		document.addEventListener("click", (e) => {
+			const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+			const id = link?.getAttribute("href")?.slice(1);
+			if (!id) return;
+			const visible = (el: HTMLElement | null) => !!el && el.getClientRects().length > 0;
+			if (visible(document.getElementById(id))) return;
+			const alternativa = document.getElementById(`${id}-v2`);
+			if (!visible(alternativa)) return;
+			e.preventDefault();
+			alternativa!.scrollIntoView({ behavior: "smooth" });
+			history.replaceState(null, "", `#${id}`);
+		});
+	</script>
+</BaseLayout>
