@@ -8,14 +8,14 @@ Las dos landings son un solo sitio estático (Astro, carpeta `dist/`) con dos su
 | `red.a-linea.cl` | Odontólogos (`/odontologos`) |
 
 El sitio principal `a-linea.cl` / `www.a-linea.cl` es otro sitio y no se toca. El DNS de a-linea.cl está en
-Cloudflare. El hosting puede ser **Azure Static Web Apps** (configurado hoy) o **Cloudflare Pages**: el código
-sirve para los dos.
+Cloudflare. El hosting puede ser **Azure Static Web Apps** o **Cloudflare Workers** (proyecto `a-landing`): el
+código sirve para los dos.
 
 | Pieza | Archivo |
 |---|---|
 | Qué subdominio muestra qué landing | `src/middleware/subdominios.ts` |
 | Azure: redirección en el navegador (`red.a-linea.cl/` → `/odontologos`) | `src/pages/index.astro` |
-| Cloudflare: middleware del servidor (`red.a-linea.cl/` muestra odontólogos sin cambiar la URL) | `functions/_middleware.ts` |
+| Cloudflare: Worker (`red.a-linea.cl/` muestra odontólogos sin cambiar la URL) | `worker/index.ts`, `wrangler.jsonc` |
 | Cabeceras, caché y 404 | Azure: `public/staticwebapp.config.json` · Cloudflare: `public/_headers` |
 | CI/CD de Azure | `.github/workflows/azure-static-web-apps.yml` |
 | Envío de formularios | `src/scripts/formularioContacto.ts`, `src/services/mailSender.ts` |
@@ -43,15 +43,23 @@ fn-mail-oriont (MailSender) y debe ser la pareja de esa Site Key.
 5. Subdominios: en Cloudflare DNS crear `CNAME vida` y `CNAME red` → `<app>.azurestaticapps.net`, con
    **proxy desactivado (nube gris)**. Luego en Azure → *Custom domains → Add → Custom domain on other DNS*.
 
-## 2b. Hosting en Cloudflare Pages (alternativa)
+## 2b. Hosting en Cloudflare Workers (alternativa)
 
-1. *Workers & Pages → Create → Pages → Connect to Git* → repo `Avila-Pato/A-Landing`, rama `main`,
-   preset **Astro**, build `npm run build`, salida `dist`.
-2. Variable de entorno: `PUBLIC_TURNSTILE_SITE_KEY`. La versión de Node sale de `.node-version`.
-3. *Custom domains*: agregar `vida.a-linea.cl` y `red.a-linea.cl` (los CNAME se crean solos).
+Proyecto `a-landing` en *Workers & Pages*, conectado al repo `Avila-Pato/A-Landing`, rama `main`.
+
+1. *Settings → Build*: build `npm run build`, deploy `npx wrangler deploy`, root `/`. La versión de Node sale
+   de `.node-version`.
+2. *Settings → Build → Variables and secrets*: agregar `PUBLIC_TURNSTILE_SITE_KEY` (la misma de `.env`). Sin
+   ella el build falla (`PUBLIC_TURNSTILE_SITE_KEY is missing`): `.env` no se sube a GitHub.
+3. *Settings → Domains & Routes*: agregar `vida.a-linea.cl` y `red.a-linea.cl` como *Custom domain*.
 4. Borrar `.github/workflows/azure-static-web-apps.yml` para no desplegar en los dos lados.
 
-Sin `PUBLIC_TURNSTILE_SITE_KEY` el build falla (`PUBLIC_TURNSTILE_SITE_KEY is missing`).
+`wrangler.jsonc` sirve `dist/` como assets estáticos. El Worker (`worker/index.ts`) solo corre en `/`: en
+`red.a-linea.cl/` entrega la landing de odontólogos. Las demás rutas las sirve Cloudflare directo, con las
+cabeceras de `public/_headers` y `dist/404.html` para rutas que no existen.
+
+Probar en local antes de subir: `npm run build` y luego `npx wrangler dev`
+(`curl -H "Host: red.a-linea.cl" http://localhost:8787/` debe devolver la landing de odontólogos).
 
 ## 3. Correos
 

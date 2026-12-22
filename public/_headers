@@ -1,4 +1,4 @@
-# Cabeceras para Cloudflare Pages (se copia a dist/). En Azure se usan las de public/staticwebapp.config.json.
+# Cabeceras para Cloudflare Workers (se copia a dist/; worker/index.ts repite las de /* para la raíz). En Azure se usan las de public/staticwebapp.config.json.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
