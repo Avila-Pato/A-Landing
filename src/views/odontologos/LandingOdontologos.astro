@@ -1,0 +1,66 @@
+---
+// Vista para ODONTÓLOGOS (ruta /odontologos). Todo lo propio de esta vista vive en esta carpeta;
+// lo compartido con clientes (layout, footer, botones) está en src/components. Sin navbar: el logo va en el hero.
+import { AGENDA_URL } from "@/config/enlaces";
+import "@/styles/global.css";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import DatosEstructurados from "@/components/layout/DatosEstructurados.astro";
+import interUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
+import HeroVidrio from "./secciones/HeroVidrio.astro";
+import BenefitsSectionTwo from "./secciones/BenefitsSectionTwo.astro";
+import BeneficiosMovil from "./secciones/BeneficiosMovil.astro";
+import PartnerDentistasTwo from "./secciones/PartnerDentistasTwo.astro";
+import FormularioSection from "./secciones/FormularioSection.astro";
+import Footer from "@/components/layout/Footer.astro";
+---
+
+<BaseLayout
+	title="A-línea para odontólogos | Alineadores para tu clínica"
+	description="Incorpora alineadores transparentes a tu consulta con planificación digital, tecnología y respaldo profesional en cada etapa del tratamiento."
+>
+	<Fragment slot="head">
+		<DatosEstructurados />
+		<link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+	</Fragment>
+
+	<main class="flex flex-col gap-16">
+		<HeroVidrio agendaHref={AGENDA_URL} />
+
+		<!-- Desktop: beneficios y sección de odontólogos del diseño de vidrio -->
+		<div class="contents max-md:hidden">
+			<div class="relative isolate flex flex-col gap-16 overflow-x-clip">
+				<BenefitsSectionTwo />
+				<PartnerDentistasTwo agendaHref={AGENDA_URL} />
+			</div>
+		</div>
+
+		<!-- Móvil: beneficios en su versión móvil y la misma sección de odontólogos
+		     (id con "-v2" para no repetir los de desktop) -->
+		<div class="hidden max-md:contents">
+			<BeneficiosMovil id="beneficios-v2" />
+			<PartnerDentistasTwo agendaHref={AGENDA_URL} id="odontologos-v2" />
+		</div>
+
+		<!-- Formulario de contacto: uno solo para todos los anchos (así #contacto siempre funciona) -->
+		<FormularioSection />
+
+		<Footer />
+	</main>
+
+	<script>
+		// Links internos (#beneficios, #odontologos…): si la sección está oculta en este ancho,
+		// ir a su versión visible ("-v2" en móvil)
+		document.addEventListener("click", (e) => {
+			const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+			const id = link?.getAttribute("href")?.slice(1);
+			if (!id) return;
+			const visible = (el: HTMLElement | null) => !!el && el.getClientRects().length > 0;
+			if (visible(document.getElementById(id))) return;
+			const alternativa = document.getElementById(`${id}-v2`);
+			if (!visible(alternativa)) return;
+			e.preventDefault();
+			alternativa!.scrollIntoView({ behavior: "smooth" });
+			history.replaceState(null, "", `#${id}`);
+		});
+	</script>
+</BaseLayout>
