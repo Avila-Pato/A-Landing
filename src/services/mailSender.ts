@@ -1,3 +1,4 @@
+import { origen } from "@/middleware/subdominios";
 import { MAILSENDER_URL, FROM_ALIAS, PROVIDER, type CorreoFormulario } from "@/config/mailSender";
 
 // Campos internos del formulario que no van en el correo
@@ -14,7 +15,11 @@ const log = (...args: unknown[]) => import.meta.env.DEV && console.log("[MailSen
 export async function sendFormEmail(f: FormData, loadTime: number, correo: CorreoFormulario) {
 	const templateB64 = aBase64(correo.plantilla);
 	// Todos los campos del formulario pasan como placeholders: cada plantilla usa los suyos
-	const placeholders = Object.fromEntries([...f.entries()].filter(([k]) => !NO_SON_DATOS.has(k)).map(([k, v]) => [k, String(v)]));
+	const placeholders = {
+		...Object.fromEntries([...f.entries()].filter(([k]) => !NO_SON_DATOS.has(k)).map(([k, v]) => [k, String(v)])),
+		// Desde dónde se envió (ver src/middleware/subdominios.ts)
+		origen: origen(),
+	};
 	const body = {
 		turnstileToken: f.get("cf-turnstile-response") || "",
 		_hp: f.get("_hp") || "",
@@ -38,7 +43,7 @@ export async function sendFormEmail(f: FormData, loadTime: number, correo: Corre
 	log("turnstileToken:", token ? `${token.slice(0, 20)}… (${token.length} chars)` : "VACÍO");
 	log("_hp:", body._hp ? `"${body._hp}"  honeypot lleno` : "vacío");
 	log("segundos desde la carga:", ((Date.now() - loadTime) / 1000).toFixed(1), "(mínimo 3)");
-	log("mensaje:", { ...body.messages[0], templateB64: `${templateB64.length} chars` });
+	log("mensaje:", JSON.stringify({ ...body.messages[0], templateB64: `${templateB64.length} chars` }, null, 2));
 
 	const res = await fetch(MAILSENDER_URL, {
 		method: "POST",

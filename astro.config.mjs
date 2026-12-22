@@ -36,7 +36,7 @@ function quitarModelosParallas() {
 // https://astro.build/config
 export default defineConfig({
   // URL pública del sitio: se usa para armar URLs absolutas (canonical, og:image, og:url)
-  site: 'https://vida.a-linea.cl', // landing de clientes; odontólogos en red.a-linea.cl (ver src/config/enlaces.ts)
+  site: 'https://vida.a-linea.cl', // landing de clientes; odontólogos en red.a-linea.cl (ver src/middleware/subdominios.ts)
 
   // Escucha en IPv4 e IPv6 (0.0.0.0), necesario para que el túnel de cloudflared llegue al dev server.
   server: { host: true },

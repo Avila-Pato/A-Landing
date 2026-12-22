@@ -1,12 +1,14 @@
 ---
-// Raíz del sitio (vida.a-linea.cl): vista para clientes. Todo lo de esta vista vive en src/views/clientes/
-// Si se entra por el subdominio de odontólogos (red.a-linea.cl), se lleva a /odontologos antes de mostrar nada.
+// Raíz del sitio: vista para clientes (vida.a-linea.cl). Todo lo de esta vista vive en src/views/clientes/
+// Si se entra por otro subdominio cuya landing no está en la raíz (red.a-linea.cl → /odontologos), se
+// redirige antes de mostrar nada. Los subdominios se definen en src/middleware/subdominios.ts
 import LandingClientes from "@/views/clientes/LandingClientes.astro";
-import { DOMINIO_ODONTOLOGOS } from "@/config/enlaces";
+import { SUBDOMINIOS } from "@/middleware/subdominios";
 ---
 
 <LandingClientes>
-	<script is:inline slot="head" define:vars={{ dominio: DOMINIO_ODONTOLOGOS }}>
-		if (location.hostname === dominio) location.replace("/odontologos" + location.search + location.hash);
+	<script is:inline slot="head" define:vars={{ subdominios: SUBDOMINIOS }}>
+		const destino = subdominios[location.hostname]?.ruta;
+		if (destino && destino !== "/") location.replace(destino + location.search + location.hash);
 	</script>
 </LandingClientes>
