@@ -3,6 +3,7 @@
 // lo compartido con clientes (layout, footer, botones) está en src/components. Sin navbar: el logo va en el hero.
 import { AGENDA_URL } from "@/config/enlaces";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { URL_ODONTOLOGOS } from "@/config/enlaces";
 import DatosEstructurados from "@/components/layout/DatosEstructurados.astro";
 import HeroVidrio from "./secciones/HeroVidrio.astro";
 import Beneficios, { type Beneficio } from "@/components/sections/Beneficios.astro";
@@ -43,6 +44,7 @@ const campos: FormField[] = [
 	title="A-línea para odontólogos | Alineadores para tu clínica"
 	description="Incorpora alineadores transparentes a tu consulta con planificación digital, tecnología y respaldo profesional en cada etapa del tratamiento."
 	image="/og-odontologos.jpg"
+	canonicalURL={URL_ODONTOLOGOS}
 >
 	<Fragment slot="head">
 		<DatosEstructurados />

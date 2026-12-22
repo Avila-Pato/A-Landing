@@ -41,7 +41,7 @@ const {
 
 // Base para las URLs absolutas. En `astro dev` se usa el dominio por el que entró la visita
 // (localhost o el túnel de Cloudflare), así la vista previa funciona al probar.
-// En el build se usa `site` de astro.config.mjs (https://a-linea.cl).
+// En el build se usa `site` de astro.config.mjs (https://vida.a-linea.cl).
 // El túnel llega al servidor local por http, pero hacia afuera es https: si no es localhost/IP, se usa https.
 const esLocal = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(Astro.url.hostname);
 const base = import.meta.env.DEV

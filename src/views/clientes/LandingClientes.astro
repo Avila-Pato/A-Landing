@@ -38,6 +38,8 @@ const campos: FormField[] = [...CAMPOS_PERSONA, CAMPO_REGION];
 <BaseLayout title="A-línea - Ortodoncia Invisible en Chile" bodyClass="bg-white">
 	<Fragment slot="head">
 		<DatosEstructurados />
+		<!-- Lo que agregue la página (ej. la redirección del subdominio de odontólogos en index.astro) -->
+		<slot name="head" />
 	</Fragment>
 
 	<main class="flex flex-col gap-16">
