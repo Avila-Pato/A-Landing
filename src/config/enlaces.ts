@@ -7,3 +7,8 @@ export const AGENDA_URL = "#contacto";
 
 // Los enlaces externos (http/https) se abren en otra pestaña; los internos (#seccion), en la misma.
 export const esExterno = (href: string) => /^https?:\/\//.test(href);
+
+// Dominios de cada vista: clientes en el dominio principal y odontólogos en el subdominio.
+// Los dos apuntan al mismo sitio en Azure; al entrar por el subdominio, la raíz lleva a /odontologos.
+export const DOMINIO_ODONTOLOGOS = "red.a-linea.cl";
+export const URL_ODONTOLOGOS = `https://${DOMINIO_ODONTOLOGOS}/odontologos`;

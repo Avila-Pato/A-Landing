@@ -5,7 +5,7 @@
   "compilerOptions": {
     "types": ["astro/client"],
     "verbatimModuleSyntax": true,
-    // Alias de importación: "@/..." apunta a src/ (ej. "@/components/ui/SplitSection.astro")
+    // Alias de importación: "@/..." apunta a src/ (ej. "@/components/layout/Footer.astro")
     "paths": {
       "@/*": ["./src/*"]
     }

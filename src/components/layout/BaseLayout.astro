@@ -1,7 +1,10 @@
 ---
 // Estructura común de todas las páginas: <html>, <head> y <body>.
-// Lo propio de cada página (fuentes precargadas, scripts, JSON-LD…) va en el slot "head".
-// Los estilos globales se importan en cada página, porque cada diseño usa su propio CSS.
+// Lo propio de cada página (scripts, JSON-LD…) va en el slot "head".
+// Aquí van los estilos globales y la precarga de la fuente, comunes a todas las páginas.
+import "@/styles/global.css";
+// URL final (con hash) de Inter, para precargarla sin esperar a que llegue el CSS
+import interUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
 
 // Valores de SEO por defecto: se usan cuando la página no manda los suyos
 const seoPorDefecto = {
@@ -87,6 +90,8 @@ const canonical = canonicalURL ?? new URL(Astro.url.pathname, base).href;
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 
+		<!-- Precarga de Inter: se descarga en paralelo al CSS en vez de después (acorta la cadena crítica) -->
+		<link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
 		<slot name="head" />
 	</head>
 

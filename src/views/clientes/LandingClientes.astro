@@ -2,24 +2,67 @@
 // Vista para CLIENTES / pacientes (ruta /clientes). Todo lo propio de esta vista vive en esta carpeta;
 // lo compartido con odontólogos (layout, footer, botones) está en src/components. Sin navbar: el logo va en el hero.
 import { AGENDA_URL } from "@/config/enlaces";
-import "@/styles/global.css";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
 import DatosEstructurados from "@/components/layout/DatosEstructurados.astro";
-import interUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
 import HeroClientes from "./secciones/HeroClientes.astro";
-import SeccionesBajoHero from "./SeccionesBajoHero.astro";
+import Beneficios, { type Beneficio } from "@/components/sections/Beneficios.astro";
+import iconoOjo from "@/assets/images/landing_odontologia/Ojo II.webp";
+import iconoRemovibles from "@/assets/images/landing_odontologia/Removibles.webp";
+import iconoTecnologia from "@/assets/images/landing_odontologia/Tecnología 3D.webp";
+import iconoCobertura from "@/assets/images/landing_odontologia/Cobertura nacional.webp";
+import BloqueImagenTexto from "./secciones/BloqueImagenTexto.astro";
+import SelectorFechaHora from "./secciones/SelectorFechaHora.astro";
+import FormularioContacto from "@/components/sections/FormularioContacto.astro";
+import { CAMPOS_PERSONA, CAMPO_REGION } from "@/config/formularioContacto";
+import type { FormField } from "@/types/types";
 import Footer from "@/components/layout/Footer.astro";
+
+const beneficios: Beneficio[] = [
+	{ titulo: "Discretos", texto: "Alineadores transparentes para tu día a día.", icono: iconoOjo },
+	{ titulo: "Removibles", texto: "Retíralos para comer y realizar tu higiene dental.", icono: iconoRemovibles },
+	{ titulo: "Tecnología 3D", texto: "Planificación digital personalizada.", icono: iconoTecnologia },
+	{ titulo: "Cobertura nacional", texto: "Acceso a una red dental en Chile.", icono: iconoCobertura },
+];
+
+const pasosPaciente = [
+	{ titulo: "Evaluación inicial:", texto: "Conoce las opciones disponibles para tu sonrisa." },
+	{ titulo: "Escaneo y planificación digital:", texto: "Se estudia tu caso para diseñar un tratamiento personalizado." },
+	{ titulo: "Recibe tus alineadores:", texto: "Comienza tu tratamiento siguiendo las indicaciones profesionales." },
+	{ titulo: "Seguimiento de tu evolución:", texto: "Tu profesional dental supervisa el avance de tu tratamiento." },
+];
+
+// Campos del formulario de clientes (además elige día y hora con SelectorFechaHora)
+const campos: FormField[] = [...CAMPOS_PERSONA, CAMPO_REGION];
 ---
 
 <BaseLayout title="A-línea - Ortodoncia Invisible en Chile" bodyClass="bg-white">
 	<Fragment slot="head">
 		<DatosEstructurados />
-		<link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
 	</Fragment>
 
-	<main class="flex flex-col gap-16 md:gap-24">
+	<main class="flex flex-col gap-16">
 		<HeroClientes agendaHref={AGENDA_URL} />
-		<SeccionesBajoHero agendaHref={AGENDA_URL} />
+		<Beneficios beneficios={beneficios} descripcion="Una nueva forma de sonreír comienza aquí.">
+			<Fragment slot="titulo">Sonríe con libertad</Fragment>
+		</Beneficios>
+		<BloqueImagenTexto
+			id="pacientes"
+			imagen="/images/pacientes.jpg"
+			imagenAlt="Persona sonriendo mientras sostiene un alineador transparente"
+			titulo="Tu nueva sonrisa,<br class='hidden md:block' /> paso a paso"
+			items={pasosPaciente}
+			cta="Agenda tu evaluación"
+			ctaHref={AGENDA_URL}
+		/>
+		<FormularioContacto
+			campos={campos}
+			correo="clientes"
+			descripcion="Déjanos tus datos y elige el día y la hora que más te acomoden."
+			textoBoton="Agendar mi evaluación"
+		>
+			<Fragment slot="titulo">Agenda tu <strong class="text-(--texto-primario)">evaluación</strong></Fragment>
+			<SelectorFechaHora />
+		</FormularioContacto>
 		<Footer />
 	</main>
 </BaseLayout>

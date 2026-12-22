@@ -1,0 +1,168 @@
+---
+// Sección de formulario de contacto: el mismo diseño para las dos vistas (odontólogos y clientes).
+// Cada vista le pasa su título, sus campos, el texto del botón y qué correo se envía (cada formulario
+// llega como un correo distinto). Lo propio de una vista (ej. día y hora en clientes) va en el slot.
+import { Image } from "astro:assets";
+import imagenFondo from "@/assets/images/landing_odontologia/2_fondo.png";
+import type { FormField } from "@/types/types";
+import type { NombreCorreo } from "@/config/mailSender";
+// Site key pública de Turnstile (validada en astro.config.mjs; en dev viene de .env.development)
+import { PUBLIC_TURNSTILE_SITE_KEY as turnstileSiteKey } from "astro:env/client";
+import { layout, texto, boton, formulario, seccion } from "@/styles/constants/clases";
+
+interface Props {
+	campos: FormField[];
+	correo: NombreCorreo;
+	// Bajada bajo el título (solo desktop). El título va en el slot "titulo"
+	descripcion: string;
+	textoBoton: string;
+}
+
+const { campos, correo, descripcion, textoBoton } = Astro.props;
+
+const { labelMovil, inputMovil } = formulario;
+---
+
+<!-- Móvil: una tarjeta blanca con la foto arriba (borde inferior curvo) y el formulario debajo.
+     md+: tarjeta del mismo ancho que las demás secciones. Fondo celeste + foto a la derecha
+     que se funde hacia la izquierda (sin línea de corte) y se ve completa, no solo la cara -->
+<section id="contacto" class="max-md:px-(--page-gutter)">
+	<div
+		class:list={[
+			layout.contenido_imagen,
+			seccion.imagen,
+			"relative isolate overflow-hidden",
+			"max-md:rounded-3xl max-md:border max-md:border-gray-200 max-md:bg-(--blanco) max-md:shadow-sm",
+			"md:bg-[linear-gradient(to_bottom,var(--azul-suave),var(--azul-suave)_30%,var(--celeste)_60%,var(--azul-suave))]",
+		]}
+	>
+		<!-- Foto solo en móvil. Zoom (scale) anclado a la derecha para centrar a la persona: más scale = más a la izquierda -->
+		<div class="aspect-[4/3] overflow-hidden [clip-path:ellipse(80%_100%_at_50%_0%)] md:hidden">
+			<Image src={imagenFondo} alt="" class="block h-full w-full object-cover object-[right_10%] scale-[1.3] origin-[100%_15%]" widths={[480, 720, 960, 1440]} sizes="100vw" />
+		</div>
+
+		<!-- md+: foto cuadrada cuyo alto sigue al de la sección (~1100px de ancho en escritorio).
+		     Varios tamaños para que cada pantalla baje solo el que necesita -->
+		<Image
+			src={imagenFondo}
+			alt=""
+			format="webp"
+			quality={80}
+			widths={[800, 1100, 1400, 1800, 2200]}
+			sizes="(min-width: 1536px) 1300px, (min-width: 768px) 1100px, 1px"
+			loading="lazy"
+			decoding="async"
+			class="absolute right-0 top-[calc(-13%-46px)] -z-10 hidden h-[calc(140%+35px)] w-auto max-w-none md:block mask-[linear-gradient(to_right,transparent,black_25%)]"
+		/>
+
+		<div class="px-4 pt-4 pb-6 md:px-12 md:pt-24 md:pb-14">
+			<div class="flex w-full max-w-2xl flex-col items-start gap-5 md:gap-8 md:translate-x-24">
+				<!-- Título y descripción -->
+				<header class="w-full md:w-auto">
+					<!-- Desktop: título en 1 línea. Móvil: título centrado y sin bajada -->
+					<h2 class:list={["text-(--second-color) md:text-white max-md:text-center", "text-2xl sm:text-3xl md:text-5xl lg:text-[clamp(2.75rem,4.4vw,4.75rem)] lg:whitespace-nowrap font-bold leading-tight tracking-tight md:mb-4"]}>
+						<slot name="titulo" />
+					</h2>
+					<p class:list={[texto.primario, "hidden md:block max-w-xl text-2xl lg:text-[clamp(1.5rem,1.9vw,2.75rem)] leading-snug font-semibold"]}>
+						{descripcion}
+					</p>
+				</header>
+
+				<!-- Formulario. Móvil: grilla de 2 columnas (los campos "mitad" comparten fila), sin marco propio.
+				     data-correo: qué correo envía (lo lee src/scripts/formularioContacto.ts) -->
+				<form data-formulario-contacto data-correo={correo} novalidate class="relative grid w-full grid-cols-2 gap-x-3 gap-y-1 md:flex md:flex-col md:gap-5 md:p-8 md:border md:border-white/70 md:rounded-2xl md:bg-white/15 md:backdrop-blur-md">
+					{campos.map((campo) => (
+						<div class:list={["group flex flex-col gap-1", campo.mitad ? "col-span-1 min-w-0" : "col-span-2"]} data-campo={campo.name}>
+							<!-- md+: etiqueta flotante sobre el borde del campo. Móvil: etiqueta normal arriba del campo
+							     (flex-col-reverse porque en el código va después del input, por los estilos peer) -->
+							<div class="relative max-md:flex max-md:flex-col-reverse max-md:gap-1.5">
+								{campo.type === "select" ? (
+									<select
+										id={campo.name}
+										name={campo.name}
+										required={campo.required}
+										aria-describedby={`${campo.name}-error`}
+										class:list={[formulario.input, inputMovil, "peer truncate [&:has(option[value='']:checked)]:text-(--texto-secundario)"]}
+									>
+										<option value="" disabled selected>{campo.placeholder}</option>
+										{campo.options?.map((opcion) => <option value={opcion}>{opcion}</option>)}
+									</select>
+								) : (
+									<input
+										id={campo.name}
+										name={campo.name}
+										type={campo.type}
+										placeholder={campo.placeholder}
+										required={campo.required}
+										maxlength={campo.maxLength}
+										autocomplete={campo.autocomplete}
+										aria-describedby={`${campo.name}-error`}
+										class:list={[formulario.input, inputMovil, "peer"]}
+									/>
+								)}
+								<label
+									for={campo.name}
+									class:list={[formulario.labelFlotante, formulario.labelArriba, labelMovil]}
+								>
+									{campo.label}{campo.required && <span aria-hidden="true"> *</span>}
+								</label>
+							</div>
+							<p id={`${campo.name}-error`} data-error class={formulario.error} aria-live="polite"></p>
+						</div>
+					))}
+
+					<!-- Campos propios de la vista (ej. día y hora en clientes) -->
+					{Astro.slots.has("default") && <div class="col-span-2"><slot /></div>}
+
+					<!-- Honeypot: invisible para personas; los bots suelen llenarlo -->
+					<div class="absolute -left-[9999px]" aria-hidden="true">
+						<label for="_hp">No llenar este campo</label>
+						<input id="_hp" name="_hp" type="text" tabindex="-1" autocomplete="off" />
+					</div>
+
+					<!-- Turnstile y botón en una fila (desde md): el widget a su ancho (300px) a la izquierda y el
+					     botón a la derecha llenando el espacio, con la misma altura del widget (65px).
+					     En celular van uno sobre otro, a lo ancho -->
+					<div class="col-span-2 mt-3 flex flex-col gap-3 md:mt-0 md:flex-row md:items-start md:gap-4">
+						<div class="group flex flex-col gap-1 md:w-[300px] md:shrink-0" data-campo="turnstile">
+							<!-- Reserva el alto del captcha (65px) antes de que cargue, para que el formulario no crezca -->
+							<div class:list={["cf-turnstile", turnstileSiteKey && "min-h-[65px]"]} data-sitekey={turnstileSiteKey} data-language="es" data-theme="light" data-size="flexible"></div>
+							<p data-error class={formulario.error} aria-live="polite"></p>
+						</div>
+
+						<button
+							type="submit"
+							class:list={[boton.cta, "group w-full md:h-[65px] md:flex-1 disabled:cursor-wait disabled:opacity-60"]}
+						>
+							<svg class="hidden size-5 animate-spin group-disabled:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
+								<path d="M4 12a8 8 0 0 1 8-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+							</svg>
+							<span data-submit-label>{textoBoton}</span>
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toast de resultado del envío (abajo a la derecha; abajo al centro en móvil) -->
+	<div
+		data-toast
+		role="status"
+		aria-live="polite"
+		class:list={[
+			boton.sombra,
+			"pointer-events-none fixed inset-x-4 bottom-6 z-50 flex translate-y-2 items-center gap-3 rounded-full border border-(--paleta-primaria) bg-(--paleta-secundaria) py-2.5 pr-6 pl-2.5 text-sm font-semibold text-(--second-color) opacity-0 transition-all duration-200 sm:inset-x-auto sm:right-6",
+		]}
+	>
+		<span data-toast-icon class="flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold"></span>
+		<p data-toast-msg></p>
+	</div>
+</section>
+
+<script>
+	// Validación, Turnstile y envío (src/scripts/formularioContacto.ts)
+	import { iniciarFormularioContacto } from "@/scripts/formularioContacto";
+	document.querySelectorAll<HTMLFormElement>("form[data-formulario-contacto]").forEach(iniciarFormularioContacto);
+</script>

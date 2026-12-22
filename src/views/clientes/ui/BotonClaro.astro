@@ -1,4 +1,6 @@
 ---
+import { esExterno as esEnlaceExterno } from "@/config/enlaces";
+
 // Botón píldora del diseño "Odontólogo Landing": celeste claro (o blanco) con texto azul oscuro y sombra suave.
 interface Props {
 	href?: string;
@@ -10,7 +12,7 @@ interface Props {
 
 const { href, variante = "claro", type = "button", class: className, ...rest } = Astro.props;
 
-const esExterno = !!href && /^https?:\/\//.test(href);
+const esExterno = !!href && esEnlaceExterno(href);
 
 const clases = [
 	// Texto en negrita (700) y borde azul fino, como en los diseños desktop y mobile

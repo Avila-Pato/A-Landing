@@ -20,6 +20,8 @@
   --font-display: "Poppins", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   /* tracking-tight más suave (Tailwind: -0.025em): con Poppins las letras de los títulos quedaban pegadas */
   --tracking-tight: -0.01em;
+  /* max-w-8xl: Tailwind llega hasta 7xl (80rem); este es un paso más (1408px) */
+  --container-8xl: 90rem;
 }
 
 /* Títulos en Poppins en todo el sitio */
