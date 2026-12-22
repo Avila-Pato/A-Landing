@@ -1,5 +1,5 @@
 // Lógica común de los formularios de contacto (vista de clientes y de odontólogos):
-// validación de campos, Turnstile diferido, envío a MailSender y aviso (toast) de resultado.
+// validación de campos, Turnstile diferido, envío a MailSender, confirmación de envío y aviso (toast) de error.
 // La usa components/sections/FormularioContacto.astro; cada formulario dice en data-correo qué correo envía.
 import { sendFormEmail } from "@/services/mailSender";
 import { CORREOS, type NombreCorreo } from "@/config/mailSender";
@@ -74,6 +74,37 @@ export function iniciarFormularioContacto(form: HTMLFormElement) {
 		if (submitLabel) submitLabel.textContent = loading ? "Enviando…" : textoBoton;
 		if (loading) hideToast();
 	}
+
+	// ── Confirmación de envío ──────────────────────────────
+	// Tras un envío correcto se oculta el formulario y se muestra el mensaje de éxito en su lugar
+	const exito = form.parentElement?.querySelector<HTMLElement>("[data-exito]") ?? null;
+	const exitoTexto = exito?.querySelector<HTMLElement>("[data-exito-texto]");
+
+	function mostrarExito(datos: FormData) {
+		if (!exito) return showStatus("ok", "Datos enviados. Te contactaremos pronto.");
+		if (exitoTexto) {
+			// {campo} → valor enviado (ej. {fecha}, {hora}); "Martes, 22 de…" → "martes, 22 de…" dentro de la frase
+			exitoTexto.textContent = (exitoTexto.dataset.plantilla ?? "").replace(/\{(\w+)\}/g, (_, c) => {
+				const v = String(datos.get(c) ?? "");
+				return c === "fecha" ? v.charAt(0).toLowerCase() + v.slice(1) : v;
+			});
+		}
+		// Mismo alto que el formulario, para que la sección no se achique ni se descuadre al cambiar
+		exito.style.minHeight = `${form.offsetHeight}px`;
+		form.hidden = true;
+		exito.hidden = false;
+		// Se lleva la vista al título de la sección ("Agenda tu evaluación" / "Lleva A-línea…"), con la confirmación debajo
+		const titulo = form.parentElement?.querySelector<HTMLElement>("header") ?? exito;
+		titulo.style.scrollMarginTop = "2rem";
+		titulo.scrollIntoView({ behavior: "smooth", block: "start" });
+		exito.focus({ preventScroll: true });
+	}
+
+	exito?.querySelector("[data-exito-volver]")?.addEventListener("click", () => {
+		exito.hidden = true;
+		form.hidden = false;
+		form.querySelector<HTMLElement>("input:not([type=hidden]), select")?.focus();
+	});
 
 	// ── Turnstile diferido ─────────────────────────────────
 	// El script de Cloudflare se carga recién cuando el formulario se acerca a la pantalla
@@ -167,11 +198,12 @@ export function iniciarFormularioContacto(form: HTMLFormElement) {
 		if (!validarTodo()) return;
 		setLoading(true);
 		try {
-			const res = await sendFormEmail(new FormData(form), loadTime, correo);
+			const datos = new FormData(form);
+			const res = await sendFormEmail(datos, loadTime, correo);
 			if (!res.ok) throw new Error(`MailSender respondió ${res.status}`);
 			form.reset();
 			form.querySelectorAll<HTMLElement>("[data-campo]").forEach((w) => setError(w.dataset.campo!, ""));
-			showStatus("ok", "Datos enviados. Te contactaremos pronto.");
+			mostrarExito(datos);
 		} catch (err) {
 			console.error(err);
 			showStatus("error", "No se pudo enviar. Inténtalo de nuevo.");

@@ -1,4 +1,4 @@
-import { MAILSENDER_URL, FROM_ALIAS, PROVIDER, LEAD_TO, type CorreoFormulario } from "@/config/mailSender";
+import { MAILSENDER_URL, FROM_ALIAS, PROVIDER, type CorreoFormulario } from "@/config/mailSender";
 
 // Campos internos del formulario que no van en el correo
 const NO_SON_DATOS = new Set(["cf-turnstile-response", "_hp"]);
@@ -23,7 +23,7 @@ export async function sendFormEmail(f: FormData, loadTime: number, correo: Corre
 			{
 				templateB64,
 				subject: correo.asunto,
-				to: LEAD_TO,
+				to: correo.destinatarios,
 				fromAlias: FROM_ALIAS,
 				provider: PROVIDER,
 				placeholders,

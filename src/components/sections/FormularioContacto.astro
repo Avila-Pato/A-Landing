@@ -16,9 +16,13 @@ interface Props {
 	// Bajada bajo el título (solo desktop). El título va en el slot "titulo"
 	descripcion: string;
 	textoBoton: string;
+	// Mensaje que reemplaza al formulario cuando se envía bien. textoExito admite {campo} con
+	// el valor enviado (ej. "{fecha} a las {hora}")
+	tituloExito: string;
+	textoExito: string;
 }
 
-const { campos, correo, descripcion, textoBoton } = Astro.props;
+const { campos, correo, descripcion, textoBoton, tituloExito, textoExito } = Astro.props;
 
 const { labelMovil, inputMovil } = formulario;
 ---
@@ -142,6 +146,23 @@ const { labelMovil, inputMovil } = formulario;
 						</button>
 					</div>
 				</form>
+
+				<!-- Confirmación de envío: reemplaza al formulario (misma tarjeta) hasta que se pida enviar otro -->
+				<div
+					data-exito
+					hidden
+					tabindex="-1"
+					class="w-full flex-col items-center justify-center gap-4 rounded-2xl border border-white/70 bg-white/80 px-6 py-10 text-center shadow-sm outline-none backdrop-blur-md [&:not([hidden])]:flex md:bg-white/60 md:px-10 md:py-14"
+				>
+					<span class="flex size-16 items-center justify-center rounded-full bg-(--azul-principal) text-white shadow-md motion-safe:animate-[exito_0.4s_ease-out]" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" class="size-8"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					</span>
+					<h3 class="text-2xl font-bold text-(--second-color) md:text-3xl">{tituloExito}</h3>
+					<p data-exito-texto data-plantilla={textoExito} class="max-w-md text-base text-gray-600 md:text-lg">{textoExito}</p>
+					<button type="button" data-exito-volver class="mt-2 text-sm font-semibold text-(--azul-principal) underline underline-offset-4 hover:text-(--second-color)">
+						Enviar otra solicitud
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -160,6 +181,13 @@ const { labelMovil, inputMovil } = formulario;
 		<p data-toast-msg></p>
 	</div>
 </section>
+
+<style>
+	@keyframes exito {
+		from { transform: scale(0.6); opacity: 0; }
+		to { transform: scale(1); opacity: 1; }
+	}
+</style>
 
 <script>
 	// Validación, Turnstile y envío (src/scripts/formularioContacto.ts)
